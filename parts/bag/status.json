@@ -1,0 +1,16 @@
+{
+ "part": "bag",
+ "title": "크로스백 (덮개 + 버클 띠 + 손잡이 + 달린 참)",
+ "state": "todo",
+ "round": 0,
+ "total": null,
+ "tri_budget": 2000,
+ "motion_tests": {},
+ "kind": "rigid",
+ "views": [
+  "front",
+  "side"
+ ],
+ "has_glb": false,
+ "history": []
+}

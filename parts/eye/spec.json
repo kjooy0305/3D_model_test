@@ -1,0 +1,54 @@
+{
+ "title": "눈 (캐릭터 기준 왼쪽 눈 1개, 반대쪽은 조립 때 좌우 반전)",
+ "reference": "reference/eye_ref.png",
+ "reference_source": "3D모델용/Crop_and_upscale_image_section_9f286e79.png 의 (180,1126)-(730,1570)",
+ "ref_size": [
+  550,
+  444
+ ],
+ "frame_w_m": 0.045,
+ "ignore_rects": [
+  [
+   0,
+   320,
+   100,
+   444
+  ],
+  [
+   495,
+   370,
+   550,
+   444
+  ]
+ ],
+ "tri_budget": 400,
+ "standin_tri_budget": 300,
+ "motion_tests": {
+  "shape_keys": {
+   "blink": 1.0
+  },
+  "moves": {
+   "look_left": {
+    "object": "eye_iris",
+    "dx_m": -0.0035,
+    "dz_m": 0.0
+   },
+   "look_right": {
+    "object": "eye_iris",
+    "dx_m": 0.0035,
+    "dz_m": 0.0
+   },
+   "look_up": {
+    "object": "eye_iris",
+    "dx_m": 0.0,
+    "dz_m": 0.0025
+   },
+   "look_down": {
+    "object": "eye_iris",
+    "dx_m": 0.0,
+    "dz_m": -0.0025
+   }
+  }
+ },
+ "kind": "deform"
+}

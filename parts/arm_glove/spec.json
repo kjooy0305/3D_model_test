@@ -1,0 +1,32 @@
+{
+ "title": "팔: 손가락 없는 장갑 쪽 (검은 소매 + 손목 버클 + 장갑 손)",
+ "white_background": true,
+ "views": [
+  {
+   "name": "front",
+   "yaw": 0,
+   "reference": "reference/arm_glove_front.png",
+   "ref_size": [
+    366,
+    695
+   ],
+   "m_per_px": 0.00052,
+   "source": "Cropping_and_upscaling_image_sec…_aa105539.png",
+   "source_rect": [
+    123,
+    315,
+    489,
+    1010
+   ]
+  }
+ ],
+ "detail_refs": [
+  "/home/jovyan/work/3D모델용/Cropping_and_upscaling_image_sec…_aa105539.png",
+  "/home/jovyan/work/3D모델용/Crop_and_upscale_character_pose_cf4e5209.png"
+ ],
+ "tri_budget": 900,
+ "standin_tri_budget": 0,
+ "motion_tests": {},
+ "assembly": "손등이 보이는 그림. 조립 때 아래팔·손 뼈에 붙인다.",
+ "kind": "deform"
+}

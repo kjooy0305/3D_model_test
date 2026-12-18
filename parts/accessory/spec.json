@@ -1,0 +1,118 @@
+{
+ "title": "장신구 모음 (십자 참, 마름모 귀걸이, 리본, 메달, 체인 태그, 단검)",
+ "white_background": true,
+ "views": [
+  {
+   "name": "front",
+   "yaw": 0,
+   "reference": "reference/accessory_front.png",
+   "ref_size": [
+    1865,
+    786
+   ],
+   "m_per_px": 0.0002
+  }
+ ],
+ "detail_refs": [
+  "/home/jovyan/work/3D모델용/Crop_and_upscale_image_section_9f286e79.png",
+  "/home/jovyan/work/3D모델용/Crop_and_upscale_image_section_00ef1ee3.png",
+  "/home/jovyan/work/3D모델용/Cropping_and_upscaling_image_sec…_aa105539.png"
+ ],
+ "tri_budget": 2000,
+ "standin_tri_budget": 0,
+ "motion_tests": {},
+ "assembly": "한 판에 늘어놓은 그림. 항목마다 따로 물체로 만들고(accessory_<이름>) 조립 때 하나씩 옮겨 붙인다.",
+ "items": [
+  {
+   "name": "cross",
+   "rect_px": [
+    20,
+    20,
+    418,
+    543
+   ]
+  },
+  {
+   "name": "earring",
+   "rect_px": [
+    438,
+    20,
+    639,
+    517
+   ]
+  },
+  {
+   "name": "bow",
+   "rect_px": [
+    659,
+    20,
+    866,
+    475
+   ]
+  },
+  {
+   "name": "ribbon",
+   "rect_px": [
+    886,
+    20,
+    1000,
+    264
+   ]
+  },
+  {
+   "name": "medal",
+   "rect_px": [
+    1020,
+    20,
+    1170,
+    200
+   ]
+  },
+  {
+   "name": "cross_small",
+   "rect_px": [
+    1190,
+    20,
+    1400,
+    288
+   ]
+  },
+  {
+   "name": "charm_a",
+   "rect_px": [
+    1420,
+    20,
+    1493,
+    388
+   ]
+  },
+  {
+   "name": "charm_b",
+   "rect_px": [
+    1513,
+    20,
+    1617,
+    388
+   ]
+  },
+  {
+   "name": "chain_tag",
+   "rect_px": [
+    1637,
+    20,
+    1735,
+    766
+   ]
+  },
+  {
+   "name": "dagger",
+   "rect_px": [
+    1755,
+    20,
+    1845,
+    574
+   ]
+  }
+ ],
+ "kind": "rigid"
+}

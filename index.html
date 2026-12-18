@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>버츄얼 3D 모델 제작 확인판</title>
+<style>
+  :root { --bg:#f4f2f3; --card:#fff; --ink:#2b2630; --sub:#6d6672; --line:#dcd7dc; --acc:#8a2f4b; --ok:#2e7d5b; --warn:#b06a00; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#19161b; --card:#242027; --ink:#ece8ec; --sub:#a39ba6; --line:#3a343d; --acc:#d9728f; --ok:#6fcf9f; --warn:#e6a94a; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.55 system-ui, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
+  header { padding:20px 16px 8px; max-width:1080px; margin:0 auto; }
+  h1 { font-size:20px; margin:0 0 4px; }
+  h2 { font-size:16px; margin:0 0 10px; }
+  p.sub { color:var(--sub); margin:0; font-size:13px; }
+  main { max-width:1080px; margin:0 auto; padding:8px 16px 48px; display:grid; gap:14px; }
+  section { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px; }
+  table { border-collapse:collapse; width:100%; font-size:14px; }
+  th, td { text-align:left; padding:6px 8px; border-bottom:1px solid var(--line); white-space:nowrap; }
+  th { color:var(--sub); font-weight:600; font-size:12px; }
+  td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; }
+  .scroll { overflow-x:auto; }
+  .tag { display:inline-block; padding:1px 8px; border-radius:99px; font-size:12px; border:1px solid var(--line); }
+  .tag.pass { color:var(--ok); border-color:var(--ok); }
+  .tag.running, .tag.stopped { color:var(--warn); border-color:var(--warn); }
+  .stage { display:grid; grid-template-columns:minmax(0,1.5fr) minmax(220px,1fr); gap:14px; }
+  @media (max-width:720px) { .stage { grid-template-columns:1fr; } }
+  #view { width:100%; aspect-ratio:4/3; border-radius:10px; overflow:hidden; background:#efeced; border:1px solid var(--line); touch-action:none; }
+  #view canvas { display:block; width:100%; height:100%; }
+  label.row { display:grid; grid-template-columns:76px 1fr 44px; gap:8px; align-items:center; font-size:13px; margin:8px 0; }
+  label.row output { text-align:right; color:var(--sub); font-variant-numeric:tabular-nums; }
+  input[type=range] { width:100%; accent-color:var(--acc); }
+  button { font:inherit; padding:7px 12px; border-radius:8px; border:1px solid var(--line); background:transparent; color:var(--ink); cursor:pointer; }
+  button.on { border-color:var(--acc); color:var(--acc); }
+  .btns { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+  .note { font-size:12px; color:var(--sub); margin-top:8px; }
+  .shots { display:grid; grid-template-columns:repeat(auto-fill,minmax(180px,1fr)); gap:10px; }
+  .shots figure { margin:0; }
+  .shots img { width:100%; border-radius:8px; border:1px solid var(--line); display:block; background:#fff; }
+  .shots figcaption { font-size:12px; color:var(--sub); margin-top:4px; }
+  ul.find { margin:6px 0 0; padding-left:18px; font-size:13px; }
+  a { color:var(--acc); }
+  video#cam { width:120px; border-radius:8px; transform:scaleX(-1); display:none; margin-top:8px; }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<header>
+  <h1>버츄얼 3D 모델 제작 확인판</h1>
+  <p class="sub">부위마다 작업자가 만들고 감사관이 시안과 대조해 채점합니다. 90점 이상이면 통과입니다.</p>
+</header>
+<main>
+  <section>
+    <h2>진행판</h2>
+    <div class="scroll"><table id="board"><thead><tr><th>부위</th><th>종류</th><th>상태</th><th class="num">회차</th><th class="num">도구 점수 /65</th><th class="num">감사 합계 /100</th></tr></thead><tbody></tbody></table></div>
+  </section>
+
+  <section>
+    <div class="btns" id="tabs" style="margin:0 0 12px"></div>
+    <h2 id="partTitle">부위 보기</h2>
+    <div class="stage">
+      <div>
+        <div id="view"></div>
+        <p class="note">끌어서 돌리기, 휠이나 두 손가락으로 확대. 노트북에서 이 화면이 끊기지 않는지도 함께 봐 주세요. <span id="fps"></span></p>
+      </div>
+      <div>
+        <div id="controls"></div>
+        <div class="btns">
+          <button id="btnPair">양쪽 눈 보기</button>
+          <button id="btnAuto">자동 깜빡임</button>
+          <button id="btnReset">정면으로</button>
+          <button id="btnCam">웹캠으로 움직이기</button>
+        </div>
+        <video id="cam" playsinline muted></video>
+        <p class="note" id="camNote">웹캠 영상은 이 기기 안에서만 처리되고 어디로도 보내지 않습니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>회차별 감사 기록</h2>
+    <div class="scroll"><table id="hist"><thead><tr>
+      <th class="num">회차</th><th class="num">실루엣 /30</th><th class="num">비율 /20</th><th class="num">색 /15</th>
+      <th class="num">필수 /25</th><th class="num">인상 /10</th><th class="num">합계</th><th>결과</th><th class="num">삼각형</th>
+    </tr></thead><tbody></tbody></table></div>
+    <div id="findings"></div>
+  </section>
+
+  <section>
+    <h2>최근 회차 렌더</h2>
+    <div class="shots" id="shots"></div>
+  </section>
+
+  <section>
+    <h2>규칙과 프롬프트</h2>
+    <p class="sub">다음 캐릭터를 만들 때 그대로 다시 쓰는 문서입니다.</p>
+    <ul class="find">
+      <li><a target="_blank" href="https://github.com/kjooy0305/3D_model_test/blob/main/skills/common/RULES.md">공통 규칙</a> · <a target="_blank" href="https://github.com/kjooy0305/3D_model_test/blob/main/skills/common/AUDIT.md">감사 절차와 채점표</a></li>
+      <li><a target="_blank" href="https://github.com/kjooy0305/3D_model_test/tree/main/skills/parts">부위별 규칙</a> · <a target="_blank" href="https://github.com/kjooy0305/3D_model_test/blob/main/skills/common/KNOWHOW.md">공유 노하우</a></li>
+      <li><a target="_blank" href="https://github.com/kjooy0305/3D_model_test/blob/main/skills/roles/worker.md">작업자</a> · <a target="_blank" href="https://github.com/kjooy0305/3D_model_test/blob/main/skills/roles/auditor.md">감사관</a> · <a target="_blank" href="https://github.com/kjooy0305/3D_model_test/blob/main/skills/roles/manager.md">총괄·관리자</a> · <a target="_blank" href="https://github.com/kjooy0305/3D_model_test/blob/main/skills/roles/recorder.md">기록자</a></li>
+    </ul>
+  </section>
+</main>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+
+const $ = s => document.querySelector(s);
+const bust = '?t=' + Date.now();
+const getJSON = async u => { try { const r = await fetch(u + bust); return r.ok ? await r.json() : null; } catch { return null; } };
+const stateName = { pass:'통과', running:'진행 중', stopped:'중단(8회)', todo:'대기' };
+const kindName = { rigid:'위치만 움직임', deform:'모양이 변함' };
+const viewName = { front:'정면', side:'옆', back:'뒤', quarter:'비스듬히(앞)', quarter_back:'비스듬히(뒤)' };
+const moveName = { blink:'눈 감기', aa:'입 벌리기', look_left:'시선 왼쪽', look_right:'시선 오른쪽', look_up:'시선 위', look_down:'시선 아래' };
+const fmt = v => (v === null || v === undefined) ? '–' : (Math.round(v * 10) / 10).toString();
+
+// ---------- 3D 보기 ----------
+const box = $('#view');
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+box.appendChild(renderer.domElement);
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0xefeced);
+const camera = new THREE.PerspectiveCamera(20, 4 / 3, 0.001, 50);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+function fit() { const w = box.clientWidth, h = box.clientHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
+new ResizeObserver(fit).observe(box); fit();
+
+const state = { lookX: 0, lookY: 0, morph: {} };
+const rigs = [];          // {root, iris, irisBase, meshes, mirror}
+let base = null, pair = false, auto = false, tBlink = 0, home = () => {}, curPart = null, morphNames = [];
+
+function unlit(mesh) {
+  const fix = m => {
+    const map = m.map || m.emissiveMap || null;
+    const nm = new THREE.MeshBasicMaterial({ map, side: THREE.DoubleSide });
+    if (!map) nm.color.copy((m.emissive && (m.emissive.r + m.emissive.g + m.emissive.b) > 0) ? m.emissive : m.color);
+    // 알파는 경계 자르기로만 쓴다(반투명 정렬 문제 없음, 노트북에서도 가볍다)
+    if (map) { nm.alphaTest = 0.5; nm.alphaToCoverage = true; }
+    nm.name = m.name; return nm;
+  };
+  mesh.material = Array.isArray(mesh.material) ? mesh.material.map(fix) : fix(mesh.material);
+}
+function makeRig(root, mirror) {
+  const rig = { root, iris: root.getObjectByName('eye_iris'), meshes: [], mirror };
+  if (rig.iris) rig.irisBase = rig.iris.position.clone();
+  root.traverse(o => { if (o.isMesh && o.morphTargetDictionary) rig.meshes.push(o); });
+  return rig;
+}
+function apply() {
+  for (const r of rigs) {
+    if (r.iris) {
+      r.iris.position.x = r.irisBase.x + state.lookX * (r.mirror ? -1 : 1);   // 반전한 눈도 같은 쪽을 보게
+      r.iris.position.y = r.irisBase.y + state.lookY;
+    }
+    for (const m of r.meshes) for (const k in state.morph)
+      if (k in m.morphTargetDictionary) m.morphTargetInfluences[m.morphTargetDictionary[k]] = state.morph[k];
+  }
+}
+const ctl = $('#controls'), setters = {};
+function slider(key, label, min, max, step, unit, onInput) {
+  const el = document.createElement('label'); el.className = 'row';
+  el.innerHTML = `<span>${label}</span><input type="range" min="${min}" max="${max}" step="${step}" value="0"><output>0${unit}</output>`;
+  const inp = el.querySelector('input'), out = el.querySelector('output');
+  inp.addEventListener('input', () => { onInput(+inp.value); out.textContent = inp.value + unit; apply(); });
+  ctl.appendChild(el);
+  setters[key] = v => { inp.value = v; out.textContent = (Math.round(v * 10) / 10) + unit; };
+}
+function setState(x, y, b) {
+  state.lookX = x; state.lookY = y; if ('blink' in state.morph) state.morph.blink = b;
+  setters.lookX && setters.lookX(x * 1000); setters.lookY && setters.lookY(y * 1000); setters.blink && setters.blink(b); apply();
+}
+function layout() {
+  for (const r of rigs) scene.remove(r.root);
+  rigs.length = 0;
+  if (!base) return;
+  const a = base.clone(true);
+  const bb = new THREE.Box3().setFromObject(base), size = bb.getSize(new THREE.Vector3()), mid = bb.getCenter(new THREE.Vector3());
+  let span = Math.max(size.x, size.y);
+  if (!pair) { scene.add(a); rigs.push(makeRig(a, false)); }
+  else {
+    const gap = size.x * 0.69;
+    a.position.x = gap; scene.add(a); rigs.push(makeRig(a, false));
+    const b = base.clone(true); b.scale.x = -1; b.position.x = -gap; scene.add(b); rigs.push(makeRig(b, true));
+    span = size.x * 2.4; mid.x = 0;
+  }
+  home = () => { camera.position.set(mid.x, mid.y, mid.z + span * 3.6); controls.target.copy(mid); controls.update(); };
+  apply(); home();
+}
+
+async function showPart(part) {
+  curPart = part; base = null; pair = false; auto = false; layout();
+  ctl.innerHTML = ''; for (const k in setters) delete setters[k];
+  state.lookX = state.lookY = 0; state.morph = {};
+  $('#hist tbody').innerHTML = ''; $('#findings').innerHTML = ''; $('#shots').innerHTML = '';
+  for (const b of document.querySelectorAll('#tabs button')) b.classList.toggle('on', b.dataset.part === part);
+  const status = await getJSON(`parts/${part}/status.json`);
+  if (curPart !== part) return;
+  const isEye = part === 'eye';
+  for (const id of ['#btnPair', '#btnAuto', '#btnCam', '#camNote']) $(id).style.display = isEye ? '' : 'none';
+  $('#btnPair').classList.remove('on'); $('#btnAuto').classList.remove('on');
+  if (status) {
+    $('#partTitle').textContent = '부위 보기: ' + status.title;
+    const hb = $('#hist tbody');
+    for (const h of status.history) {
+      const tr = document.createElement('tr');
+      const res = !h.audited ? '감사 전' : (h.pass ? '통과' : '불합격');
+      tr.innerHTML = `<td class="num">${h.round}</td><td class="num">${fmt(h.silhouette)}</td><td class="num">${fmt(h.proportion)}</td><td class="num">${fmt(h.color)}</td>` +
+        `<td class="num">${fmt(h.required)}</td><td class="num">${fmt(h.impression)}</td><td class="num"><b>${fmt(h.total)}</b></td>` +
+        `<td><span class="tag ${h.pass ? 'pass' : 'running'}">${res}</span></td><td class="num">${fmt(h.tris)}</td>`;
+      hb.appendChild(tr);
+    }
+    const last = status.history[status.history.length - 1];
+    const audited = status.history.filter(h => h.audited).pop();
+    if (audited && audited.findings && audited.findings.length) {
+      const ul = document.createElement('ul'); ul.className = 'find';
+      for (const f of audited.findings) { const li = document.createElement('li'); li.textContent = f; ul.appendChild(li); }
+      const t = document.createElement('p'); t.className = 'note'; t.textContent = `${audited.round}회차 감사관의 지적`;
+      $('#findings').append(t, ul);
+    }
+    if (last) {
+      const v0 = status.views[0];
+      const shots = status.views.map(v => [v + '.png', viewName[v] || v]);
+      shots.push(['quarter.png', viewName.quarter], ['quarter_back.png', viewName.quarter_back]);
+      const mt = status.motion_tests || {};
+      for (const k of Object.keys(mt.shape_keys || {}).concat(Object.keys(mt.moves || {}))) shots.push([`${v0}_${k}.png`, moveName[k] || k]);
+      for (const [f, cap] of shots) {
+        const fig = document.createElement('figure');
+        fig.innerHTML = `<img loading="lazy" src="parts/${part}/rounds/${last.round}/${f}${bust}" alt="${cap}" onerror="this.parentNode.remove()"><figcaption>${cap} (${last.round}회차)</figcaption>`;
+        $('#shots').appendChild(fig);
+      }
+    }
+  }
+  new GLTFLoader().load(`parts/${part}/${part}.glb${bust}`, g => {
+    if (curPart !== part) return;
+    base = g.scene;
+    const names = new Set();
+    base.traverse(o => { if (o.isMesh) { unlit(o); o.frustumCulled = false; if (o.morphTargetDictionary) Object.keys(o.morphTargetDictionary).forEach(n => names.add(n)); } });
+    morphNames = [...names];
+    if (base.getObjectByName('eye_iris')) {
+      slider('lookX', '시선 좌우', -3.5, 3.5, 0.1, 'mm', v => state.lookX = v / 1000);
+      slider('lookY', '시선 상하', -2.5, 2.5, 0.1, 'mm', v => state.lookY = v / 1000);
+    }
+    for (const n of morphNames) { state.morph[n] = 0; slider(n, moveName[n] || n, 0, 1, 0.01, '', v => state.morph[n] = v); }
+    if (!ctl.children.length) ctl.innerHTML = '<p class="note">이 부위는 움직이는 요소가 없습니다. 끌어서 돌려 보세요.</p>';
+    layout();
+  }, undefined, () => { if (curPart === part) ctl.innerHTML = '<p class="note">아직 3D 파일이 없습니다.</p>'; });
+}
+
+// ---------- 진행판 ----------
+const index = await getJSON('parts/index.json') || [];
+const tb = $('#board tbody'), tabs = $('#tabs');
+for (const p of index) {
+  const tr = document.createElement('tr');
+  tr.innerHTML = `<td>${p.title}</td><td>${kindName[p.kind] || ''}</td><td><span class="tag ${p.state}">${stateName[p.state] || p.state}</span></td><td class="num">${p.round}</td><td class="num">${fmt(p.auto)}</td><td class="num">${fmt(p.total)}</td>`;
+  tb.appendChild(tr);
+  const b = document.createElement('button'); b.textContent = p.title.split(' (')[0]; b.dataset.part = p.part; b.onclick = () => showPart(p.part); tabs.appendChild(b);
+}
+if (!index.length) tb.innerHTML = '<tr><td colspan="6">아직 기록이 없습니다.</td></tr>';
+const first = new URLSearchParams(location.search).get('part') || (index.find(p => p.round > 0) || index[0] || { part: 'eye' }).part;
+showPart(first);
+
+$('#btnPair').onclick = e => { pair = !pair; e.target.classList.toggle('on', pair); layout(); };
+$('#btnAuto').onclick = e => { auto = !auto; e.target.classList.toggle('on', auto); if (!auto) setState(state.lookX, state.lookY, 0); };
+$('#btnReset').onclick = () => { setState(0, 0, 0); for (const n of morphNames) { state.morph[n] = 0; setters[n] && setters[n](0); } apply(); home(); };
+
+// ---------- 웹캠 추적 (얼굴 표정 값을 눈에 연결) ----------
+let face = null, camOn = false;
+$('#btnCam').onclick = async e => {
+  const note = $('#camNote'), video = $('#cam');
+  if (camOn) { camOn = false; e.target.classList.remove('on'); video.srcObject?.getTracks().forEach(t => t.stop()); video.style.display = 'none'; return; }
+  try {
+    note.textContent = '추적 모델을 불러오는 중…';
+    if (!face) {
+      const mp = await import('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs');
+      const files = await mp.FilesetResolver.forVisionTasks('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm');
+      face = await mp.FaceLandmarker.createFromOptions(files, {
+        baseOptions: { modelAssetPath: 'https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task' },
+        runningMode: 'VIDEO', numFaces: 1, outputFaceBlendshapes: true });
+    }
+    video.srcObject = await navigator.mediaDevices.getUserMedia({ video: { width: 640, height: 480 } });
+    await video.play(); video.style.display = 'block';
+    camOn = true; auto = false; $('#btnAuto').classList.remove('on'); e.target.classList.add('on');
+    note.textContent = '눈을 깜빡이거나 좌우를 보면 모델 눈이 따라 움직입니다. 영상은 이 기기 밖으로 나가지 않습니다.';
+  } catch (err) { note.textContent = '웹캠을 쓸 수 없습니다: ' + err.message; }
+};
+function track(now) {
+  const video = $('#cam');
+  if (!camOn || !face || video.readyState < 2) return;
+  const res = face.detectForVideo(video, now);
+  const cats = res.faceBlendshapes && res.faceBlendshapes[0] && res.faceBlendshapes[0].categories;
+  if (!cats) return;
+  const v = {}; for (const c of cats) v[c.categoryName] = c.score;
+  const blink = Math.min(1, Math.max(0, ((v.eyeBlinkLeft + v.eyeBlinkRight) / 2 - 0.15) / 0.55));
+  const lx = ((v.eyeLookOutLeft - v.eyeLookInLeft) + (v.eyeLookInRight - v.eyeLookOutRight)) / 2;   // 거울처럼 보이게 좌우를 뒤집는다
+  const ly = ((v.eyeLookUpLeft + v.eyeLookUpRight) - (v.eyeLookDownLeft + v.eyeLookDownRight)) / 2;
+  const b0 = state.morph.blink || 0;
+  setState(state.lookX + (THREE.MathUtils.clamp(-lx * 0.0045, -0.0035, 0.0035) - state.lookX) * 0.35,
+           state.lookY + (THREE.MathUtils.clamp(ly * 0.004, -0.0025, 0.0025) - state.lookY) * 0.35,
+           b0 + (blink - b0) * 0.6);
+}
+
+// ---------- 루프 ----------
+let frames = 0, tFps = performance.now();
+renderer.setAnimationLoop(now => {
+  if (auto && !camOn) {
+    tBlink += 1 / 60; const c = tBlink % 3.2;
+    const b = c < 0.09 ? c / 0.09 : c < 0.22 ? 1 - (c - 0.09) / 0.13 : 0;
+    setState(Math.sin(tBlink * 0.7) * 0.0028, Math.sin(tBlink * 0.43) * 0.0012, b);
+  }
+  track(now);
+  controls.update(); renderer.render(scene, camera);
+  if (++frames >= 30) { $('#fps').textContent = `현재 초당 ${Math.round(30000 / (now - tFps))}장`; frames = 0; tFps = now; }
+});
+window.__viewer = { state, rigs, setState, showPart };
+</script>
+</body>
+</html>

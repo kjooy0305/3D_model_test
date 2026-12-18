@@ -1,0 +1,66 @@
+{
+ "title": "의상 (이너 상의 + 주름 스커트 + 흰 로브 + 케이프·후드 + 하네스)",
+ "white_background": true,
+ "views": [
+  {
+   "name": "front",
+   "yaw": 0,
+   "reference": "reference/outfit_front.png",
+   "ref_size": [
+    769,
+    1019
+   ],
+   "m_per_px": 0.00085,
+   "source": "Crop_and_upscale_image_section_00ef1ee3.png",
+   "source_rect": [
+    70,
+    225,
+    839,
+    1244
+   ],
+   "ignore_rects": [
+    [
+     443,
+     382,
+     636,
+     598
+    ],
+    [
+     490,
+     610,
+     636,
+     808
+    ]
+   ]
+  },
+  {
+   "name": "back",
+   "yaw": 180,
+   "reference": "reference/outfit_back.png",
+   "ref_size": [
+    695,
+    1008
+   ],
+   "m_per_px": 0.00085,
+   "source": "Crop_and_upscale_image_section_00ef1ee3.png",
+   "source_rect": [
+    853,
+    228,
+    1548,
+    1236
+   ]
+  }
+ ],
+ "detail_refs": [
+  "/home/jovyan/work/3D모델용/Crop_and_upscale_image_section_00ef1ee3.png",
+  "/home/jovyan/work/3D모델용/Crop_and_upscale_character_pose_cf4e5209.png",
+  "/home/jovyan/work/3D모델용/Crop_and_upscale_character_pose_4e9e0487.png",
+  "/home/jovyan/work/3D모델용/Crop_and_upscale_character_pose_3ec0ed5b.png",
+  "/home/jovyan/work/3D모델용/Crop_and_upscale_character_pose_124ed97c.png"
+ ],
+ "tri_budget": 11500,
+ "standin_tri_budget": 0,
+ "motion_tests": {},
+ "assembly": "원점 = 옷 그림의 중심(대략 허리 위). 조립 때 몸통 뼈들에 웨이트를 준다.",
+ "kind": "deform"
+}

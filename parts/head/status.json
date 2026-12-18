@@ -1,0 +1,21 @@
+{
+ "part": "head",
+ "title": "머리 (얼굴 + 머리카락 + 머리장식)",
+ "state": "todo",
+ "round": 0,
+ "total": null,
+ "tri_budget": 10000,
+ "motion_tests": {
+  "shape_keys": {
+   "aa": 1.0
+  }
+ },
+ "kind": "deform",
+ "views": [
+  "front",
+  "side",
+  "back"
+ ],
+ "has_glb": false,
+ "history": []
+}

@@ -1,0 +1,68 @@
+{
+ "title": "부츠 1짝 (버클 띠 + 빨간 리본, 반대쪽은 좌우 반전)",
+ "white_background": true,
+ "views": [
+  {
+   "name": "side",
+   "yaw": 90,
+   "reference": "reference/boot_side.png",
+   "ref_size": [
+    444,
+    436
+   ],
+   "m_per_px": 0.00044,
+   "source": "Cropping_and_upscaling_image_sec…_aa105539.png",
+   "source_rect": [
+    348,
+    1123,
+    792,
+    1559
+   ]
+  },
+  {
+   "name": "front",
+   "yaw": 0,
+   "reference": "reference/boot_front.png",
+   "ref_size": [
+    176,
+    432
+   ],
+   "m_per_px": 0.00044,
+   "source": "Cropping_and_upscaling_image_sec…_aa105539.png",
+   "source_rect": [
+    164,
+    1127,
+    340,
+    1559
+   ]
+  },
+  {
+   "name": "back",
+   "yaw": 180,
+   "reference": "reference/boot_back.png",
+   "ref_size": [
+    222,
+    446
+   ],
+   "m_per_px": 0.00044,
+   "source": "Cropping_and_upscaling_image_sec…_aa105539.png",
+   "source_rect": [
+    960,
+    1117,
+    1182,
+    1563
+   ]
+  }
+ ],
+ "detail_refs": [
+  "/home/jovyan/work/3D모델용/Cropping_and_upscaling_image_sec…_aa105539.png",
+  "/home/jovyan/work/3D모델용/Crop_and_upscale_character_pose_cf4e5209.png",
+  "/home/jovyan/work/3D모델용/Crop_and_upscale_character_pose_4e9e0487.png",
+  "/home/jovyan/work/3D모델용/Crop_and_upscale_character_pose_124ed97c.png"
+ ],
+ "tri_budget": 1700,
+ "standin_tri_budget": 0,
+ "motion_tests": {},
+ "assembly": "원점 = 부츠 그림 중심. 조립 때 발 뼈에 붙인다.",
+ "kind": "rigid"
+}

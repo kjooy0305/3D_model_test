@@ -1,0 +1,31 @@
+{
+ "title": "지팡이 (구슬 든 머리 + 자루 + 늘어진 끈)",
+ "white_background": true,
+ "views": [
+  {
+   "name": "front",
+   "yaw": 0,
+   "reference": "reference/staff_front.png",
+   "ref_size": [
+    269,
+    1438
+   ],
+   "m_per_px": 0.00103,
+   "source": "Crop_and_upscale_image_section_00ef1ee3.png",
+   "source_rect": [
+    1571,
+    274,
+    1840,
+    1712
+   ]
+  }
+ ],
+ "detail_refs": [
+  "/home/jovyan/work/3D모델용/Crop_and_upscale_image_section_00ef1ee3.png"
+ ],
+ "tri_budget": 2500,
+ "standin_tri_budget": 0,
+ "motion_tests": {},
+ "assembly": "본체와 분리된 소품. 손 뼈에 붙였다 뗐다 한다. 손잡이 위치를 handoff.md 에 적는다.",
+ "kind": "rigid"
+}

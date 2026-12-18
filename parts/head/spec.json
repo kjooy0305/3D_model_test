@@ -1,0 +1,85 @@
+{
+ "title": "머리 (얼굴 + 머리카락 + 머리장식)",
+ "white_background": true,
+ "views": [
+  {
+   "name": "front",
+   "yaw": 0,
+   "reference": "reference/head_front.png",
+   "ref_size": [
+    422,
+    354
+   ],
+   "m_per_px": 0.000976,
+   "source": "Crop_and_upscale_character_pose_cf4e5209.png",
+   "source_rect": [
+    537,
+    204,
+    959,
+    558
+   ],
+   "origin_px": [
+    224.6,
+    180.9
+   ]
+  },
+  {
+   "name": "side",
+   "yaw": 90,
+   "reference": "reference/head_side.png",
+   "ref_size": [
+    619,
+    561
+   ],
+   "m_per_px": 0.000647,
+   "source": "Crop_and_upscale_image_section_9f286e79.png",
+   "source_rect": [
+    1016,
+    140,
+    1635,
+    701
+   ],
+   "origin_px": [
+    268.8,
+    274.6
+   ]
+  },
+  {
+   "name": "back",
+   "yaw": 180,
+   "reference": "reference/head_back.png",
+   "ref_size": [
+    561,
+    666
+   ],
+   "m_per_px": 0.000647,
+   "source": "Crop_and_upscale_image_section_9f286e79.png",
+   "source_rect": [
+    1682,
+    152,
+    2243,
+    818
+   ],
+   "origin_px": [
+    280.2,
+    275.5
+   ]
+  }
+ ],
+ "detail_refs": [
+  "/home/jovyan/work/3D모델용/Crop_and_upscale_image_section_9f286e79.png",
+  "/home/jovyan/work/3D모델용/Crop_and_upscale_character_pose_cf4e5209.png",
+  "/home/jovyan/work/3D모델용/Crop_and_upscale_character_pose_4e9e0487.png",
+  "/home/jovyan/work/3D모델용/Crop_and_upscale_character_pose_3ec0ed5b.png",
+  "/home/jovyan/work/3D모델용/Crop_and_upscale_character_pose_124ed97c.png"
+ ],
+ "tri_budget": 10000,
+ "standin_tri_budget": 400,
+ "motion_tests": {
+  "shape_keys": {
+   "aa": 1.0
+  }
+ },
+ "assembly": "원점 = 머리 중심. 조립 때 head 뼈에 붙인다. 눈 자리는 eye 부위로 바꿔 끼운다.",
+ "kind": "deform"
+}

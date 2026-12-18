@@ -1,0 +1,50 @@
+{
+ "title": "크로스백 (덮개 + 버클 띠 + 손잡이 + 달린 참)",
+ "white_background": true,
+ "views": [
+  {
+   "name": "front",
+   "yaw": 0,
+   "reference": "reference/bag_front.png",
+   "ref_size": [
+    580,
+    706
+   ],
+   "m_per_px": 0.00045,
+   "source": "Cropping_and_upscaling_image_sec…_aa105539.png",
+   "source_rect": [
+    964,
+    321,
+    1544,
+    1027
+   ]
+  },
+  {
+   "name": "side",
+   "yaw": 90,
+   "reference": "reference/bag_side.png",
+   "ref_size": [
+    199,
+    668
+   ],
+   "m_per_px": 0.00045,
+   "source": "Cropping_and_upscaling_image_sec…_aa105539.png",
+   "source_rect": [
+    1618,
+    354,
+    1817,
+    1022
+   ]
+  }
+ ],
+ "detail_refs": [
+  "/home/jovyan/work/3D모델용/Cropping_and_upscaling_image_sec…_aa105539.png",
+  "/home/jovyan/work/3D모델용/Crop_and_upscale_character_pose_cf4e5209.png",
+  "/home/jovyan/work/3D모델용/Crop_and_upscale_character_pose_4e9e0487.png"
+ ],
+ "tri_budget": 2000,
+ "standin_tri_budget": 0,
+ "motion_tests": {},
+ "assembly": "원점 = 가방 그림 중심. 조립 때 허리(엉덩이 뼈)에 붙인다. 어깨끈은 의상 쪽 하네스와 잇는다.",
+ "kind": "rigid"
+}

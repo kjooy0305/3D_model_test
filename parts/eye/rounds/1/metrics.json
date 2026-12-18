@@ -1,0 +1,17 @@
+{
+ "part": "eye",
+ "round": 1,
+ "silhouette": 29.95,
+ "proportion": 18.41,
+ "color": 14.97,
+ "auto_total": 63.33,
+ "auto_max": 65,
+ "detail": {
+  "f1_ink": 0.9978,
+  "f1_mid": 0.9989,
+  "layout_error": 0.00318,
+  "deltaE_mean": 1.39,
+  "deltaE_feature": 2.68,
+  "tolerance_px": 3.3
+ }
+}

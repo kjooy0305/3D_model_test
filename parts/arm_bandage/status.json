@@ -1,0 +1,15 @@
+{
+ "part": "arm_bandage",
+ "title": "팔: 붕대 쪽 (붕대 감은 아래팔 + 버클 띠 + 장갑 손)",
+ "state": "todo",
+ "round": 0,
+ "total": null,
+ "tri_budget": 900,
+ "motion_tests": {},
+ "kind": "deform",
+ "views": [
+  "front"
+ ],
+ "has_glb": false,
+ "history": []
+}

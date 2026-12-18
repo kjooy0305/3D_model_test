@@ -1,0 +1,15 @@
+{
+ "part": "accessory",
+ "title": "장신구 모음 (십자 참, 마름모 귀걸이, 리본, 메달, 체인 태그, 단검)",
+ "state": "todo",
+ "round": 0,
+ "total": null,
+ "tri_budget": 2000,
+ "motion_tests": {},
+ "kind": "rigid",
+ "views": [
+  "front"
+ ],
+ "has_glb": false,
+ "history": []
+}
