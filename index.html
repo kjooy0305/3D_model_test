@@ -43,6 +43,8 @@
   ul.find { margin:6px 0 0; padding-left:18px; font-size:13px; }
   a { color:var(--acc); }
   video#cam { width:240px; background:#000; border-radius:8px; transform:scaleX(-1); display:none; margin-top:8px; }
+  .fail { margin:12px 0 0; padding:12px 14px; border:1px solid var(--warn); border-left-width:4px; border-radius:6px; line-height:1.6; font-size:14px; }
+  .fail a { margin-left:6px; }
 </style>
 <script type="importmap">
 { "imports": {
@@ -54,7 +56,13 @@
 <body>
 <header>
   <h1>버츄얼 3D 모델 제작 확인판</h1>
-  <p class="sub">부위마다 작업자가 만들고 감사관이 시안과 대조해 채점합니다. 90점 이상이면 통과입니다.</p>
+  <p class="sub">부위마다 작업자가 만들고 감사관이 시안과 대조해 채점했습니다. 90점 이상이면 통과입니다.</p>
+  <div class="fail">
+    <b>이 3D 시도는 실패로 멈췄습니다 (2026-12-19).</b>
+    블렌더로 깎은 것 같은 진짜 3D 모델이 목표였지만, 상당 부분이 시안 그림을 판에 입혀 부풀리거나 이어 붙인 것이 되었습니다. 9개 부위 중 4개만 통과했고 머리는 49.4점에서 멈췄습니다. 조립과 움직임 시험은 시작하지 못했습니다.
+    <a href="https://github.com/kjooy0305/3D_model_test/blob/main/%EC%8B%A4%ED%8C%A8_%EB%B3%B4%EA%B3%A0.md">실패 보고 읽기</a>
+    <br>아래는 그나마 잘 된 <b>눈</b>(95.0점)입니다. 끌어서 돌려 보고, 시선·깜빡임을 움직이거나 웹캠으로 따라 하게 할 수 있습니다. 나머지 부위와 점수는 맨 아래 진행판에 있습니다.
+  </div>
 </header>
 <main>
   <section>
@@ -270,7 +278,10 @@ for (const p of index) {
   const b = document.createElement('button'); b.textContent = p.title.split(' (')[0]; b.dataset.part = p.part; b.onclick = () => showPart(p.part); tabs.appendChild(b);
 }
 if (!index.length) tb.innerHTML = '<tr><td colspan="6">아직 기록이 없습니다.</td></tr>';
-const first = new URLSearchParams(location.search).get('part') || (index.find(p => p.round > 0) || index[0] || { part: 'eye' }).part;
+index.sort((a, b) => (b.part === 'eye') - (a.part === 'eye') || (b.state === 'pass') - (a.state === 'pass'));   // 눈을 맨 앞, 통과한 것 다음
+[...tabs.children].sort((a, b) => index.findIndex(p => p.part === a.dataset.part) - index.findIndex(p => p.part === b.dataset.part)).forEach(b => tabs.appendChild(b));
+$('#board').closest('section').parentNode.appendChild($('#board').closest('section'));   // 진행판은 맨 아래로
+const first = new URLSearchParams(location.search).get('part') || 'eye';
 showPart(first);
 
 $('#btnPair').onclick = e => { pair = !pair; e.target.classList.toggle('on', pair); layout(); };
