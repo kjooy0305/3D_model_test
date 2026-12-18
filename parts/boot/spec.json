@@ -24,16 +24,20 @@
    "yaw": 0,
    "reference": "reference/boot_front.png",
    "ref_size": [
-    176,
-    432
+    204,
+    332
    ],
-   "m_per_px": 0.00044,
-   "source": "Cropping_and_upscaling_image_sec…_aa105539.png",
+   "m_per_px": 0.0006,
+   "source": "Crop_and_upscale_character_pose_cf4e5209.png",
    "source_rect": [
-    164,
-    1127,
-    340,
-    1559
+    578,
+    2364,
+    782,
+    2696
+   ],
+   "origin_px": [
+    104.7,
+    164.2
    ]
   },
   {
@@ -41,16 +45,20 @@
    "yaw": 180,
    "reference": "reference/boot_back.png",
    "ref_size": [
-    222,
-    446
+    190,
+    318
    ],
-   "m_per_px": 0.00044,
-   "source": "Cropping_and_upscaling_image_sec…_aa105539.png",
+   "m_per_px": 0.0006,
+   "source": "Crop_and_upscale_character_pose_124ed97c.png",
    "source_rect": [
-    960,
-    1117,
-    1182,
-    1563
+    796,
+    2350,
+    986,
+    2668
+   ],
+   "origin_px": [
+    90.7,
+    141.5
    ]
   }
  ],

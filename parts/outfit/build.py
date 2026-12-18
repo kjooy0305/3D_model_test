@@ -31,6 +31,7 @@ import partlib  # noqa: E402
 FACES_PER_ELEMENT = 4
 FACE_MIN_AREA = 400                # 이보다 작은 조각은 면으로 따지 않는다(px)
 LINE_CLOSE_R = 3                   # 면 안의 먹선(굵기 6px 이하)은 메워서 한 면으로 본다
+HOLE_WHITE, HOLE_MIN_AREA = 0.975, 300   # 실루엣 안에서 이만큼 흰 덩어리(px)는 뚫린 구멍으로 본다
 FACE_SIMPLIFY_PX = 1.5             # 면 윤곽 단순화(붓 자국 톱니를 옮기지 않게)
 # 와인색 면(안감·술·끈): 어느 요소의 면인지와 씨앗 픽셀. 요소당 4개 이하
 WINE_FRONT = {
@@ -431,10 +432,16 @@ def measure(spec, name):
     lum = partlib.luminance(ref)
     ink = lum < partlib.INK_MAX
     fig = _clean_fig(partlib.figure_mask(ref))
+    # 실루엣 안의 뚫린 곳(끈 고리 사이로 흰 배경이 보이는 자리): 바깥 윤곽의 구멍으로 둔다
+    lab, n = ndi.label(ndi.binary_opening(fig & (ref.min(-1) >= HOLE_WHITE), _disk(2)))
+    holes = np.zeros_like(fig)
+    if n:
+        sizes = ndi.sum(lab > 0, lab, range(1, n + 1))
+        holes = ndi.binary_dilation(np.isin(lab, 1 + np.nonzero(sizes >= HOLE_MIN_AREA)[0]), _disk(1))
     plain = fig & ~ndi.binary_dilation(ink, _disk(1))          # 색을 잴 때만 쓴다(먹선 번짐 제외)
     # 실루엣 맨 바깥의 흐린 테(먹선 밖 1~2px)는 천으로 치지 않는다(바깥 먹선이 메워지지 않게)
-    light = ndi.binary_closing(ndi.binary_erosion(fig, _disk(2)) & ~ink, _disk(LINE_CLOSE_R)) & fig
-    panels = []
+    light = ndi.binary_closing(ndi.binary_erosion(fig, _disk(2)) & ~ink & ~holes, _disk(LINE_CLOSE_R)) & fig & ~holes
+    panels, n_faces = [], {}
     for el, em in element_masks(name, w, h).items():
         lab, n = ndi.label(light & em)
         if n == 0:
@@ -446,16 +453,18 @@ def measure(spec, name):
             m = ndi.binary_fill_holes(lab == k + 1)
             m = ndi.binary_dilation(m, _disk(1)) & light       # 이웃 요소의 면과 틈 없이 맞닿게
             col = np.median(ref[m & plain], axis=0) if (m & plain).any() else np.array(COL_CLOTH)
+            n_faces[el] = n_faces.get(el, 0) + 1
             panels.append((el, partlib.contours_of(m, 1e9, FACE_SIMPLIFY_PX)[:1] or partlib.contours_of(m, 0, FACE_SIMPLIFY_PX)[:1], col))
     wine = ndi.binary_opening((ref[..., 0] > ref[..., 1] * 1.7) & (ref[..., 0] > 0.25) & (lum < 0.5), _disk(1))
+    assert all(k <= FACES_PER_ELEMENT for k in n_faces.values()), n_faces
     wines = []
     for el, seeds in (WINE_FRONT if front else WINE_BACK).items():
         assert len(seeds) <= FACES_PER_ELEMENT, el
         for s_ in seeds:
             m = ndi.binary_dilation(_comp_at(wine, s_), _disk(1))
             wines.append((el, partlib.contours_of(m, 1e9, 1.0) or partlib.contours_of(m, 0, 1.0)[:1]))
-    figc = partlib.contours_of(fig, 30, 0.8)
-    return dict(view=v, w=w, h=h, fig=fig, fig_contours=figc, panels=panels, wines=wines)
+    figc = partlib.contours_of(fig & ~holes, 30, 0.8)
+    return dict(view=v, w=w, h=h, fig=fig, n_faces=n_faces, n_holes=int(holes.any()) and int(ndi.label(holes)[1]), fig_contours=figc, panels=panels, wines=wines)
 
 
 # ------------------------------------------------------------------ 텍스처 그리기

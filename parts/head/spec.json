@@ -7,20 +7,20 @@
    "yaw": 0,
    "reference": "reference/head_front.png",
    "ref_size": [
-    422,
-    354
+    489,
+    483
    ],
    "m_per_px": 0.000976,
    "source": "Crop_and_upscale_character_pose_cf4e5209.png",
    "source_rect": [
-    537,
-    204,
-    959,
+    517,
+    75,
+    1006,
     558
    ],
    "origin_px": [
-    224.6,
-    180.9
+    244.6,
+    309.9
    ]
   },
   {
@@ -29,19 +29,19 @@
    "reference": "reference/head_side.png",
    "ref_size": [
     619,
-    561
+    707
    ],
-   "m_per_px": 0.000647,
+   "m_per_px": 0.000596,
    "source": "Crop_and_upscale_image_section_9f286e79.png",
    "source_rect": [
     1016,
-    140,
+    111,
     1635,
-    701
+    818
    ],
    "origin_px": [
-    268.8,
-    274.6
+    274.6,
+    483.5
    ]
   },
   {
@@ -50,19 +50,19 @@
    "reference": "reference/head_back.png",
    "ref_size": [
     561,
-    666
+    701
    ],
-   "m_per_px": 0.000647,
+   "m_per_px": 0.000596,
    "source": "Crop_and_upscale_image_section_9f286e79.png",
    "source_rect": [
     1682,
-    152,
+    117,
     2243,
     818
    ],
    "origin_px": [
-    280.2,
-    275.5
+    274.4,
+    483.4
    ]
   }
  ],
@@ -81,9 +81,8 @@
   }
  },
  "assembly": "원점 = 머리 중심. 조립 때 head 뼈에 붙인다. 눈 자리는 eye 부위로 바꿔 끼운다.",
- "kind": "deform",
  "layers": {
-  "note": "사용자가 준 분리 레이어(초록 배경 제거됨, RGBA). 정면 전신 그림(1530x2720)의 좌표계에 맞춰져 있다. B* 는 2048x2048 이고 전신 그림의 (462,170)-(1062,770) 영역을 덮는다(전신px = 462 + u*600/2048, 170 + v*600/2048). A* 는 전신 그림과 같은 1530x2720. 정면 기준 그림(head_front)의 px = 전신px - (537,204).",
+  "note": "사용자가 준 분리 레이어(초록 배경 제거됨, RGBA). 정면 전신 그림(1530x2720)의 좌표계에 맞춰져 있다. B* 는 2048x2048 이고 전신 그림의 (462,170)-(1062,770) 영역을 덮는다(전신px = 462 + u*600/2048, 170 + v*600/2048). A* 는 전신 그림과 같은 1530x2720. 정면 기준 그림(head_front)의 px = 전신px - (517,75).",
   "dir": "reference/layers",
   "body_rect_of_B": [
    462,
@@ -105,5 +104,29 @@
    "옆머리 두 장은 머리 상자 아래(전신 y=770)에서 잘려 있다 — 그 아래는 A1_back_hair 나 기준 그림을 재서 잇는다",
    "눈은 레이어에 없다 — parts/eye 의 것을 쓴다(자리만 standin)"
   ]
+ },
+ "kind": "deform",
+ "landmarks": {
+  "note": "세 각도의 기준점(원점)은 정수리 높이가 같도록 맞췄다: 원점은 정수리에서 0.283 m 아래, 턱 끝은 원점에서 약 0.09 m 아래. 정면과 옆 그림은 눈높이가 약 2 cm 어긋나게 그려져 있다(시안 자체의 차이) — 눈높이는 정면을 따른다.",
+  "front_body_display_px": {
+   "crown_y": 70,
+   "eye_y": 272,
+   "chin_y": 352,
+   "face_center_x": 556,
+   "scale": 1.36
+  },
+  "side_sheet_display_px": {
+   "crown_y": 103,
+   "eye_y": 455,
+   "chin_y": 640,
+   "nose_tip_x": 925,
+   "ear_x": 1115,
+   "scale": 1.168
+  },
+  "back_sheet_display_px": {
+   "crown_y": 108,
+   "center_x": 1675,
+   "scale": 1.168
+  }
  }
 }

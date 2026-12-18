@@ -101,11 +101,11 @@
   },
   {
    "round": 5,
-   "silhouette": 29.21,
-   "proportion": 15.32,
-   "color": 10.63,
-   "auto": 55.16,
-   "tris": 10336,
+   "silhouette": 29.2,
+   "proportion": 15.26,
+   "color": 10.57,
+   "auto": 55.03,
+   "tris": 10330,
    "audited": false
   }
  ]

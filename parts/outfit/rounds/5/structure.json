@@ -1,6 +1,6 @@
 {
  "part": "outfit",
- "tris_part": 10336,
+ "tris_part": 10330,
  "tris_standin": 0,
  "tri_budget": 11500,
  "materials": [
@@ -113,7 +113,7 @@
   },
   {
    "name": "outfit_straps",
-   "tris": 1710,
+   "tris": 1704,
    "parent": null,
    "materials": [
     "outfit_mat"
