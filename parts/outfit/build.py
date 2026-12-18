@@ -628,7 +628,7 @@ def _sheet(spec, name, cells, step, depth_fn, u_off, obj_verts, obj_faces, obj_u
                 px, py = a * step, b * step
                 index[(a, b)] = len(obj_verts)
                 obj_verts.append(partlib.px_to_world(spec, px, py, -depth_fn(px, py), name))
-                obj_uvs.append((u_off + 0.5 * px / w, 1 - py / h))
+                obj_uvs.append((u_off + 0.5 * min(px, w - 1.0) / w, 1 - py / h))   # 그림 폭을 넘는 칸이 옆 타일을 찍지 않게
             quad.append(index[(a, b)])
         obj_faces.append(quad if name == "front" else quad[::-1])
 

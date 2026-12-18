@@ -1,6 +1,6 @@
 {
  "part": "boot",
- "tris_part": 1562,
+ "tris_part": 1654,
  "tris_standin": 0,
  "tri_budget": 1700,
  "materials": [
@@ -20,25 +20,25 @@
  "objects": [
   {
    "name": "boot_body",
-   "tris": 998,
+   "tris": 1078,
    "parent": null,
    "materials": [
     "boot_mat"
    ],
    "shape_keys": [],
    "depth_min_m": -0.09592,
-   "depth_max_m": 0.09108
+   "depth_max_m": 0.09196
   },
   {
    "name": "boot_laces",
-   "tris": 14,
+   "tris": 26,
    "parent": "boot_body",
    "materials": [
     "boot_mat"
    ],
    "shape_keys": [],
-   "depth_min_m": -0.01973,
-   "depth_max_m": 0.02726
+   "depth_min_m": -0.02032,
+   "depth_max_m": 0.01316
   },
   {
    "name": "boot_ribbon",

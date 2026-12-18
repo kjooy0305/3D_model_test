@@ -1,0 +1,131 @@
+{
+ "part": "accessory",
+ "tris_part": 1812,
+ "tris_standin": 0,
+ "tri_budget": 2000,
+ "materials": [
+  "accessory_mat"
+ ],
+ "images": [
+  {
+   "name": "accessory_tex",
+   "size": [
+    1865,
+    786
+   ],
+   "file": "parts/accessory/tex/accessory_tex.png"
+  }
+ ],
+ "objects": [
+  {
+   "name": "accessory_bow",
+   "tris": 204,
+   "parent": null,
+   "materials": [
+    "accessory_mat"
+   ],
+   "shape_keys": [],
+   "depth_min_m": -0.0039,
+   "depth_max_m": 0.0011
+  },
+  {
+   "name": "accessory_chain_tag",
+   "tris": 178,
+   "parent": null,
+   "materials": [
+    "accessory_mat"
+   ],
+   "shape_keys": [],
+   "depth_min_m": -0.0023,
+   "depth_max_m": 0.0008
+  },
+  {
+   "name": "accessory_charm_a",
+   "tris": 142,
+   "parent": null,
+   "materials": [
+    "accessory_mat"
+   ],
+   "shape_keys": [],
+   "depth_min_m": -0.002,
+   "depth_max_m": 0.0007
+  },
+  {
+   "name": "accessory_charm_b",
+   "tris": 138,
+   "parent": null,
+   "materials": [
+    "accessory_mat"
+   ],
+   "shape_keys": [],
+   "depth_min_m": -0.002,
+   "depth_max_m": 0.0007
+  },
+  {
+   "name": "accessory_cross",
+   "tris": 456,
+   "parent": null,
+   "materials": [
+    "accessory_mat"
+   ],
+   "shape_keys": [],
+   "depth_min_m": -0.0038,
+   "depth_max_m": 0.001
+  },
+  {
+   "name": "accessory_cross_small",
+   "tris": 142,
+   "parent": null,
+   "materials": [
+    "accessory_mat"
+   ],
+   "shape_keys": [],
+   "depth_min_m": -0.0029,
+   "depth_max_m": 0.0008
+  },
+  {
+   "name": "accessory_dagger",
+   "tris": 124,
+   "parent": null,
+   "materials": [
+    "accessory_mat"
+   ],
+   "shape_keys": [],
+   "depth_min_m": -0.0033,
+   "depth_max_m": 0.0015
+  },
+  {
+   "name": "accessory_earring",
+   "tris": 230,
+   "parent": null,
+   "materials": [
+    "accessory_mat"
+   ],
+   "shape_keys": [],
+   "depth_min_m": -0.0026,
+   "depth_max_m": 0.0008
+  },
+  {
+   "name": "accessory_medal",
+   "tris": 80,
+   "parent": null,
+   "materials": [
+    "accessory_mat"
+   ],
+   "shape_keys": [],
+   "depth_min_m": -0.0038,
+   "depth_max_m": 0.001
+  },
+  {
+   "name": "accessory_ribbon",
+   "tris": 118,
+   "parent": null,
+   "materials": [
+    "accessory_mat"
+   ],
+   "shape_keys": [],
+   "depth_min_m": -0.0027,
+   "depth_max_m": 0.0009
+  }
+ ]
+}

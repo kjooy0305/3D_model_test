@@ -88,11 +88,11 @@ WRIST_TOP_LINES = [([(20, 450), (40, 446), (64, 444.5)], 6.0), ([(77.5, 444.5), 
 STRAP_TOP_SHADE = ([(100, 298), (125, 304.5), (150, 315), (172, 327)], 7.0)       # 가운데 띠 윗면 오른쪽의 굵은 먹 그늘
 STRAP_END_FACE = [(33, 299), (49, 296), (49, 349), (33, 349)]                    # 가운데 띠 왼쪽 끝 면
 # 버클 막대(밝은 선): (x0, y0, x1, y1, 굵기)
-BUCKLE_BARS = [            # 오른쪽 3줄. 굵기는 위 BAR_TAPER[0] 배 -> 아래 BAR_TAPER[1] 배로 굵어진다
-    (121, 306, 112, 348, 2.4), (133, 308, 123, 352, 2.6), (143, 316, 135, 357, 2.2),
+BUCKLE_BARS = [            # 오른쪽 3줄: (x0, y0, x1, y1, 굵기, 속 굵기). 속 굵기 > 0 이면 흰 테 안에 띠 색 속이 보이는 막대
+    (119, 305.5, 112.5, 348, 4.6, 1.8), (132, 308, 123, 352, 4.6, 1.8), (142.5, 316, 135.5, 357, 1.8, 0.0),
 ]
-BAR_TAPER = (0.7, 1.25)
-BUCKLE_PIECE = dict(poly=[(77, 300), (88, 299.5), (84.5, 338), (75.5, 338)], line=[(82.5, 303), (79.5, 335)], line_w=1.4)  # 왼쪽 흰 조각과 그 안의 먹선
+BUCKLE_PIECE = dict(poly=[(76, 299.5), (89, 298.5), (86, 318), (80.5, 338), (74, 338)],
+                    line=[(82.5, 310), (80.5, 327)], line_w=1.0)   # 왼쪽 흰 조각과 그 안의 가는 금
 BUCKLE_FRAME = dict(rect=(48, 453, 64, 485), width=2.2)                           # 손목 버클 네모 고리
 BUCKLE_BAR = [(67, 446), (77, 445), (74, 490), (64, 491)]                         # 손목 버클의 흰 세로 막대
 WRIST_PLATES = [([(79, 450), (99, 452), (96, 488), (76, 487)], C_PLATE),          # 버클 오른쪽 회색 판 2개
@@ -185,6 +185,7 @@ HAND_SHINES = [             # 밝은 반사광 면(가는 줄 3개)
     [(78, 534), (73, 560), (68, 582), (63, 586), (58, 576), (62, 556), (69, 538)],
 ]
 HAND_SHINE_DIM = ([(86, 502), (68, 513), (55, 524), (51, 540), (51, 560), (54, 574)], 5.5)
+HAND_PAINT_END = 650        # 손등 바탕을 칠하는 아래 끝(손가락 뿌리의 먹 테두리 끝동을 덮는다)
 HAND_GAP = [(10.5, 565), (23, 572), (11, 583)]
 HAND_LINES = [              # 손목에서 부채꼴로 퍼지는 힘줄·손가락 사이 선(그림의 어두운 자리로 옮겨 다시 잰 값)
     ([(34.3, 500.8), (41.5, 525.7), (42.2, 550.9), (40.6, 577.8), (40.3, 605.3), (41.1, 632.6), (45.8, 658.6), (61.9, 678.0)], 2.0),
@@ -245,6 +246,7 @@ SWATCH_INK = 3.0            # 띠 뒷면 조각의 위·아래 먹선 굵기
 S = 2       # 텍스처 배율(기준 그림 1px = 2 텍셀)
 SS = 2      # 그릴 때 한 번 더 키웠다가 줄인다(계단 방지)
 OUTLINE_W = 3.2
+EDGE_CROPPED = -1.0  # 실루엣 왼쪽 끝이 이 값(px)보다 그림 가장자리에 붙은 줄은 테두리를 안 그린다. -1 = 끔(2.0 으로 켜 봐도 점수 차이가 없었다)
 EDGE_TRIM = 0.5     # 실루엣 양쪽 끝의 반쯤 비치는 1px 를 폭에서 뺀다(통이 기준보다 굵어지지 않게)
 
 
@@ -452,7 +454,7 @@ def paint(spec, ref, L, R):
             cv.line([(x0, y0), (x1, y1)], C_GLOVE, r0 + r1 - 2 * OUTLINE_W)
 
     # --- 손등(장갑) 바탕, 반사광 줄, 힘줄 선
-    hand = [(L(y), y) for y in range(500, 652, 4)] + [(R(y), y) for y in range(648, 498, -4)]
+    hand = [(L(y), y) for y in range(500, HAND_PAINT_END + 1, 4)] + [(R(y), y) for y in range(HAND_PAINT_END, 498, -4)]
     cv.poly(hand, C_GLOVE)
     cv.stroke(HAND_SHINE_DIM[0], C_SHINE_DIM, HAND_SHINE_DIM[1])
     for p in HAND_SHINES:
@@ -495,7 +497,8 @@ def paint(spec, ref, L, R):
     for pts, wd, col in KNOB_LINES:
         cv.stroke(pts, col, wd, 0.7)
     ins = OUTLINE_W / 2 - 0.3
-    cv.line([(L(y) + ins, y) for y in lower], C_INK, OUTLINE_W)
+    left = [(L(y) + ins, y) for y in lower if L(y) > EDGE_CROPPED]     # 그림 왼쪽 끝에 잘린 줄에는 테두리가 없다
+    cv.line(left, C_INK, OUTLINE_W)
     cv.line([(R(y) - ins, y) for y in lower], C_INK, OUTLINE_W)
 
     es = LEFT_EDGE_SHADE
@@ -520,12 +523,13 @@ def paint(spec, ref, L, R):
     cv.poly([(x0 - 2, y0 - 2), (x1 + 2, y0 - 2), (x1 + 2, y1 + 2), (x0 - 2, y1 + 2)], C_INK)
     cv.poly([(x0, y0), (x1, y0), (x1, y1), (x0, y1)], C_FRAME_IN, C_FRAME, fr["width"])
     cv.poly(BUCKLE_BAR, C_METAL, C_INK, 1.6)
-    for x0, y0, x1, y1, wd in BUCKLE_BARS:
-        xm, ym = (x0 + x1) / 2, (y0 + y1) / 2
-        cv.line([(x0, y0), (xm, ym)], C_METAL, wd * BAR_TAPER[0])
-        cv.line([(xm, ym), (x1, y1)], C_METAL, wd * BAR_TAPER[1])
+    for x0, y0, x1, y1, wd, core in BUCKLE_BARS:
+        cv.line([(x0, y0), (x1, y1)], C_METAL, wd)
+        if core:
+            dx, dy = (x1 - x0) * 0.06, (y1 - y0) * 0.06
+            cv.line([(x0 + dx, y0 + dy), (x1 - dx, y1 - dy)], C_STRAP_END, core)
     cv.poly(BUCKLE_PIECE["poly"], C_METAL)
-    cv.line(BUCKLE_PIECE["line"], C_INK, BUCKLE_PIECE["line_w"])
+    cv.line(BUCKLE_PIECE["line"], C_LINE_MID, BUCKLE_PIECE["line_w"])
     cv.poly(STRAP_TAB, C_METAL, C_INK, 1.6)
     paint_back_columns(cv, w, h)
     return cv.result()

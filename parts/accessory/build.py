@@ -3,14 +3,16 @@
 만드는 방법 (RULES 6번 범위 안)
 - 항목마다 기준 그림에서 **바깥 윤곽 1개(구멍 포함)** 만 딴다. 이 윤곽이 텍스처의 투명 경계(0.5 자르기)가 되고,
   같은 윤곽을 조금 넓혀 단순화한 다각형이 두께 있는 판(앞·뒤·옆면)이 된다.
-- 항목 안에서 뚜렷이 구분되는 면(굵은 그늘, 밝은 날, 하이라이트)은 **항목당 4개까지만** 윤곽을 딴다.
+- 항목 안에서 뚜렷이 구분되는 면(굵은 먹 덩어리, 밝은 날)은 **항목당 4개까지만** 윤곽을 딴다(INNER_FACE_MAX).
 - 안쪽 그림은 전부 수치로 새로 그린다:
-  · 먹선 = 윤곽에서 안쪽으로 OUTLINE px 까지,   · 테두리선(inset) = 윤곽에서 d px 들여 그은 선,
-  · 등줄(ridge) = 윤곽의 가운데 축(폭이 좁은 날·살의 중심선),   · 손으로 적은 선·타원(LINES, ELLIPSES).
-- 기준 그림의 픽셀은 텍스처에 들어가지 않는다. 색은 항목별 대표색(중앙값) 네 가지만 잰다.
+  · 먹선 = 윤곽에서 안쪽으로 ow px 까지(빛 쪽 가장자리는 가늘고 그늘 쪽은 굵다),
+  · 금속 면 명암 = 가장자리 방향과 빛 방향(LIGHT_DIR)의 내적으로 hi ↔ shade 사이를 칠한다,
+  · 등줄(ridge) = 윤곽의 가운데 축,  · 테두리선(inset) = 윤곽에서 d px 들여 그은 선,
+  · 손으로 적은 다각형·선·타원(POLYS, LINES, ELLIPSES, RECTS).
+- 기준 그림의 픽셀은 텍스처에 들어가지 않는다. 색은 항목별 대표색(중앙값) 여섯 가지만 잰다.
 
 물체: accessory_<이름> 10개. 원점 = 매달리는 위쪽 끝(윤곽의 맨 위 점, 나비 리본은 매듭 꼭대기). 쉐이프키·웨이트 없음(rigid).
-입체: 판의 뒤 모서리를 비스듬히 깎고, 앞 면에 볼록한 덩어리(BUMPS: 받침·매듭·메달 앞면·태그·칼날 등줄)를 얹는다.
+입체: 두께 있는 판 + 앞 면에 얹은 볼록한 덩어리(BUMPS: 받침·매듭·메달 앞면·태그·날 등줄).
 """
 import os
 import sys
@@ -34,8 +36,6 @@ INNER_FACE_MAX = 4        # 항목당 안쪽 면 윤곽 개수 상한 (RULES 6�
 INNER_OPEN_PX = {"ink": 2, "mid": 2, "light": 2}   # 이보다 가는 것은 면이 아니라 선으로 보고 뽑지 않는다
 INNER_MIN_AREA_PX = 120
 INNER_EPS_PX = 1.2
-OUTLINE_BAND_PX = 7       # 바깥 먹선 굵기를 잴 때 보는 가장자리 띠의 폭
-OUTLINE_MIN_PX, OUTLINE_MAX_PX = 2.0, 4.5
 RIDGE_GRAD_MAX = 0.55     # 가운데 축 판정(가장자리까지 거리의 기울기가 이보다 작으면 축)
 EDGE_SHRINK_PX = 0.5      # 0.93 에서 딴 윤곽은 흐린 가장자리만큼 넓다. 텍스처 윤곽을 이만큼 안으로 들인다
 OW_SCALE = 1.05          # 먹선 굵기 표(ow)에 곱하는 값. 렌더가 가장자리 먹선을 0.5px 쯤 회색으로 풀어서 그만큼 굵게 한다
@@ -44,6 +44,7 @@ TEX_SS = 2                # 텍스처를 2배로 그렸다가 줄여 가장자�
 # 빛 방향: 기준 그림에서 "가장자리가 왼쪽·위에 있는 면"이 밝고(밝기 0.72) "오른쪽·아래에 있는 면"이 어둡다(0.55).
 # 가장자리에서 안쪽을 향하는 방향과 이 벡터의 내적이 +1 이면 밝은 면, -1 이면 그늘 면 (픽셀 좌표, y 아래)
 LIGHT_DIR = (0.7071, 0.7071)
+EMBOSS_STEP = 0.25        # 밝은 면/그늘 면 경계가 풀리는 폭(lit 0~1 기준). 1 이면 2회차의 부드러운 그라데이션
 EMBOSS_FADE_PX = 3.0      # 면 명암이 바탕색으로 풀리는 폭
 
 # 항목별 설정
@@ -58,7 +59,7 @@ EMBOSS_FADE_PX = 3.0      # 면 명암이 바탕색으로 풀리는 폭
 #  shrink  : 텍스처 윤곽을 안으로 들이는 양(px). 없으면 EDGE_SHRINK_PX. 가늘고 긴 항목은 렌더에서 둘레가 0.5px 씩 부풀어 넓이가 4% 늘기에 1.0
 #  cut     : 기준 그림 테두리에서 잘린 변(r 오른쪽, b 아래). 그 변에는 먹선을 긋지 않는다
 ITEMS = {
-    "cross":       {"thick": 0.0020, "base": "mid", "ow": (4.0, 5.8), "emboss": 40, "inset": [],
+    "cross":       {"thick": 0.0020, "base": "mid", "ow": (3.8, 5.6), "emboss": 40, "inset": [],
                     "ridge": (9, 40, 3.4, "ink"), "hole_min": 0.93},
     "earring":     {"thick": 0.0016, "base": "mid", "ow": (2.8, 4.0), "emboss": 30, "inset": [],
                     "ridge": (5, 30, 2.0, "ink"), "hole_min": 0.88, "cut": "r"},
@@ -76,7 +77,7 @@ ITEMS = {
                     "ridge": None, "hole_min": 0.93},
     "chain_tag":   {"thick": 0.0016, "base": "dark", "ow": (2.8, 3.4), "emboss": None, "inset": [],
                     "ridge": None, "hole_min": 0.93, "inner": {"light": 4}, "shrink": 1.0},
-    "dagger":      {"thick": 0.0030, "base": "mid", "ow": (3.0, 3.8), "emboss": 12, "inset": [],
+    "dagger":      {"thick": 0.0030, "base": "mid", "ow": (2.6, 3.4), "emboss": 12, "inset": [],
                     "ridge": (3.5, 30, 1.6, "shade"), "hole_min": 0.975, "inner": {"light": 1, "ink": 3}, "shrink": 1.0},
 }
 # 물체 원점(매달리는 위쪽 끝)을 윤곽 맨 위 점이 아닌 곳에 두는 항목 (기준 그림 픽셀)
@@ -233,6 +234,8 @@ ELLIPSES = {
                   (1702, 630, 5, 6, 0, "hi"), (1668, 683, 2.5, 4, 0, "hi"), (TAG_SYM[0], 722, 3, 5, 0, "hi")],
     "dagger": [(1791, 130, 4, 6, 0, "light"), (1820, 130, 4, 6, 0, "light")],          # 자루 양옆 구슬
 }
+# 판(입체)에서도 실제로 잘라 낼 'hole' 다각형: 항목 → POLYS 안의 순번
+GEO_CUT = {"bow": [1]}
 # 넓은 면 채움(윤곽 안에서만 칠해진다): (x0, y0, x1, y1, 색)
 RECTS = {
     "chain_tag": [(1637, 20, 1735, 240, "mid"), (1637, 240, 1735, 348, "hi")],        # 위쪽 회색 고리 둘, 그 아래 밝은 가는 막대 (그 아래는 검은 바탕)
@@ -244,6 +247,7 @@ SWATCH_X0_PX = 60
 SWATCH_STEP_PX = 40
 SWATCH_HALF_PX = 14
 # 입체: 뒤 모서리 깎기와 앞 면의 볼록한 덩어리
+BACK_OW_PX = 3.5          # 뒤 면 타일의 바깥 먹선 굵기(px)
 BACK_CHAMFER_PX = 0.0     # 뒤 면을 안으로 들여 옆면을 비스듬히 깎는 양(px). 0 = 끔: 깎으면 앞 면의 투명 여백 너머로 비스듬한 옆면이 비쳐 정면 윤곽에 회색 테가 생긴다
 BUMP_LIFT_M = 0.0003      # 덩어리 테두리를 앞 면에서 띄우는 거리(겹침 깜빡임 방지)
 BUMP_PROFILE = [(1.0, 0.0), (0.6, 0.7)]   # 돔 단면: (반지름 비율, 높이 비율), 꼭대기는 (0, 1)
@@ -298,7 +302,18 @@ def _measure(spec, only=None):
         smooth = lambda k: ndi.gaussian_filter(k.astype(float), FINE_SMOOTH_PX) > 0.5
         tight = ndi.binary_fill_holes((mn < FINE_EDGE_MAX) & m)
         fine_outer = partlib.contours_of(smooth(tight), 40, FINE_EPS_PX)[0] + off
-        geo_outer = partlib.contours_of(ndi.binary_dilation(m, iterations=GEO_MARGIN_PX), 40, OUTER_EPS_PX)[0] + off
+        # 판 다각형: 손으로 적은 'hole' 다각형 가운데 GEO_CUT 에 든 것은 판에서도 실제로 잘라 낸다(투명으로만 깎으면 비스듬히 볼 때 판 옆면이 비친다)
+        mg = m.copy()
+        if name in GEO_CUT:
+            from PIL import Image, ImageDraw
+            cutm = Image.new("L", (m.shape[1], m.shape[0]), 0)
+            for pi in GEO_CUT[name]:
+                ImageDraw.Draw(cutm).polygon([(x - cx0, y - cy0) for x, y in POLYS[name][pi][1]], fill=255)
+            mg &= ~ndi.binary_dilation(np.asarray(cutm) > 0, iterations=GEO_MARGIN_PX + 1)
+            gl, gn_ = ndi.label(mg)
+            if gn_ > 1:
+                mg = gl == (1 + int(np.argmax(ndi.sum(mg, gl, range(1, gn_ + 1)))))
+        geo_outer = partlib.contours_of(ndi.binary_dilation(mg, iterations=GEO_MARGIN_PX), 40, OUTER_EPS_PX)[0] + off
         # 구멍: 전부 투명으로 뚫고, 큰 것만 판에도 뚫는다
         hl, hn = ndi.label(m & (mn >= cfg["hole_min"]) & ndi.binary_erosion(tight, iterations=2))
         hareas = ndi.sum(np.ones_like(hl), hl, range(1, hn + 1)) if hn else []
@@ -390,6 +405,7 @@ def _paint(spec, meas):
     S = TEX_SS
     rgb = np.full((h * S, w * S, 3), 255, np.uint8)
     alpha = np.zeros((h * S, w * S), np.uint8)
+    back_rgb = np.full((h * S, w * S, 3), 255, np.uint8)     # 뒤 면 타일: 무늬 없이 바탕색 + 바깥 먹선만
     PAD = 10
     for i, it in enumerate(spec["items"]):
         name = it["name"]
@@ -432,7 +448,9 @@ def _paint(spec, meas):
         a = np.asarray(im).copy().astype(float)
         # 2) 금속 면 명암: 가장자리가 빛 쪽이면 hi, 반대면 shade, 깊이 emboss px 에서 바탕색으로 풀린다
         if cfg["emboss"]:
-            tone = np.asarray(col["shade"], float) + lit[..., None] * (np.asarray(col["hi"], float) - np.asarray(col["shade"], float))
+            # 등줄을 경계로 빛 쪽 반은 hi, 그늘 쪽 반은 shade 의 "면"으로 나눈다(경계는 EMBOSS_STEP 폭으로만 풀린다)
+            lit2 = np.clip((lit - 0.5) / EMBOSS_STEP + 0.5, 0, 1)
+            tone = np.asarray(col["shade"], float) + lit2[..., None] * (np.asarray(col["hi"], float) - np.asarray(col["shade"], float))
             wgt = np.clip((cfg["emboss"] - edt) / EMBOSS_FADE_PX, 0, 1)[..., None]
             a = a * (1 - wgt) + tone * wgt
         im = Image.fromarray(a.round().astype(np.uint8))
@@ -475,6 +493,10 @@ def _paint(spec, meas):
         reg_rgb = rgb[Y0:Y1, X0:X1]
         reg_rgb[near] = a[near]
         alpha[Y0:Y1, X0:X1][solid] = 255
+        bk = np.empty((ch, cw, 3), np.uint8)
+        bk[:] = col["shade"] if cfg["base"] == "mid" else col["base"]
+        bk[edt < BACK_OW_PX] = col["ink"]
+        back_rgb[Y0:Y1, X0:X1][near] = bk[near]
         # 8) 옆면 색 칸
         sx = SWATCH_X0_PX + i * SWATCH_STEP_PX
         side = col["shade"] if cfg["base"] == "mid" else col["ink"]
@@ -483,8 +505,11 @@ def _paint(spec, meas):
         alpha[(SWATCH_Y_PX - SWATCH_HALF_PX) * S:(SWATCH_Y_PX + SWATCH_HALF_PX) * S,
               (sx - SWATCH_HALF_PX) * S:(sx + SWATCH_HALF_PX) * S] = 255
     out_rgb = np.asarray(Image.fromarray(rgb).resize((w, h), Image.LANCZOS))
+    out_back = np.asarray(Image.fromarray(back_rgb).resize((w, h), Image.LANCZOS))
     out_a = np.asarray(Image.fromarray(alpha).resize((w, h), Image.BOX))
-    return np.dstack([out_rgb, np.where(out_a > 127, 255, 0).astype(np.uint8)])
+    out_a = np.where(out_a > 127, 255, 0).astype(np.uint8)
+    # 위 절반 = 앞 면 그림, 아래 절반 = 뒤 면 그림(같은 윤곽, 민면). 텍스처 크기 w x 2h
+    return np.vstack([np.dstack([out_rgb, out_a]), np.dstack([out_back, out_a])])
 
 
 # ------------------------------------------------------------------ 형태 만들기
@@ -564,12 +589,12 @@ def _plate(name, spec, outer_px, holes_px, thick, origin_px, swatch_px, material
     def add(px, py, depth, uv=None):
         x, y, z = partlib.px_to_world(spec, px, py, depth)
         verts.append((x - ox, y - oy, z - oz))
-        uvs.append(uv if uv else (px / w, 1 - py / h))
+        uvs.append(uv if uv else (px / w, 1 - py / (2 * h)))          # 앞 면 타일(텍스처 위 절반)
         return len(verts) - 1
     for px, py in flat:                               # 앞 면
         add(px, py, -thick / 2)
     for px, py in flat_back:                          # 뒤 면(안으로 들인 고리)
-        add(px, py, thick / 2)
+        add(px, py, thick / 2, (px / w, 1 - (py + h) / (2 * h)))      # 뒤 면 타일(텍스처 아래 절반)
     tris = tessellate_polygon([[Vector((p[0], -p[1], 0)) for p in lp] for lp in loops])
     faces = []
     for a, b, c in tris:
@@ -580,7 +605,7 @@ def _plate(name, spec, outer_px, holes_px, thick, origin_px, swatch_px, material
         faces.append((a, b, c))
         faces.append((n + a, n + c, n + b))
     # 옆면: 정점을 따로 두어 색 칸 UV 를 준다
-    su = (swatch_px[0] / w, 1 - swatch_px[1] / h)
+    su = (swatch_px[0] / w, 1 - swatch_px[1] / (2 * h))
     start = 0
     for lp in loops:
         k = len(lp)

@@ -25,8 +25,8 @@
     "outfit_mat"
    ],
    "shape_keys": [],
-   "depth_min_m": -0.101,
-   "depth_max_m": 0.14176
+   "depth_min_m": -0.1014,
+   "depth_max_m": 0.14216
   },
   {
    "name": "outfit_harness",
@@ -36,8 +36,8 @@
     "outfit_mat"
    ],
    "shape_keys": [],
-   "depth_min_m": -0.10847,
-   "depth_max_m": 0.13012
+   "depth_min_m": -0.10887,
+   "depth_max_m": 0.13052
   },
   {
    "name": "outfit_hem",
@@ -47,8 +47,8 @@
     "outfit_mat"
    ],
    "shape_keys": [],
-   "depth_min_m": -0.10212,
-   "depth_max_m": 0.10499
+   "depth_min_m": -0.10252,
+   "depth_max_m": 0.10539
   },
   {
    "name": "outfit_inner",
@@ -58,8 +58,8 @@
     "outfit_mat"
    ],
    "shape_keys": [],
-   "depth_min_m": -0.09197,
-   "depth_max_m": 0.09197
+   "depth_min_m": -0.09237,
+   "depth_max_m": 0.09237
   },
   {
    "name": "outfit_robe",
@@ -69,8 +69,8 @@
     "outfit_mat"
    ],
    "shape_keys": [],
-   "depth_min_m": -0.10424,
-   "depth_max_m": 0.13686
+   "depth_min_m": -0.10464,
+   "depth_max_m": 0.13726
   },
   {
    "name": "outfit_skirt",
@@ -80,8 +80,8 @@
     "outfit_mat"
    ],
    "shape_keys": [],
-   "depth_min_m": -0.09197,
-   "depth_max_m": 0.09121
+   "depth_min_m": -0.09237,
+   "depth_max_m": 0.09161
   },
   {
    "name": "outfit_sleeve_l",
@@ -94,8 +94,8 @@
     "Basis",
     "sleeve_lift"
    ],
-   "depth_min_m": -0.05495,
-   "depth_max_m": 0.05496
+   "depth_min_m": -0.05535,
+   "depth_max_m": 0.05499
   },
   {
    "name": "outfit_sleeve_r",
@@ -108,8 +108,8 @@
     "Basis",
     "sleeve_lift"
    ],
-   "depth_min_m": -0.05496,
-   "depth_max_m": 0.05496
+   "depth_min_m": -0.05506,
+   "depth_max_m": 0.05532
   },
   {
    "name": "outfit_straps",
@@ -119,8 +119,8 @@
     "outfit_mat"
    ],
    "shape_keys": [],
-   "depth_min_m": -0.10624,
-   "depth_max_m": 0.10999
+   "depth_min_m": -0.10664,
+   "depth_max_m": 0.11039
   }
  ]
 }
