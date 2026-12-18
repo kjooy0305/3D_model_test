@@ -74,6 +74,7 @@ STRAPS = [
 STRAP_DEPTH_RATIO = 0.86     # 띠 고리의 앞뒤 반지름 / 좌우 반지름 (팔보다 조금 크게)
 STRAP_OVER = 1.06            # 띠 고리의 좌우 반지름을 띠 폭의 절반보다 이만큼 크게(양 끝에 두께가 남는다)
 STRAP_BULGE = 3.0            # 띠 앞면 가운데가 볼록 나온 양(px). 네모 상자 단면을 둥글린다
+STRAP_PLAIN_TO = 0.6         # 뒷면 UV 가 찍는 세로 범위의 아래 끝(띠 높이의 비율. 그 아래에는 흰 조각이 있다)
 STRAP_SHADOW_W = 5.0         # 띠 아랫변의 굵은 먹 그림자
 STRAP_END_FACE = [(33, 299), (49, 296), (49, 349), (33, 349)]                    # 가운데 띠 왼쪽 끝 면
 # 버클 막대(밝은 선): (x0, y0, x1, y1, 굵기)
@@ -189,11 +190,12 @@ FINGER_ROOT_IN = 12.0       # 손가락 뿌리를 손등 통 안으로 묻는 �
 KNUCKLE_HALF = 4.0          # 마디마다 받침 고리 2개를 마디 중심에서 이만큼 떨어뜨려 놓는다(px)
 
 FACE_SMOOTH = 1.2           # 손가락 살 윤곽을 따기 전에 마스크를 흐리는 정도(px)
-OUTLINE_BANDAGE = 4.6       # 붕대·커프 쪽 바깥 먹선 굵기(y < OUTLINE_SPLIT_Y)
+OUTLINE_BANDAGE = 5.2       # 붕대·커프 쪽 바깥 먹선 굵기(y < OUTLINE_SPLIT_Y)
 OUTLINE_SPLIT_Y = 300
 S = 2       # 텍스처 배율(기준 그림 1px = 2 텍셀)
 SS = 2      # 그릴 때 한 번 더 키웠다가 줄인다(계단 방지)
 OUTLINE_W = 3.2
+EDGE_TRIM = 0.5     # 실루엣 양쪽 끝의 반쯤 비치는 1px 를 폭에서 뺀다(통이 기준보다 굵어지지 않게)
 
 
 # ================================================================== 재기
@@ -215,7 +217,7 @@ def measure_edges(ref):
     for y in ys:
         r = _largest_run(fig[y])
         if r:
-            left[y], right[y] = r
+            left[y], right[y] = r[0] + EDGE_TRIM, r[1] - EDGE_TRIM
     out = []
     for arr, ok in ((left, ARM_LEFT_OK), (right, ARM_RIGHT_OK)):
         keep = np.zeros(h, bool)
@@ -564,7 +566,8 @@ def build_strap(spec, st):
             verts.append(partlib.px_to_world(spec, x, y, dep))
             front.append((x / w, 1 - y / h))
         xm = st["plain"][0] + (x - cols[0]) / (cols[-1] - cols[0]) * (st["plain"][1] - st["plain"][0])
-        pt, pb = _poly_y(st["top"], xm) + OUTLINE_W + 2, _poly_y(st["bot"], xm) - STRAP_SHADOW_W - 2
+        yt2, yb2 = _poly_y(st["top"], xm), _poly_y(st["bot"], xm)
+        pt, pb = yt2 + OUTLINE_W + 2, yt2 + (yb2 - yt2) * STRAP_PLAIN_TO
         for y in (pt, (pt + pb) / 2, pb, pb, pt):
             plain.append((xm / w, 1 - y / h))
     for i in range(len(cols) - 1):

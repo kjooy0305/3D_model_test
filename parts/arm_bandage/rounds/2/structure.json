@@ -25,8 +25,8 @@
     "arm_bandage_mat"
    ],
    "shape_keys": [],
-   "depth_min_m": -0.03752,
-   "depth_max_m": 0.03752
+   "depth_min_m": -0.03731,
+   "depth_max_m": 0.03731
   },
   {
    "name": "arm_bandage_fingers",
@@ -47,8 +47,8 @@
     "arm_bandage_mat"
    ],
    "shape_keys": [],
-   "depth_min_m": -0.01331,
-   "depth_max_m": 0.01331
+   "depth_min_m": -0.01317,
+   "depth_max_m": 0.01317
   },
   {
    "name": "arm_bandage_straps",

@@ -133,6 +133,11 @@ def main():
     print(json.dumps({k: metrics[k] for k in ("silhouette", "proportion", "color", "auto_total")}, ensure_ascii=False))
     for r in rows:
         print("  ", json.dumps(r, ensure_ascii=False))
+    try:   # 확인 페이지 요약도 함께 갱신
+        import subprocess
+        subprocess.run([sys.executable, os.path.join(ROOT, "tools", "make_status.py")], capture_output=True, timeout=60)
+    except Exception:
+        pass
 
 
 if __name__ == "__main__":

@@ -138,6 +138,15 @@ def main():
         set_key(key, val)
         render(sc, os.path.join(out, f"{v0['name']}_{key}.png"), w, h)
         set_key(key, 0.0)
+    # spec 에 없더라도 쉐이프키가 있으면 한 장씩 남긴다(감사관이 움직임을 눈으로 확인하도록)
+    extra = set()
+    for ob in bpy.data.objects:
+        if ob.type == "MESH" and ob.data.shape_keys:
+            extra |= {k.name for k in ob.data.shape_keys.key_blocks[1:]}
+    for key in sorted(extra - set(tests.get("shape_keys", {}))):
+        set_key(key, 1.0)
+        render(sc, os.path.join(out, f"{v0['name']}_{key}.png"), w, h)
+        set_key(key, 0.0)
     for name, mv in tests.get("moves", {}).items():
         ob = bpy.data.objects.get(mv["object"])
         if ob is None:
