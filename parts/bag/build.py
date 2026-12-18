@@ -31,7 +31,11 @@ BOT_L, BOT_R = 553.0, 602.0
 # 아랫변: 뒤쪽 모서리는 옆 그림의 높이(sy 534 = fy 553), 앞쪽 모서리는 앞 그림에서 잰 곡선(fx, fy).
 BOT_BACK = 553.0
 BOT_FRONT = [(62, 553), (80, 560), (140, 576), (200, 584), (260, 593), (320, 600), (400, 602), (455, 600), (485, 596)]
-BOT_LIP_POW = 60.0      # 앞 모서리에서 뒤로 갈수록 얼마나 빨리 뒤쪽 높이로 돌아가는가(클수록 앞쪽에만 몰린다)
+# 바닥면이 앞 모서리에서 뒤로 가며 뒤쪽 높이로 돌아가는 곡선: (깊이 비율 0=앞 1=뒤, 앞 그림 높이를 따르는 몫).
+# 3회차: 얇은 판 자락(두께 6px)을 없애고 바닥 자체가 앞쪽에서 둥글게 처지게 했다(옆에서 가시, 뒤에서 따로 달린 판으로 보였다).
+BOT_SAG = [(0.0, 1.0), (0.15, 0.2), (0.30, 0.0), (1.0, 0.0)]
+BOT_FLAT_FROM = 0.30     # 이 깊이 비율부터 뒤는 평평한 바닥(옆 그림의 아랫변 높이)
+SIDE_DZ = (-0.7,)        # 고리 옆 변의 중간 점(깊이 비율 0.15 = BOT_SAG 의 꺾이는 자리)
 # t(0=윗변, 1=아랫변) 별 앞 그림 좌우 끝 fx
 BODY_X = [(0.00, 115, 478), (0.03, 86, 500), (0.08, 70, 508), (0.20, 62, 513), (0.40, 57, 512),
           (0.60, 49, 508), (0.80, 43, 507), (0.93, 43, 507), (0.98, 50, 500), (1.00, 62, 485)]
@@ -44,9 +48,9 @@ BODY_Y = [(0.00, 40, 128), (0.03, 32, 130), (0.06, 23, 135), (0.10, 18, 143), (0
           (0.66, 1, 185), (0.72, 2, 189), (0.80, 1, 184), (0.84, 0, 179), (0.87, 2, 168), (0.90, 10, 166),
           (0.93, 13, 152), (0.96, 18, 148), (0.98, 23, 140), (1.00, 32, 134)]
 BODY_T = [0.0, 0.03, 0.08, 0.20, 0.33, 0.45, 0.60, 0.72, 0.80, 0.86, 0.93, 0.98, 1.0]
-RING_N = 20            # 고리 한 바퀴의 점 수(앞·뒤 변 5점씩, 옆 변 가운데 1점씩, 모서리마다 깎은 점 2개)
-SKIRT_T = 6.0          # 앞으로 낮춘 아랫변(앞판 자락)의 두께(px)
-RING_R = 6.0           # 모서리를 깎는 크기(px). 깎은 면은 먹선색으로 칠해 앞·옆 어느 쪽에서 봐도 바깥 먹선이 된다
+RING_N = 20            # 고리 한 바퀴의 점 수(앞·뒤 변 5점씩, 옆 변 1점씩, 모서리마다 깎은 점 2개)
+RING_R = 6.0           # 모서리를 깎는 크기(px, 좌우 방향). 깎은 면은 먹선색으로 칠해 앞·옆 어느 쪽에서 봐도 바깥 먹선이 된다
+RING_RZ = 3.5          # 깎는 크기(앞뒤 방향). 옆 그림의 바깥 먹선은 3~4px 라 좌우보다 작게 깎는다
 
 # 덮개: 몸통 위쪽 3분의 1 을 덮는 껍질. 아랫변의 왼쪽/오른쪽 끝 높이(fy), 몸통보다 부푼 두께(px)
 FLAP_BOT_L, FLAP_BOT_R = 252.0, 290.0
@@ -66,7 +70,24 @@ PLATE_MARKS = [(118, 326, 146, 340), (113, 345, 141, 358), (113, 364, 141, 370)]
 DIAMOND = [(240, 403), (256, 440), (284, 462), (256, 488), (235, 518), (221, 494), (192, 455), (224, 428)]
 DIAMOND_INNER = [(226, 462), (237, 466), (233, 497), (213, 466)]    # 안쪽에 비치는 가죽색 면
 LOCK = (342, 392, 378, 440)                                         # 붉은 자물쇠
-LOCK_HOLE = dict(cx=360, cy=420, rx=4, ry=6)
+LOCK_HOLE = dict(cx=360, cy=404, rx=6, ry=5)
+# 자물쇠 위 걸쇠 자리(어두운 면)와 은색 다리 2개, 덮개 징에서 내려오는 암적색 끈·분홍 끈·은색 대롱
+LOCK_SHACKLE = dict(rect=(348, 362, 376, 394), color=(62, 48, 47), legs=[[(351, 384), (352, 410)], [(373, 384), (374, 410)]],
+                    leg_w=2.5)
+RIBBON = dict(lines=[([(372, 266), (385, 262), (397, 257)], 4.0, (97, 66, 74)), ([(378, 270), (402, 268)], 5.0, (140, 100, 108)),
+                     ([(371, 268), (368, 284)], 3.0, (184, 162, 165)), ([(367, 306), (370, 334)], 1.5, (201, 186, 186)),
+                     ([(372, 306), (376, 334)], 1.5, (201, 186, 186))])
+# 왼쪽 옆 고리의 은색 버클(고리 + 소용돌이 혀)과 오른쪽 옆 고리의 네모 버클 틀
+LOOP_BUCKLE_L = dict(back=[(50, 222), (66, 216), (70, 236), (64, 274), (47, 272), (46, 245)], ring=(60, 228, 6.5, 6.5),
+                     ring_hole=(60, 228, 3.0, 3.0), tongue=(55, 256, 6.0, 13.0), curl=(55, 253, 2.5, 3.0),
+                     color=(202, 187, 187))
+LOOP_BUCKLE_R = dict(back=(500, 247, 524, 287), inner=(505, 252, 512, 282), inner_color=(120, 105, 108))
+# 왼쪽 참 머리(네 잎 장식): 위 쐐기 다각형, 좌우 둥근 잎(타원)과 가운데 먹색 축, 잎 사이 먹선
+CHL_HEAD = dict(color=(212, 204, 203),
+                top=[(27, 565), (23, 578), (24, 583), (30, 584), (31, 574), (40, 574), (41, 584), (47, 584), (45, 574),
+                     (41, 565), (36, 571), (30, 571)],
+                lobes=[(17, 596, 9.0, 9.0), (47, 596, 9.0, 9.0)], hubs=[(18, 596, 5.5, 4.0), (47, 596, 4.5, 4.0)],
+                bars=[[(27, 583), (27, 610)], [(37, 583), (37, 610)]], bar_w=2.5)
 CROSS_BACK = [(340, 350), (364, 336), (376, 306), (382, 306), (392, 354), (394, 370), (384, 376), (366, 366),
               (348, 376), (340, 368)]                               # 오른쪽 날개 버클의 바깥(먹선 포함)
 CROSS_SPIKE = [(366, 280), (372, 280), (374, 312), (364, 312)]
@@ -75,7 +96,6 @@ RIVETS = [(145, 241, 5), (262, 248, 5), (432, 262, 5)]
 STRAP_LIFT, PLATE_LIFT = 1.5, 3.5     # 띠·쇠붙이를 몸통 앞면에서 띄우는 거리(px). 1px = 0.45mm
 # 작은 쇠붙이(앞 그림에서 잰 네모/타원과 그 색): (x0, y0, x1, y1, 색, 꼴)
 FRONT_MARKS = [
-    (48, 246, 57, 268, (204, 191, 190), "e"),      # 왼쪽 고리의 조임쇠
     (488, 247, 495, 265, (203, 193, 190), "e"),    # 오른쪽 고리의 조임쇠
     (513, 252, 518, 280, (189, 176, 176), "r"),
     (495, 287, 501, 294, (208, 199, 197), "e"),
@@ -110,7 +130,13 @@ FOOT_MARKS = [((433, 130, 453, 141), (237, 234, 232)), ((429, 113, 458, 126), (1
               ((183, 109, 191, 126), (250, 249, 249))]
 # 옆 그림에서 잰 손잡이 두 개의 앞뒤 위치: (fy 99 에서의 sx 중심, 위로 갈수록 기우는 정도 sx/px, 반 두께)
 HANDLE_FRONT = dict(c=43.0, lean=3.0 / 40.0, half=17.5)
-HANDLE_BACK = dict(c=130.5, lean=5.0 / 60.0, half=11.0)
+HANDLE_BACK = dict(c=130.5, lean=5.0 / 60.0, half=11.0)     # (2회차 값. 3회차부터 뒤 손잡이는 아래 HANDLE_BACK_V 를 쓴다)
+# 뒤 손잡이: 옆 그림에서 뒤집힌 V 고리. 다리마다 높이 sy 별 앞뒤 중심 sx (옆 그림에서 잰 값), 반 두께(px)
+HANDLE_BACK_V = dict(left=[(14, 123), (33, 118), (45, 112), (60, 106), (81, 101), (96, 100), (118, 99)], left_half=5.0,
+                     right=[(14, 123), (33, 132), (45, 135), (60, 133), (81, 130), (96, 127), (118, 126)], right_half=9.5,
+                     apex_sx=123.0, leg_k=(4, 15))      # leg_k: HANDLE 의 이 번호 앞은 왼 다리, 뒤는 오른 다리
+HANDLE_BACK_TOP_FY = 31.0   # 뒤 손잡이 꼭대기(옆 그림 sy 12). 앞에서는 앞 손잡이 띠 뒤에 숨는다
+HANDLE_BACK_MIN_W = 6.0
 # 옆 고리(끈): 앞 그림에서 줄마다 잰 (바깥 선 점, 안쪽 선 점). 옆 그림에서의 중심 sx 와 반 폭.
 LOOP_L = [((62, 212), (62, 280)), ((48, 225), (48, 283)), ((36, 248), (38, 281)), ((24, 256), (30, 293)),
           ((12, 276), (22, 312)), ((3, 300), (18, 330)), ((0, 330), (15, 345)), ((0, 370), (15, 372)),
@@ -135,10 +161,12 @@ CHAIN_L = [(425, 35, 45), (447, 35, 45), (462, 30, 38), (478, 27, 39), (492, 21,
 CHAIN_L_MARKS = [((28, 460, 32, 484), (196, 186, 184)), ((28, 494, 34, 513), (225, 219, 220)),
                  ((31, 522, 34, 542), (179, 166, 166)), ((28, 583, 36, 611), (209, 196, 193))]
 CHAIN_R_MARKS = [((485, 493, 494, 528), (195, 183, 181)), ((489, 536, 492, 575), (215, 202, 199))]
-CHARM_L = dict(pivot=(40, 425), rows=(562, 697), win=(0, 62))
+CHARM_L = dict(pivot=(40, 425), rows=(562, 697), win=(0, 64),
+               ys=[562, 570, 578, 582, 587, 593, 600, 605, 609, 612, 618, 630, 645, 660, 675, 688, 697])   # 폭을 재는 높이(머리의 네 잎이 살도록 촘촘히)
 CHARM_R = dict(pivot=(496, 468), chain_to=(490, 577), chain_w=9.0, rows=(590, 692), win=(468, 508),
                side_rows=(541, 658), side_win=(138, 184), model=(575, 684))
 CHARM_LEVELS = 14
+CHARM_L_HALF = 2.5      # 왼쪽 참의 앞뒤 반 두께(px). 납작한 쇠 장식이라 얇게(2회차는 폭의 18% 라 옆에서 육각 덩어리로 보였다)
 
 # ------------------------------------------------------------------ 색 (기준 그림 영역별로 잰 값)
 C_FLAP = (97, 88, 93)            # 덮개 앞면(선 없는 곳의 중앙값)
@@ -193,9 +221,8 @@ HANDLE_F1 = dict(color=(170, 152, 153), pts=[(204, 21), (208, 22), (204, 28), (2
 HANDLE_F2 = dict(color=(142, 124, 126), pts=[(454, 49), (461, 48), (462, 50), (456, 54), (452, 72), (454, 74), (456, 72), (458, 74), (465, 64), (468, 67), (470, 74), (470, 112), (468, 116), (466, 116), (462, 120), (456, 116), (434, 112), (436, 100), (442, 92), (448, 73)])
 HANDLE_F3 = dict(color=(250, 249, 249), pts=[(276, 9), (278, 9), (276, 16), (266, 21), (267, 24), (275, 24), (276, 25), (266, 34), (245, 32), (222, 26), (212, 24), (210, 20), (216, 18)])
 HANDLE_F4 = dict(color=(250, 249, 249), pts=[(452, 26), (516, 30), (520, 33), (517, 38), (510, 42), (471, 42), (465, 40)])
-# bag_charms(왼쪽 참): 송곳 날, 십자 머리, 사슬 맨 위 고리
+# bag_charms(왼쪽 참): 송곳 날, (십자 머리 = 3회차부터 CHL_HEAD 의 타원·다각형 상수로 그린다), 사슬 맨 위 고리
 CHL_F1 = dict(color=(185, 168, 162), pts=[(24, 613), (26, 613), (26, 638), (31, 648), (36, 641), (38, 620), (36, 616), (34, 628), (31, 634), (26, 620), (28, 614), (35, 614), (38, 612), (38, 618), (42, 616), (44, 619), (36, 674), (32, 690), (28, 680), (20, 625), (20, 619)])
-CHL_F2 = dict(color=(203, 191, 187), pts=[(26, 561), (29, 570), (32, 568), (34, 570), (37, 564), (44, 582), (50, 583), (56, 599), (50, 606), (45, 606), (40, 603), (38, 593), (39, 588), (50, 585), (45, 584), (39, 586), (36, 581), (38, 576), (35, 572), (31, 572), (24, 578), (26, 583), (23, 586), (18, 583), (22, 580)])
 CHL_F3 = dict(color=(250, 249, 249), pts=[(42, 424), (44, 449), (40, 464), (36, 459), (36, 446), (42, 433), (40, 426)])
 # bag_charms_2(오른쪽 참): 송곳 날, 날의 밝은 옆면, 사슬 맨 위 고리
 CHR_F1 = dict(color=(198, 183, 180), pts=[(496, 581), (498, 581), (500, 590), (502, 623), (498, 628), (498, 631), (494, 656), (488, 682), (482, 661), (480, 628), (486, 620), (488, 613), (496, 609)])
@@ -226,60 +253,83 @@ FRONT_LINES = [
     ([(210, 262), (330, 270), (420, 272)], 2),                                  # 덮개 봉제선
     ([(165, 300), (280, 297), (345, 300)], 2),                                  # 주머니 윗선
     ([(392, 425), (390, 545)], 2),                                              # 오른쪽 주머니 세로 주름
-    ([(60, 350), (98, 358)], 4),                                                # 왼쪽 옆판 주름
+    ([(62, 353), (100, 368)], 5),                                               # 왼쪽 옆판 주름
     ([(170, 420), (172, 520)], 2),                                              # 왼쪽 주머니 세로 주름
 ]
 
 # ------------------------------------------------------------------ 옆 그림의 옆면 장식 (잰 네모·타원·선)
-SIDE_STRAP = (62, 100, 98, 345)
-SIDE_LADDER = dict(back=(64, 196, 98, 272), x0=68, x1=94, ys=[220, 227, 235, 243, 250, 257], h=3.5,
-                   color=(166, 158, 157))
+SIDE_LADDER = dict(back=(64, 190, 98, 276), x0=68, x1=90, ys=[221, 228, 235, 242, 249, 256], h=2.8,
+                   color=(190, 180, 180))
 # (x0, y0, x1, y1, 색, 꼴)  꼴: r = 네모, e = 타원
 SIDE_MARKS = [
     (64, 82, 92, 98, (134, 121, 125), "r"),      # 손잡이 밑 받침
     (72, 193, 85, 203, (197, 186, 186), "e"),    # 사다리 버클 위 단추
-    (74, 206, 82, 214, (197, 186, 186), "e"),
-    (63, 218, 66, 273, (174, 162, 163), "r"),    # 사다리 버클 옆대
+    (74, 206, 81, 213, (197, 186, 186), "e"),
+    (63, 218, 65, 273, (174, 162, 163), "r"),    # 사다리 버클 옆대(왼쪽·오른쪽)
+    (92, 218, 94, 268, (174, 162, 163), "r"),
     (73, 277, 84, 281, (159, 152, 151), "r"),
-    (70, 288, 88, 301, (129, 121, 120), "r"),
-    (92, 301, 98, 336, (227, 218, 216), "r"),    # 띠 끝의 은색 줄
-    (57, 300, 61, 335, (178, 169, 166), "r"),
-    (53, 290, 63, 304, (172, 163, 158), "e"),
-    (94, 276, 101, 300, (144, 137, 138), "r"),
-    (95, 350, 101, 363, (162, 152, 151), "e"),
-    (73, 350, 84, 361, (247, 245, 244), "e"),    # 띠 끝 물방울
-    (73, 366, 80, 391, (247, 245, 244), "r"),
-    (3, 363, 9, 431, (240, 238, 239), "r"),      # 앞 모서리의 빛
-    (56, 108, 61, 141, (156, 142, 143), "r"),
-    (74, 131, 82, 139, (156, 142, 143), "e"),    # 띠 위 징
+    (70, 288, 88, 302, (128, 119, 118), "r"),    # 혀 윗단의 밝은 가죽 조각
+    (93, 302, 97, 334, (227, 218, 216), "r"),    # 띠 끝의 은색 줄
+    (57, 302, 59, 334, (178, 169, 166), "r"),
+    (54, 288, 61, 300, (172, 163, 158), "e"),
+    (96, 349, 100, 361, (162, 152, 151), "e"),
+    (73, 351, 82, 359, (200, 190, 185), "e"),    # 혀 끝 징
+    (74, 368, 81, 392, (247, 245, 244), "r"),    # 혀 끝의 흰 빛
+    (74, 131, 82, 139, (166, 151, 142), "e"),    # 띠 위 징
     (45, 63, 52, 75, (226, 217, 212), "e"),      # 손잡이 징
     (39, 66, 44, 80, (226, 217, 212), "e"),
     (0, 16, 26, 30, (128, 115, 119), "r"),       # 어깨끈 꼬투리
-    (146, 246, 154, 267, (176, 165, 163), "e"),  # 뒤 모서리 고리
-    (147, 340, 165, 359, (219, 211, 207), "r"),  # 참을 거는 쇠(뒤 모서리)
-    (156, 326, 164, 338, (250, 249, 246), "e"),
-    (153, 363, 166, 373, (227, 218, 213), "e"),
-    (158, 403, 170, 427, (206, 194, 193), "e"),
-    (154, 429, 167, 443, (215, 205, 200), "e"),
+    (150, 247, 154, 265, (176, 165, 163), "e"),  # 뒤 모서리 고리
+    (150, 334, 164, 358, (219, 211, 207), "r"),  # 참을 거는 쇠(뒤 모서리)
+    (156, 326, 163, 334, (250, 249, 246), "e"),
+    (154, 363, 165, 372, (227, 218, 213), "e"),
+    (156, 408, 160, 426, (206, 194, 193), "r"),  # 사슬 고리 두 가닥
+    (164, 408, 167, 424, (206, 194, 193), "r"),
+    (153, 431, 163, 440, (215, 205, 200), "e"),
 ]
-SIDE_CHAIN = (158, 445, 164, 548)
-SIDE_CHAIN_LIGHT = (159, 445, 163, 483)
+SIDE_CHAIN = (155, 445, 167, 560)
+SIDE_CHAIN_LIGHT = (159, 445, 163, 497)
+SIDE_CHAIN_LINKS = [(161, 506, 5.0, 6.5), (161, 521, 5.0, 6.5), (161, 536, 5.0, 6.5)]   # 사슬 고리(모형 높이): 은색 타원 + 먹색 구멍
+# 오른쪽 사슬의 높이별 앞뒤 반 두께(px): 위는 가는 막대, 아래는 고리
+CHAIN_R_DEPTH = [(468, 3.0), (515, 3.0), (520, 7.0), (562, 7.0), (567, 3.0), (577, 3.0)]
+# 옆에서 본 참(옆 그림 좌표. 그릴 때 모형 높이로 옮긴다): 날개 2개, 가운데 심, 날의 좌우 면, 위 고리
+SIDE_CHARM_ART = dict(
+    wings=[[(155, 546), (157, 549), (153, 556), (156, 562), (146, 563), (145, 560), (149, 552)],
+           [(169, 546), (173, 549), (176, 555), (178, 562), (169, 563), (171, 556), (168, 550)]],
+    core=(161.5, 576, 3.5, 15.0),
+    blade=[[(157, 601), (160, 604), (162, 612), (162, 636), (161, 648), (159, 640), (157.5, 620)],
+           [(166, 604), (169, 601), (169.5, 612), (167.5, 632), (165, 648), (165, 612)]],
+    ring=(163, 538, 5.0, 5.0), ring_hole=(163, 538, 2.5, 2.5))
+# 옆면 바탕의 세로 그라데이션, 덮개 앞 끝의 굵은 먹 띠 (sx, sy, 굵기)
+SIDE_BASE_GRAD = [(100, (104, 94, 98)), (300, (93, 83, 87)), (345, (99, 89, 92)), (480, (99, 88, 92)), (530, (85, 76, 80))]
+SIDE_BAND_L = [(60, 108, 12), (40, 125, 14), (33, 150, 14), (26, 200, 12), (17, 250, 9), (10, 300, 13), (8, 322, 4)]
+SIDE_OUTLINE_W = 7.0
+# 가운데 띠: 윗단(먹색), 띠 면, 징
+SIDE_STRAP_TOP = (62, 100, 98, 126)
+SIDE_STRAP_FACE = ((64, 126, 96, 190), (92, 80, 83))
+# 옆 주머니 두 개(조금 밝은 면 + 먹선)
+SIDE_POCKETS = [([(38, 206), (58, 208), (58, 246), (40, 242)], (109, 99, 103)),
+                ([(100, 205), (127, 203), (128, 240), (100, 240)], (119, 108, 111))]
+# 띠 끝 혀: 먹색 바탕, 가죽 면, 은색 조각
+SIDE_TONGUE = dict(back=[(60, 280), (100, 280), (100, 345), (90, 372), (84, 396), (72, 396), (66, 372), (58, 340)],
+                   face=[(70, 306), (88, 306), (88, 345), (84, 365), (74, 365), (70, 345)], color=(99, 89, 92))
+C_SIDE_HANDLE_F, C_SIDE_HANDLE_B = (99, 86, 93), (70, 61, 66)
 SIDE_CHARM_L_MID_TO = 652.0     # 왼쪽 참 옆모습의 은색은 이 높이(sy)까지만
-SIDE_CHARM_SHRINK = 3.0     # 옆에서 본 참의 은색 속(바깥 윤곽에서 줄이는 px)
 SIDE_CHARM_BLADE_FROM = 0.30    # 은색 속은 날(이 비율 아래)에만 칠한다. 그 위 머리는 먹색
-SIDE_CHARM_WINGS = [[(165, 566), (172, 550), (176, 541)], [(155, 567), (149, 556), (144, 547)]]   # 머리 날개의 은색 선
-SIDE_CHARM_WING_W, C_SIDE_WING = 3.0, (190, 176, 170)
+C_SIDE_WING = (190, 176, 170)
 SIDE_HANDLE_EDGE_W = 8.0    # 옆에서 본 손잡이 띠의 가장자리 먹선(절반만 보인다)
 # (점들, 굵기)
 SIDE_LINES = [
     ([(34, 113), (60, 108), (100, 108), (128, 115)], 12),                             # 덮개 윗변의 굵은 먹선
     ([(106, 104), (118, 125), (128, 160), (134, 200), (140, 250), (147, 292)], 11),   # 덮개 뒤 겹침의 굵은 그늘
-    ([(58, 112), (40, 130), (30, 180), (24, 240), (20, 300)], 4),                     # 덮개 앞 끝선
     ([(22, 200), (60, 206)], 3), ([(22, 236), (60, 246)], 3),                         # 옆 주름
     ([(100, 204), (128, 204)], 3), ([(100, 236), (130, 232)], 3),
     ([(40, 506), (78, 482), (120, 506)], 3), ([(78, 466), (78, 500)], 3),             # 바닥 접힌 선
     ([(24, 508), (142, 506)], 3),
     ([(26, 345), (22, 500)], 2), ([(150, 300), (150, 480)], 4),
+    ([(36, 304), (45, 316), (60, 342)], 3), ([(122, 300), (108, 328), (100, 346)], 3),   # 혀 양옆으로 모이는 주름
+    ([(59, 100), (59, 215)], 2.5), ([(97, 100), (97, 215)], 2.5),                      # 가운데 띠의 양 변
+    ([(78, 396), (78, 470)], 2),
 ]
 
 # ------------------------------------------------------------------ 뒷면 (기준 그림에 없다: 앞 윤곽 + 봉제선만)
@@ -379,6 +429,16 @@ class Canvas:
     def line(self, pts, color, width):
         self.d.line(self._p(pts), fill=color, width=max(1, int(round(width * self.k))), joint="curve")
 
+    def taper(self, pts, color):
+        """굵기가 변하는 선: [(x, y, 굵기), ...]"""
+        for (x0, y0, w0), (x1, y1, w1) in zip(pts[:-1], pts[1:]):
+            d = np.array([x1 - x0, y1 - y0], float)
+            n = np.array([-d[1], d[0]]) / max(np.hypot(*d), 1e-6)
+            self.poly([(x0 + n[0] * w0 / 2, y0 + n[1] * w0 / 2), (x1 + n[0] * w1 / 2, y1 + n[1] * w1 / 2),
+                       (x1 - n[0] * w1 / 2, y1 - n[1] * w1 / 2), (x0 - n[0] * w0 / 2, y0 - n[1] * w0 / 2)], color)
+        for x, y, w in pts:
+            self.ellipse(x, y, w / 2, w / 2, color)
+
     def rect(self, r, color):
         x0, y0, x1, y1 = r
         self.d.rectangle([x0 * self.k, y0 * self.k, x1 * self.k, y1 * self.k], fill=color)
@@ -423,12 +483,12 @@ class Canvas:
 
 
 # ================================================================== 기준 그림에서 참의 폭 재기(바깥 윤곽)
-def row_extent(spec, view, rows, win, n):
+def row_extent(spec, view, rows, win, n, ys=None):
     """참의 바깥 윤곽: 높이 n 단계마다 왼쪽 끝·오른쪽 끝 픽셀."""
     ref = partlib.load_ref(spec, view)
     fig = ref.min(-1) < 0.975
     out = []
-    for y in np.linspace(rows[0], rows[1], n):
+    for y in (np.linspace(rows[0], rows[1], n) if ys is None else ys):
         band = fig[max(0, int(y) - 1):int(y) + 2, win[0]:win[1]].any(0)
         xs = np.nonzero(band)[0]
         if len(xs) == 0:
@@ -443,8 +503,8 @@ def charm_profiles(spec):
     """참 두 개의 높이별 폭. 왼쪽은 앞 그림, 오른쪽은 앞·옆 그림(높이는 두 그림의 중간)."""
     n = CHARM_LEVELS
     dy = partlib.get_view(spec, "front")["origin_px"][1] - partlib.get_view(spec, "side")["origin_px"][1]
-    cl = row_extent(spec, "front", CHARM_L["rows"], CHARM_L["win"], n)
-    cl_y = [(y, CHARM_SX - max(2.5, (r - l) * 0.18), CHARM_SX + max(2.5, (r - l) * 0.18)) for y, l, r in cl]
+    cl = row_extent(spec, "front", CHARM_L["rows"], CHARM_L["win"], n, CHARM_L["ys"])
+    cl_y = [(y, CHARM_SX - CHARM_L_HALF, CHARM_SX + CHARM_L_HALF) for y, l, r in cl]
     cr_f = row_extent(spec, "front", CHARM_R["rows"], CHARM_R["win"], n)
     cr_s = row_extent(spec, "side", CHARM_R["side_rows"], CHARM_R["side_win"], n)
     my = np.linspace(CHARM_R["model"][0], CHARM_R["model"][1], n)
@@ -466,6 +526,29 @@ def handle_stations():
 def handle_sx(h, fy):
     """손잡이 띠(앞/뒤)의 높이 fy 에서의 앞뒤 중심 sx."""
     return h["c"] - (99 - min(fy, 99)) * h["lean"] + max(fy - 99, 0) * 0.15 * np.sign(80 - h["c"])
+
+
+def back_handle_sx(k, fy, dy):
+    """뒤 손잡이의 k 번째 점(높이 fy)의 앞뒤 중심 sx 와 반 두께."""
+    v = HANDLE_BACK_V
+    sy = fy - dy
+    cl = float(np.interp(sy, [p[0] for p in v["left"]], [p[1] for p in v["left"]]))
+    cr = float(np.interp(sy, [p[0] for p in v["right"]], [p[1] for p in v["right"]]))
+    k0, k1 = v["leg_k"]
+    km = (k0 + k1) / 2
+    c = float(np.interp(k, [k0, km, k1], [cl, v["apex_sx"], cr]))
+    half = float(np.interp(k, [k0, k1], [v["left_half"], v["right_half"]]))
+    return c, half
+
+
+def back_handle_stations():
+    out = []
+    for o, i in handle_stations():
+        oy = max(o[1], HANDLE_BACK_TOP_FY)
+        if o[1] < HANDLE_BACK_TOP_FY:
+            oy = min(oy, i[1] - HANDLE_BACK_MIN_W)
+        out.append(((o[0], oy), i))
+    return out
 
 
 def body_outline():
@@ -539,6 +622,20 @@ def paint_front(spec, prof):
     cv.line([(LOCK[0], LOCK[1]), (LOCK[2], LOCK[1]), (LOCK[2], LOCK[3]), (LOCK[0], LOCK[3]), (LOCK[0], LOCK[1])],
             C_INK, 3)
     cv.ellipse(LOCK_HOLE["cx"], LOCK_HOLE["cy"], LOCK_HOLE["rx"], LOCK_HOLE["ry"], C_INK)
+    sh = LOCK_SHACKLE
+    cv.rect(sh["rect"], sh["color"])
+    for pts in sh["legs"]:
+        cv.line(pts, C_SILVER, sh["leg_w"])
+    for pts, lw, col in RIBBON["lines"]:
+        cv.line(pts, col, lw)
+    bl, br = LOOP_BUCKLE_L, LOOP_BUCKLE_R
+    cv.poly(bl["back"], C_INK)
+    cv.ellipse(*bl["ring"], bl["color"])
+    cv.ellipse(*bl["ring_hole"], C_INK)
+    cv.ellipse(*bl["tongue"], bl["color"])
+    cv.ellipse(*bl["curl"], C_INK)
+    cv.rect(br["back"], C_INK)
+    cv.rect(br["inner"], br["inner_color"])
     cv.marks(FRONT_MARKS)
     cv.poly(CROSS_BACK, C_INK)
     cv.poly(CROSS_SPIKE, C_SILVER_MID)
@@ -583,7 +680,14 @@ def paint_front(spec, prof):
     for r, c in CHAIN_L_MARKS:
         cv.rect(r, c)
     cv.face(CHL_F1)
-    cv.face(CHL_F2)
+    hd = CHL_HEAD
+    cv.poly(hd["top"], hd["color"])
+    for e in hd["lobes"]:
+        cv.ellipse(*e, hd["color"])
+    for e in hd["hubs"]:
+        cv.ellipse(*e, C_CHARM_INK)
+    for pts in hd["bars"]:
+        cv.line(pts, C_CHARM_INK, hd["bar_w"])
     cv.face(CHL_F3, rim=RIM)
     # 오른쪽 참(모형의 높이는 두 그림의 중간이라 면도 그만큼 옮겨 그린다)
     ch = CHARM_R
@@ -600,45 +704,64 @@ def paint_front(spec, prof):
 def paint_side(spec, prof):
     w, h = partlib.get_view(spec, "side")["ref_size"]
     cv = Canvas(w, h, C_SIDE_LOW)
-    cv.vgrad([(100, C_SIDE_UP), (300, C_SIDE_UP), (345, C_SIDE_LOW), (480, C_SIDE_LOW), (530, C_SIDE_BOTTOM)])
+    cv.vgrad(SIDE_BASE_GRAD)
     dy = partlib.get_view(spec, "front")["origin_px"][1] - partlib.get_view(spec, "side")["origin_px"][1]
-    cv.rect((0, 0, w, 96), C_SIDE_HANDLE)                           # 손잡이 높이
+    # 손잡이 높이: 앞 손잡이(밝은 가죽) / 뒤 손잡이(그늘) + 가장자리 먹선
+    cv.rect((0, 0, w, 96), C_SIDE_HANDLE_B)
+    cv.rect((0, 0, 66, 96), C_SIDE_HANDLE_F)
+    for sgn in (-1, 1):
+        cv.line([(handle_sx(HANDLE_FRONT, fy) + sgn * HANDLE_FRONT["half"], fy - dy) for fy in (0, 50, 99, 130)], C_INK,
+                SIDE_HANDLE_EDGE_W)
+    v = HANDLE_BACK_V
+    for leg, half in ((v["left"], v["left_half"]), (v["right"], v["right_half"])):
+        for sgn in (-1, 1):
+            cv.line([(c + sgn * half, sy) for sy, c in leg], C_INK, SIDE_HANDLE_EDGE_W / 2)
+    # 주머니, 주름선, 덮개 끝의 굵은 먹 띠
+    for pts, col in SIDE_POCKETS:
+        cv.poly(pts, col)
+        cv.line(pts + [pts[0]], C_INK, 2.5)
     for pts, lw in SIDE_LINES:
         cv.line(pts, C_INK, lw)
-    for hd in (HANDLE_FRONT, HANDLE_BACK):                           # 손잡이 띠의 가장자리 먹선
-        for sgn in (-1, 1):
-            cv.line([(handle_sx(hd, fy) + sgn * hd["half"], fy - dy) for fy in (0, 50, 99, 130)], C_INK,
-                    SIDE_HANDLE_EDGE_W)
+    cv.taper(SIDE_BAND_L, C_INK)
     ts = np.linspace(0, 1, 40)
     top, bot = max(SIDE_TOP, (TOP_L + TOP_R) / 2 - dy - 8), SIDE_BOT
     fr = [(side_bounds(sy)[0], sy) for sy in top + ts * (bot - top)]
     bk = [(side_bounds(sy)[1], sy) for sy in top + ts * (bot - top)]
-    cv.line(fr + bk[::-1] + [fr[0]], C_INK, OUTLINE_W)
-    x0, y0, x1, y1 = SIDE_STRAP
-    cv.rect(SIDE_STRAP, C_SIDE_STRAP)
-    cv.line([(x0, y0), (x0, y1)], C_INK, 3)
-    cv.line([(x1, y0), (x1, y1)], C_INK, 3)
+    cv.line(fr + bk[::-1] + [fr[0]], C_INK, SIDE_OUTLINE_W)
+    # 가운데 띠, 사다리 버클, 띠 끝 혀
+    cv.rect(SIDE_STRAP_TOP, C_INK)
+    cv.rect(*SIDE_STRAP_FACE)
     lad = SIDE_LADDER
     cv.rect(lad["back"], C_INK)
     for y in lad["ys"]:
         cv.rect((lad["x0"], y, lad["x1"], y + lad["h"]), lad["color"])
+    tg = SIDE_TONGUE
+    cv.poly(tg["back"], C_INK)
+    cv.poly(tg["face"], tg["color"])
     cv.marks(SIDE_MARKS)
-    cx0, cy0, cx1, cy1 = SIDE_CHAIN
-    cv.rect((cx0 - 3, cy0, cx1 + 3, cy1), C_CHARM_INK)
+    # 사슬: 먹색 바탕 + 은색 막대 + 고리
+    cv.rect(SIDE_CHAIN, C_CHARM_INK)
     cv.rect(SIDE_CHAIN_LIGHT, C_CHARM_MID)
+    for cx, cy, rx, ry in SIDE_CHAIN_LINKS:
+        cv.ellipse(cx, cy, rx, ry, C_CHARM_MID)
+        cv.ellipse(cx, cy, rx - 2.5, ry - 2.5, C_CHARM_INK)
     left = [(y - dy, a, b) for y, a, b in prof["cl_y"]]            # 왼쪽 참의 옆모습(오른쪽 참 뒤로 조금 더 길게 보인다)
     cv.poly(profile_poly(left, -2.0), C_CHARM_INK)
     cv.poly(profile_poly([r for r in left[int(len(left) * SIDE_CHARM_BLADE_FROM):] if r[0] < SIDE_CHARM_L_MID_TO], 0.5),
             C_CHARM_MID)
+    # 오른쪽 참의 옆모습: 먹색 윤곽 + 은색 면(옆 그림에서 잰 다각형·타원을 모형 높이로 옮겨 그린다)
     cv.poly(profile_poly(prof["cr_side"]), C_CHARM_INK)
-    blade = prof["cr_side"][int(len(prof["cr_side"]) * SIDE_CHARM_BLADE_FROM):]
-    inner = profile_poly(blade, SIDE_CHARM_SHRINK)
-    if len(inner) >= 3:
-        cv.poly(inner, C_CHARM_MID)
     (a0, a1), (b0, b1) = CHARM_R["side_rows"], (CHARM_R["model"][0] - dy, CHARM_R["model"][1] - dy)
     mv = lambda y: b0 + (y - a0) * (b1 - b0) / (a1 - a0)            # 옆 그림 높이 -> 모형 높이
-    for pts in SIDE_CHARM_WINGS:
-        cv.line([(x, mv(y)) for x, y in pts], C_SIDE_WING, SIDE_CHARM_WING_W)
+    art = SIDE_CHARM_ART
+    for pts in art["wings"] + art["blade"]:
+        cv.poly([(x, mv(y)) for x, y in pts], C_SIDE_WING)
+    cx, cy, rx, ry = art["core"]
+    cv.ellipse(cx, mv(cy), rx, ry, C_SIDE_WING)
+    cx, cy, rx, ry = art["ring"]
+    cv.ellipse(cx, mv(cy), rx, ry, C_SIDE_WING)
+    cx, cy, rx, ry = art["ring_hole"]
+    cv.ellipse(cx, mv(cy), rx, ry, C_CHARM_INK)
     return cv.array()
 
 
@@ -726,7 +849,7 @@ def make_object(name, verts, faces, mat, uv, mode="auto", back="plain", pivot=No
             fn = uv.front if n.y < -0.5 else uv.ink       # 띠·쇠붙이의 옆벽 = 먹선
         elif abs(n.z) > 0.85:
             fn = uv.plain
-        elif corner_ink and min(abs(n.x), abs(n.y)) > 0.3:
+        elif corner_ink and min(abs(n.x), abs(n.y)) > 0.2:
             fn = uv.ink                   # 깎은 모서리 = 바깥 먹선
         elif n.y < 0 and abs(n.y) >= abs(n.x):
             fn = uv.front
@@ -775,10 +898,10 @@ def ring(geo, fy_l, fy_r, xl, xr, y0, y1, t=None, puff=0.0, flat=False):
     앞뒤 위치는 점마다 자기 높이에서 옆 그림 표(side_bounds)를 읽어 다시 맞춘다."""
     cx, hw = (xl + xr) / 2, (xr - xl) / 2
     cy, hd = (y0 + y1) / 2, (y1 - y0) / 2
-    r = min(RING_R, 0.45 * hw, 0.45 * hd)
-    q = [(hw, 0.0), (hw, hd - r), (hw - 0.29 * r, hd - 0.29 * r), (hw - r, hd), (hw / 2, hd)]   # 한 사분면
-    loop = (q + [(0.0, hd)] + [(-x, y) for x, y in q[:0:-1]] + [(-hw, 0.0)] + [(-x, -y) for x, y in q[1:]]
-            + [(0.0, -hd)] + [(x, -y) for x, y in q[:0:-1]])
+    r, rz = min(RING_R, 0.45 * hw), min(RING_RZ, 0.45 * hd)
+    q = [(hw, hd - rz), (hw - 0.29 * r, hd - 0.29 * rz), (hw - r, hd), (hw / 2, hd)]   # 뒤 오른쪽 사분면
+    loop = (q + [(0.0, hd)] + [(-x, y) for x, y in q[::-1]] + [(-hw, d * hd) for d in SIDE_DZ[::-1]]
+            + [(-x, -y) for x, y in q] + [(0.0, -hd)] + [(x, -y) for x, y in q[::-1]] + [(hw, d * hd) for d in SIDE_DZ])
     out = []
     for dx, dz in loop:
         fx, sx = cx + dx, cy + dz
@@ -788,14 +911,14 @@ def ring(geo, fy_l, fy_r, xl, xr, y0, y1, t=None, puff=0.0, flat=False):
         else:
             top = TOP_L + frac * (TOP_R - TOP_L)
             depth = float(np.clip((sx - y0) / (y1 - y0), 0, 1))
-            bot = BOT_BACK + (bot_front(fx) - BOT_BACK) * (1 - depth) ** BOT_LIP_POW
+            bot = BOT_BACK + (bot_front(fx) - BOT_BACK) * float(np.interp(depth, [p[0] for p in BOT_SAG], [p[1] for p in BOT_SAG]))
             fy = top + t * (bot - top)
-            if flat:                      # 앞판 자락 안쪽의 평평한 바닥(옆 그림의 아랫변 높이)
-                fy = top + t * (BOT_BACK - top) - 1.0
+            if flat:                      # 처진 앞 모서리 안쪽의 평평한 바닥(옆 그림의 아랫변 높이)
+                fy = top + t * (BOT_BACK - top)
         a, b = side_bounds(fy - geo.dy, puff)
         sx = a + (sx - y0) / (y1 - y0) * (b - a)
         if flat:
-            sx = max(sx, a + SKIRT_T)
+            sx = max(sx, a + BOT_FLAT_FROM * (b - a))
         out.append(geo.w(fx, fy, sx))
     return out
 
@@ -907,10 +1030,15 @@ def band(geo, m, outer, inner, c_fn, half):
 def build_handle(geo):
     m = Mesh()
     st = handle_stations()
-    for h in (HANDLE_FRONT, HANDLE_BACK):
-        c_fn = lambda fy, h=h: handle_sx(h, fy)
-        sel = st if h is HANDLE_FRONT else st[::2] + st[-1:]       # 뒤 손잡이는 앞에서 가려져 점을 반만 쓴다
-        band(geo, m, [o for o, _ in sel], [i for _, i in sel], c_fn, h["half"])
+    band(geo, m, [o for o, _ in st], [i for _, i in st], lambda fy: handle_sx(HANDLE_FRONT, fy), HANDLE_FRONT["half"])
+    bs = []                                                    # 뒤 손잡이: 옆에서 뒤집힌 V
+    for k, (o, i) in enumerate(back_handle_stations()):
+        if k % 2 and k not in (len(st) - 1,):
+            continue                                           # 앞에서 가려져 점을 반만 쓴다
+        (co, ho), (ci, hi) = back_handle_sx(k, o[1], geo.dy), back_handle_sx(k, i[1], geo.dy)
+        bs.append((geo.w(o[0], o[1], co - ho), geo.w(i[0], i[1], ci - hi),
+                   geo.w(o[0], o[1], co + ho), geo.w(i[0], i[1], ci + hi)))
+    m.box_strip(bs)
     for loop in (LOOP_L, LOOP_R):
         band(geo, m, [o for o, _ in loop], [i for _, i in loop], lambda fy: LOOP_SX, LOOP_HALF)
     for x0, x1 in HANDLE_BASE:                                   # 손잡이 밑 받침(앞에서는 다리 뒤에 가린다)
@@ -954,9 +1082,11 @@ def build_charm(geo, chain, prof_x, prof_y):
     높이마다 네모 단면을 쌓는다(면이 앞/옆을 똑바로 봐서 앞 판·옆 판이 섞이지 않는다)."""
     m = Mesh()
     st = []
-    for fy, xl, xr in chain:
-        st.append((geo.w(xl, fy, CHARM_SX - 3), geo.w(xr, fy, CHARM_SX - 3),
-                   geo.w(xl, fy, CHARM_SX + 3), geo.w(xr, fy, CHARM_SX + 3)))
+    for row in chain:
+        fy, xl, xr = row[:3]
+        hd = row[3] if len(row) > 3 else 3.0                    # 앞뒤 반 두께(px)
+        st.append((geo.w(xl, fy, CHARM_SX - hd), geo.w(xr, fy, CHARM_SX - hd),
+                   geo.w(xl, fy, CHARM_SX + hd), geo.w(xr, fy, CHARM_SX + hd)))
     m.box_strip(st)
     st = []
     for (fy, xl, xr), (_, y0, y1) in zip(prof_x, prof_y):
@@ -989,7 +1119,10 @@ def build(spec):
                 pivot=geo.w(CHARM_L["pivot"][0], CHARM_L["pivot"][1], CHARM_SX))
     ch = CHARM_R
     p, q, cw = ch["pivot"], ch["chain_to"], ch["chain_w"]
-    chain_r = [(p[1], p[0] - cw / 2, p[0] + cw / 2), (q[1], q[0] - cw / 2, q[0] + cw / 2)]
+    chain_r = []
+    for fy, hd in CHAIN_R_DEPTH:
+        cx = p[0] + (q[0] - p[0]) * (fy - p[1]) / (q[1] - p[1])
+        chain_r.append((fy, cx - cw / 2, cx + cw / 2, hd))
     m = build_charm(geo, chain_r, prof["cr"], prof["cr_y"])
     make_object("bag_charms_2", m.v, m.f, mat, uv, back="front", parent=body,
                 pivot=geo.w(p[0], p[1], CHARM_SX))

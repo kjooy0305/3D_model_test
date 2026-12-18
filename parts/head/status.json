@@ -2,7 +2,7 @@
  "part": "head",
  "title": "머리 (얼굴 + 머리카락 + 머리장식)",
  "state": "running",
- "round": 2,
+ "round": 3,
  "total": 58.25,
  "tri_budget": 10000,
  "motion_tests": {
@@ -61,6 +61,15 @@
     "C_HAIR_DEEP 회색(190,181,185) 사다리꼴 판 두 장으로 보인다. 기준은 밝은 은백색 가닥에 가는 먹선이다. 정면 f1_mid 0.54, f1_ink 0.22 의 큰 원인.",
     "앞머리 무늬에 기준 그림의 눈 먹선이 같이 들어가 standin 눈과 이중으로 겹치고, 눈이 기준(크고 둥근 눈, 세로 약 40px)보다 납작한 반감은 눈(세로 약 20px)이다. 앞머리 끝이 삼각형 면으로 각져 있다."
    ]
+  },
+  {
+   "round": 3,
+   "silhouette": 20.75,
+   "proportion": 0.0,
+   "color": 4.13,
+   "auto": 24.88,
+   "tris": 9485,
+   "audited": false
   }
  ]
 }

@@ -31,7 +31,8 @@ NEAR_SHAFT_DEG = 18    # 발목 통(NEAR_SHAFT_Z 위)은 단면이 둥글어 +X 
 NEAR_SHAFT_Z = 0.026
 NEAR_TOE_DEG = 18      # 앞코 높이(NEAR_TOE_Z 아래)의 +X 쪽 앞 끝 칸. -1(옆 판)로 하면 옆 +1.3, 앞 -1.6 이라 그대로 둔다
 NEAR_TOE_Z = -0.050
-BACK_CX_PX = 80        # 뒤 그림에서 발목 통의 가운데(통이 5~150px 에 그려져 있다). 뒤 판은 이 줄을 형태의 x=0 에 맞춘다
+X_SHIFT = 0.0119
+BACK_CX_PX = 111        # 뒤 그림에서 발목 통의 가운데(통이 5~150px 에 그려져 있다). 뒤 판은 이 줄을 형태의 x=0 에 맞춘다
 RIM_DROP = 0.012       # 입구 테두리가 안쪽 앞(-X, 앞) 대각선으로 이만큼 낮다(옆·앞 윤곽은 그대로, 비스듬히 보면 통 안이 보인다)
 RIM_DROP_DEG = 225
 RIM_DROP_SPAN = 0.040  # 테두리에서 이 높이 아래까지 줄을 나눠 내린다
@@ -242,6 +243,7 @@ DRAW_RIBBON = [
 ATLAS_W, ATLAS_H, TS = 2048, 1024, 2
 LACES_CROP_PX = (70, 0, 140, 232)   # 끈 띠 판으로 쓰는 앞 그림 구역
 LACES_ATLAS_Y = 340                 # 끈 띠 판을 놓는 텍스처 세로 자리(리본 판 아래)
+LACES_ON_BODY = True                # 몸통 앞면에도 혀·끈 띠를 그린다(False 면 끈 판에만: 옆에서 분홍 줄이 안 비치지만 앞 -1.3)
 PANEL_Y0 = {}                       # 판 이름 -> 텍스처 세로 밀림
 
 
@@ -322,7 +324,7 @@ class Shape:
         sm = lambda a, k: ndi.uniform_filter1d(ndi.median_filter(np.array(a), size=k, mode="nearest"), 5, mode="nearest")
         self.zs = zs
         self.y0, self.y1 = np.array(y0), np.array(y1)
-        self.x0, self.x1 = sm(x0, 9), sm(x1, 9)
+        self.x0, self.x1 = sm(x0, 9) + X_SHIFT, sm(x1, 9) + X_SHIFT
         self.bk0, self.bk1 = sm(k0, 15), sm(k1, 15)    # 뒤 그림에서 잰 좌우 끝(화면 좌표)
         self.side_ext = side
 
@@ -332,7 +334,7 @@ class Shape:
         view = PANELS[panel][0]
         px, py = P.world_to_px(self.spec, p[0], p[1], p[2], view)
         if panel == "back":      # 그림이 옆으로 밀려 그려져 있어 통의 가운데 줄(BACK_CX_PX)을 x=0 에 맞춘다(늘리지 않는다)
-            px = BACK_CX_PX - p[0] / P.get_view(self.spec, view)["m_per_px"]
+            px = BACK_CX_PX - (p[0]) / P.get_view(self.spec, view)["m_per_px"]
         return px, py
 
     def deg_of(self, x, z, back):
@@ -740,7 +742,7 @@ def paint_atlas(spec, sh, elem_polys, rb):
         w, h = v["ref_size"]
         T = lambda p, x0=x0: (x0 + p[0] * TS, p[1] * TS)
         d.rectangle([x0, 0, x0 + w * TS - 1, ATLAS_H], fill=base_col[name] + (255,))
-        prims = DRAW[name]
+        prims = DRAW[name] + (DRAW["laces"] if name == "front" and LACES_ON_BODY else [])
         _draw_prims(d, T, [p for p in prims if p[0] == "band"], w)
 
         # sole 면 1(옆)·3(뒤): 밑창 윗선 아래

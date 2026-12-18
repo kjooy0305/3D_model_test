@@ -1,0 +1,40 @@
+{
+ "part": "arm_bandage",
+ "round": 4,
+ "silhouette": 29.72,
+ "proportion": 17.58,
+ "color": 12.33,
+ "auto_total": 59.63,
+ "auto_max": 65,
+ "note": "여러 각도는 각도별 점수의 평균",
+ "views": [
+  {
+   "view": "front",
+   "silhouette": 29.72,
+   "proportion": 17.58,
+   "color": 12.33,
+   "total": 59.64,
+   "f1_ink": 0.9932,
+   "f1_mid": 0.9718,
+   "f1_figure": 0.9988,
+   "layout_error": 0.00483,
+   "deltaE_mean": 3.69,
+   "deltaE_feature": 7.42,
+   "tolerance_px": 4.44
+  }
+ ],
+ "detail": {
+  "view": "front",
+  "silhouette": 29.72,
+  "proportion": 17.58,
+  "color": 12.33,
+  "total": 59.64,
+  "f1_ink": 0.9932,
+  "f1_mid": 0.9718,
+  "f1_figure": 0.9988,
+  "layout_error": 0.00483,
+  "deltaE_mean": 3.69,
+  "deltaE_feature": 7.42,
+  "tolerance_px": 4.44
+ }
+}

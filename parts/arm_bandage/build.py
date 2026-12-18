@@ -6,8 +6,8 @@
    손가락은 중심선·반지름(아래 상수)을 따라가는 통이고 마디 2곳마다 받침 고리 2개가 있다.
 2. 텍스처: 기준 그림 한 장과 같은 좌표계(정면 투영)의 그림을 코드가 새로 그린다.
    - 면(다각형), 세로 그라데이션, 흐린 그늘, 곡선(굵기가 끝에서 가늘어지는 스플라인)은 전부 아래 상수.
-   - 기준 그림에서 윤곽을 따는 것은 드러난 손가락 살(요소 1개, 윤곽 4개까지, 대표색 한 가지)뿐이다.
-     기준 그림의 픽셀은 붙이지 않는다.
+   - 드러난 손가락 살도 상수다(SKIN_PATCHES: 원을 이은 사슬 = 중심·반지름, 세로 그라데이션 색).
+     실행 때 기준 그림에서 읽는 것은 팔 실루엣의 왼쪽·오른쪽 끝뿐이다. 기준 그림의 픽셀은 붙이지 않는다.
 3. UV: 앞면은 정면 투영. 옆면·뒷면은 텍스처 오른쪽에 덧붙인 칸(PAD)을 찍는다. 그 칸에는 세로로만 변하는
    바탕색과 가로 결, 띠 뒷면 조각, 손가락 살색이 그려져 있다(앞면 무늬가 옆으로 늘어지거나 뒤에 비치지 않는다).
    고리 정점은 반 칸 돌려 놓아 정면 실루엣에 옆면이 서지 않는다.
@@ -52,13 +52,13 @@ C_FRAME = (200, 195, 197)       # 손목 버클 고리 테
 
 # ------------------------------------------------------------------ 팔·손 통: 고리를 놓는 줄(y)
 ARM_TOP = dict(left=(104, 42), right=(198, 25))   # 커프 윗변은 기울어 있다: 첫 고리를 이 두 점을 잇는 기운 고리로 놓는다
-ARM_YS = [50, 60, 80, 98, 120, 150, 180, 215, 250, 288, 370, 432, 470]
+ARM_YS = [50, 98, 120, 150, 180, 215, 250, 288, 370, 432, 470]
 # 커프 윗면의 둥근 마개(돌기): (중심 x, y, 반지름) 고리 3개. 팔 물체에 같이 들어간다
-KNOB_RINGS = [(185, 46, 20), (185, 31, 20), (185, 23.5, 15.5)]   # 낮은 둔덕(꼭대기는 KNOB_TIP 만큼 더 올라간 꼭짓점)
-KNOB_TIP = 3.5
-KNOB_SIDES = 8
+KNOB_RINGS = [(184, 46, 21), (184, 31, 21), (184, 24.5, 17)]   # 낮은 둔덕(꼭대기는 KNOB_TIP 만큼 더 올라간 꼭짓점)
+KNOB_TIP = 2.5
+KNOB_SIDES = 10
 HAND_YS = [464, 500, 520, 545, 575, 610, 640, 656]
-HAND_RATIOS = [0.78, 0.70, 0.60, 0.52, 0.44, 0.36, 0.30, 0.22]   # 손 단면: 앞뒤 반지름 / 좌우 반지름(손가락 쪽으로 납작해진다)
+HAND_RATIOS = [0.78, 0.70, 0.62, 0.56, 0.50, 0.44, 0.40, 0.36]   # 손 단면: 앞뒤 반지름 / 좌우 반지름(손가락 쪽으로 납작해진다)
 HAND_FIRST_SCALE = 0.96      # 손 통의 첫 고리는 팔 통 안으로 들어가 있다(손목을 굽혀도 벌어지지 않게)
 # 팔의 가장자리를 그림에서 그대로 잴 수 있는 줄 범위(띠에 가린 줄은 위아래에서 이어 붙인다)
 ARM_LEFT_OK = [(45, 288), (358, 432), (504, 658)]
@@ -112,9 +112,11 @@ CUFF_MARKS = [                                            # 흰 무늬 4개와 �
     ("ink", ([(221, 56), (222, 64)], 2.4)),
     ("dot", ([(221, 58), (221.5, 61)], 0.9)),
 ]
-KNOB_LINES = [                                            # 커프 윗면의 둥근 마개(돌기) 테두리
-    ([(159, 30), (172, 35), (190, 43), (205, 52)], 2.6, C_INK),
-    ([(165, 32), (167, 24), (175, 20), (195, 20), (203, 25), (204, 50)], 2.8, C_INK),
+KNOB_OUTLINE = 3.0        # 마개 테두리 먹선 굵기. 선은 KNOB_RINGS 의 실루엣을 따라 안쪽에 그린다(메시 밖에 그리면 안 보인다)
+C_KNOB = (68, 63, 69)                                     # 마개 앞면
+KNOB_BASE = [(163, 32), (172, 35), (190, 43), (203, 50)]  # 마개 밑변(커프 윗변과 만나는 먹선)
+KNOB_BASE_W = 2.6
+KNOB_LINES = [                                            # 마개 둘레의 반사
     ([(149, 33.5), (158, 32.5), (166, 33)], 1.8, (150, 144, 150)),      # 마개 왼쪽 윗변의 회색 반사
 ]
 CUFF_SHINE = dict(line=[(109, 39), (106, 60), (103, 82)], width=2.4, color=(214, 208, 212))   # 커프 왼쪽 모서리 반사광
@@ -195,17 +197,30 @@ HATCH = dict(start=(120, 711.5), end=(154, 701.5), half=8.0, lean=4.0, step=4.4,
 # ------------------------------------------------------------------ 손가락: 중심선 (x, y, 반지름) 4점 = 뿌리, 마디1, 마디2, 끝
 #   depth = 각 점이 손등 중심보다 카메라 쪽으로 나온 거리(px). 손가락이 앞으로 말려 있다.
 FINGERS = [
-    dict(name="pinky", pts=[(12, 645, 14), (22, 679, 13), (32, 702, 13), (48, 742, 12.5)], depth=[0, 4, 12, 22]),
-    dict(name="ring", pts=[(35, 645, 10), (49, 680, 13), (58, 702, 12.5), (74, 741, 12.5)], depth=[0, 5, 14, 24]),
-    dict(name="middle", pts=[(62, 645, 17), (75, 680, 13), (91, 715, 15), (136, 736, 11.5)], depth=[0, 6, 15, 26]),
-    dict(name="index", pts=[(97, 652, 21), (116, 674, 11), (120, 707.5, 13), (158, 700.5, 12)], depth=[0, 6, 14, 20], bare=True),
-    dict(name="thumb", pts=[(112, 652, 10), (124, 672, 10.5), (133, 686, 12.5), (154.5, 664.5, 11.7)], depth=[14, 18, 22, 26], bare=True),
+    dict(name="pinky", pts=[(12, 645, 14), (22, 679, 13), (32, 702, 13), (48, 742, 12.5)], depth=[0, 4, 12, 22], side_from=3),
+    dict(name="ring", pts=[(35, 645, 10), (49, 680, 13), (58, 702, 12.5), (76, 741, 14)], depth=[0, 5, 14, 24], side_from=3),
+    dict(name="middle", pts=[(62, 645, 17), (75, 680, 13), (95, 712, 17), (136, 736, 11.5)], depth=[0, 6, 15, 26]),
+    dict(name="index", pts=[(97, 652, 21), (116, 674, 11), (116.5, 707.5, 15.5), (153, 701.4, 11.2)], depth=[0, 6, 14, 20], bare=True),
+    dict(name="thumb", pts=[(112, 652, 10), (124, 672, 10.5), (133, 686, 12.5), (152.8, 668, 11.8)], depth=[14, 18, 22, 26], bare=True),
+]
+#   bare = 끝 토막이 통째로 살인 손가락. 끝을 둥근 반구로 닫는다(끝 고리 뒤에 DOME 고리 하나 + 꼭짓점).
+#   side_from = 옆면이 앞면 투영을 쓰기 시작하는 토막 번호(기본 0). 손 가장자리의 손가락은 끝 토막만 쓴다(뒤에서 먹선이 비치지 않게)
+DOME = dict(at=0.55, scale=0.80)   # 끝 고리에서 반지름의 at 배만큼 나간 자리에 scale 배 반지름의 고리, 꼭짓점은 반지름만큼 나간 자리
+# 드러난 손가락 살: 원을 이은 사슬 (x, y, 반지름) 과 세로 그라데이션 (y, 색). 기준 그림의 살 덩어리에 맞춰 잰 값
+SKIN_PATCHES = [
+    dict(name="thumb", chain=[(152.8, 668.0, 8.9), (141.7, 676.5, 9.4), (140.6, 683.3, 7.0)],
+         stops=[(664, (208, 188, 189)), (686, (211, 193, 194))]),
+    dict(name="index", chain=[(153.0, 701.4, 8.3), (138.0, 708.4, 5.9), (115.1, 718.0, 3.6)],
+         stops=[(698, (215, 195, 196)), (716, (216, 200, 200))]),
+    dict(name="pinky_ring", chain=[(37.0, 718.5, 6.3), (44.1, 722.6, 10.4), (51.0, 728.9, 7.4)],
+         stops=[(714, (216, 198, 199)), (723, (213, 194, 195)), (732, (216, 200, 201))]),
+    dict(name="pads", chain=[(74.5, 730.6, 8.2), (101.1, 733.2, 7.3), (132.1, 733.9, 7.6)],
+         stops=[(723, (242, 234, 233)), (729, (237, 226, 224)), (736, (218, 200, 202))]),
 ]
 FINGER_ROOT_IN = 12.0       # 손가락 뿌리를 손등 통 안으로 묻는 길이(px)
 KNUCKLE_HALF = 4.0          # 마디마다 받침 고리 2개를 마디 중심에서 이만큼 떨어뜨려 놓는다(px)
 
 SKIN_OUTLINE = 2.4          # 손가락 살 테두리 먹선 굵기
-FACE_SMOOTH = 1.2           # 손가락 살 윤곽을 따기 전에 마스크를 흐리는 정도(px)
 OUTLINE_BANDAGE = 5.2       # 붕대·커프 쪽 바깥 먹선 굵기(y < OUTLINE_SPLIT_Y)
 OUTLINE_SPLIT_Y = 300
 LEFT_EDGE_SHADE = dict(y0=196, y1=292, width=8.5)   # 붕대 왼쪽 가장자리의 굵은 먹 그늘(바깥 테두리와 겹친다)
@@ -263,32 +278,6 @@ def _poly_y(poly, x):
     return float(np.interp(x, p[o, 0], p[o, 1]))
 
 
-def inner_faces(ref, mask, n=4, min_area=120, eps=1.5):
-    """요소 안의 뚜렷한 면: 윤곽 n 개까지와 각 면의 대표색(위쪽 1/3, 아래쪽 1/3 의 중앙값)."""
-    from PIL import Image, ImageDraw
-    from scipy import ndimage as ndi
-    m = ndi.gaussian_filter(mask.astype(float), FACE_SMOOTH) > 0.5      # 잔선·잡티를 지우고 큰 면만 남긴다
-    out = []
-    for c in partlib.contours_of(m, min_area_px=min_area, simplify_px=eps)[:n]:
-        im = Image.new("L", (ref.shape[1], ref.shape[0]), 0)
-        ImageDraw.Draw(im).polygon([tuple(p) for p in c], fill=1)
-        sel = (np.asarray(im) > 0) & mask
-        if sel.sum() < 30:
-            continue
-        ys = np.nonzero(sel.any(1))[0]
-        y0, y1 = int(ys.min()), int(ys.max())
-        cut = (y1 - y0) / 3
-        stops = []
-        for k in range(3):                       # 면마다 위·가운데·아래 대표색 3개(세로 그라데이션)
-            band = sel.copy()
-            band[:int(round(y0 + cut * k))] = False
-            band[int(round(y0 + cut * (k + 1))) + 1:] = False
-            if band.any():
-                stops.append((y0 + cut * (k + 0.5), tuple(int(v) for v in (np.median(ref[band], 0) * 255).round())))
-        out.append((c, stops))
-    return out
-
-
 # ================================================================== 텍스처
 def spline_pts(pts, step=0.4):
     """조절점을 지나는 부드러운 곡선을 step(px) 간격으로 찍는다."""
@@ -340,6 +329,31 @@ class Canvas:
         src = Image.fromarray(np.repeat(col[:, None, :], W, 1).round().astype(np.uint8), "RGB")
         self._paste(src, self._mask(pts))
 
+    def _chain_mask(self, chain, grow=0.0):
+        from PIL import Image, ImageDraw
+        m = Image.new("L", self.im.size, 0)
+        d = ImageDraw.Draw(m)
+        k = self.k
+        for (ax, ay, ar), (bx, by, br) in zip(chain[:-1], chain[1:]):
+            n = max(2, int(math.hypot(bx - ax, by - ay) * k / 2))
+            for t in np.linspace(0, 1, n):
+                x, y, r = (ax + (bx - ax) * t) * k, (ay + (by - ay) * t) * k, (ar + (br - ar) * t + grow) * k
+                d.ellipse([x - r, y - r, x + r, y + r], fill=255)
+        return m
+
+    def chain(self, chain, fill, grow=0.0):
+        """원을 이은 사슬(끝이 둥근 덩어리)을 한 색으로 채운다. grow 만큼 반지름을 키운다(테두리용)."""
+        from PIL import Image
+        self._paste(Image.new("RGB", self.im.size, fill), self._chain_mask(chain, grow))
+
+    def vgrad_chain(self, chain, stops):
+        from PIL import Image
+        W, H = self.im.size
+        ys = np.arange(H) / self.k
+        col = np.stack([np.interp(ys, [s[0] for s in stops], [s[1][c] for s in stops]) for c in range(3)], 1)
+        src = Image.fromarray(np.repeat(col[:, None, :], W, 1).round().astype(np.uint8), "RGB")
+        self._paste(src, self._chain_mask(chain))
+
     def soft_poly(self, pts, fill, blur):
         """가장자리가 blur(px)만큼 풀리는 면(불투명한 색 변화. 투명도는 쓰지 않는다)."""
         from PIL import Image, ImageFilter
@@ -379,8 +393,6 @@ class Canvas:
 
 def paint(spec, ref, L, R):
     h, w = ref.shape[:2]
-    lum = partlib.luminance(ref)
-    yy, xx = np.mgrid[0:h, 0:w]
     cv = Canvas(w + PAD, h, C_GLOVE)
 
     # --- 붕대: 밝은 바탕 + 위쪽 감김(세로 그라데이션) + 흐린 그늘
@@ -400,8 +412,6 @@ def paint(spec, ref, L, R):
     cv.poly(cuff, C_CUFF)
     cv.soft_poly(CUFF_DARK["poly"], C_CUFF_DARK, CUFF_DARK["blur"])
     cv.line(CUFF_LINE, C_INK, OUTLINE_BANDAGE)
-    for pts, wd, col in KNOB_LINES:
-        cv.stroke(pts, col, wd, 0.7)
     cv.stroke(CUFF_SHINE["line"], CUFF_SHINE["color"], CUFF_SHINE["width"])
     for kind, v in CUFF_MARKS:
         if kind == "rect":
@@ -444,12 +454,10 @@ def paint(spec, ref, L, R):
     for pts, wd in HAND_LINES:
         cv.stroke(pts, C_INK, wd)
 
-    # --- 드러난 손가락 살(윤곽 4개까지, 대표색) + 테두리
-    skin = (ref.min(-1) < 0.975) & (yy > 650) & (xx > 24) & (lum >= 0.55)
-    for c, col in inner_faces(ref, skin, n=4, min_area=120, eps=0.8):
-        pts = [tuple(p) for p in c]
-        cv.line(pts + [pts[0]], C_INK, 2 * SKIN_OUTLINE)       # 테두리는 살 바깥쪽으로만 남는다
-        cv.vgrad_poly(pts, col)
+    # --- 드러난 손가락 살(SKIN_PATCHES 상수) + 테두리
+    for sp in SKIN_PATCHES:
+        cv.chain(sp["chain"], C_INK, SKIN_OUTLINE)             # 테두리는 살 바깥쪽으로 SKIN_OUTLINE 만큼
+        cv.vgrad_chain(sp["chain"], sp["stops"])
     (hx0, hy0), (hx1, hy1) = HATCH["start"], HATCH["end"]
     for t in np.arange(0.0, 1.0001, HATCH["step"] / math.hypot(hx1 - hx0, hy1 - hy0)):
         cx, cy = hx0 + (hx1 - hx0) * t, hy0 + (hy1 - hy0) * t
@@ -463,6 +471,21 @@ def paint(spec, ref, L, R):
     cv.line([(tlx + ins, tly + ins)] + [(L(y) + ins, y) for y in upper], C_INK, OUTLINE_BANDAGE)
     cv.line([(trx - ins, try_ + ins)] + [(R(y) - ins, y) for y in upper], C_INK, OUTLINE_BANDAGE)
     cv.line([(tlx + ins, tly + ins), (trx - ins, try_ + ins)], C_INK, OUTLINE_BANDAGE)
+
+    # --- 커프 윗면의 마개: 팔 테두리 위에 얹힌다(마개 안으로 지나가는 팔 테두리를 마개 색으로 덮고 마개 테두리를 두른다)
+    kx, ky, kr = KNOB_RINGS[-1]
+    kb = KNOB_RINGS[0][1]
+    sil = ([(x - r, y) for x, y, r in KNOB_RINGS[1:]] + [(kx, ky - KNOB_TIP)]
+           + [(x + r, y) for x, y, r in KNOB_RINGS[:0:-1]])
+    base = [KNOB_BASE[-1], KNOB_BASE[0]]                    # 마개 밑변(커프 윗변과 만나는 선)의 오른쪽 끝, 왼쪽 끝
+    cv.poly(sil + base, C_KNOB)
+    ki = KNOB_OUTLINE / 2 - 0.3
+    cv.line([KNOB_BASE[0]] + [(x - r + ki, y) for x, y, r in KNOB_RINGS[1:]] + [(kx, ky - KNOB_TIP + ki)]
+            + [(x + r - ki, y) for x, y, r in KNOB_RINGS[:0:-1]] + [(KNOB_RINGS[0][0] + KNOB_RINGS[0][2] - ki, kb + 4)],
+            C_INK, KNOB_OUTLINE)
+    cv.stroke(KNOB_BASE, C_INK, KNOB_BASE_W, 0.7)
+    for pts, wd, col in KNOB_LINES:
+        cv.stroke(pts, col, wd, 0.7)
     ins = OUTLINE_W / 2 - 0.3
     cv.line([(L(y) + ins, y) for y in lower], C_INK, OUTLINE_W)
     cv.line([(R(y) - ins, y) for y in lower], C_INK, OUTLINE_W)
@@ -579,7 +602,8 @@ def tube(spec, rings, sides, cap_start=True, cap_end=True, tip_out=0.0, cols=Non
             f = (r * sides + i, r * sides + j, (r + 1) * sides + j, (r + 1) * sides + i)
             faces.append(f)
             is_side = i in (sides // 2 - 1, sides - 1)     # 정면에서 모서리로 서는 옆면 2칸
-            src = front_uv if (i + 1 <= sides // 2 - 1 or (side_front and is_side)) else back_uv
+            sf = side_front[r] if isinstance(side_front, (list, tuple)) else side_front
+            src = front_uv if (i + 1 <= sides // 2 - 1 or (sf and is_side)) else back_uv
             fuvs.append([src[k] for k in f])
     if cap_start:
         verts.append(np.asarray(rings[0][0], float))
@@ -689,6 +713,9 @@ def finger_rings(spec, fg):
     for c, r, t in zip(cen, rr, tan):
         u = unit(np.cross(t, np.array([0.0, 1.0, 0.0])))
         rings.append((c, u * r, r * 0.9))
+    if fg.get("bare"):                 # 둥근 끝: 반구 고리 하나를 더 놓는다
+        c, u, ry = rings[-1]
+        rings.append((c + d23 * rad[3] * DOME["at"], u * DOME["scale"], ry * DOME["scale"]))
     return rings, (P[1], P[2])
 
 
@@ -711,7 +738,8 @@ def build(spec):
     m = spec["views"][0]["m_per_px"]
     krings = [(np.array(partlib.px_to_world(spec, x, y, 0.0)), np.array([r * m, 0, 0]), r * m * ARM_DEPTH_RATIO)
               for x, y, r in KNOB_RINGS]
-    kv, kf, kuv = tube(spec, krings, KNOB_SIDES, cap_start=False, cap_end=True, tip_out=KNOB_TIP * m)
+    kv, kf, kuv = tube(spec, krings, KNOB_SIDES, cap_start=False, cap_end=True, tip_out=KNOB_TIP * m,
+                       side_front=True)        # 마개 옆면도 앞면 투영: 텍스처의 마개 테두리 먹선이 실루엣에 걸린다
     f += [tuple(i + len(v) for i in face) for face in kf]
     v += kv
     uv += kuv
@@ -746,8 +774,12 @@ def build(spec):
     for fg in FINGERS:
         rings, joints = finger_rings(spec, fg)
         FINGER_JOINTS[fg["name"]] = tuple(np.asarray(j) - np.asarray(wrist) for j in joints)
-        v, f, uv = tube(spec, rings, n, cap_start=False, cap_end=True, tip_out=rings[-1][2] * 0.5,
-                        cols=[COL_PLAIN] * 4 + [COL_SWATCH] * 2, side_front=True)     # 끝 토막의 뒷면은 살색 칸. 마디에서 꺾여 정면에 드러나는 옆면은 앞면 투영
+        dome = bool(fg.get("bare"))
+        tip = fg["pts"][3][2] * m * (1 - DOME["at"]) if dome else rings[-1][2] * 0.5
+        gaps = len(rings) - 1
+        v, f, uv = tube(spec, rings, n, cap_start=False, cap_end=True, tip_out=tip,
+                        cols=[COL_PLAIN] * 4 + [COL_SWATCH] * (len(rings) - 4),
+                        side_front=[g >= fg.get("side_from", 0) for g in range(gaps)])     # 끝 토막의 뒷면은 살색 칸. 마디에서 꺾여 정면에 드러나는 옆면은 앞면 투영
         base = len(fv)
         ff += [tuple(i + base for i in face) for face in f]
         fv += v

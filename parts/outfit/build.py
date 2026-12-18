@@ -27,26 +27,58 @@ import partlib  # noqa: E402
 # ------------------------------------------------------------------ 요소 표 (씨앗 픽셀)
 # 천 조각: (바깥 윤곽 씨앗, [안쪽 면 씨앗 4개까지])
 ELEMENTS_FRONT = {
-    "hood_edge_r":   ((289, 91), []),
-    "hood_edge_l":   ((494, 101), [(440, 119)]),
-    "cape_l":        ((543, 214), []),
-    "sleeve_r":      ((191, 330), [(71, 380)]),                     # 그림 왼쪽 = 캐릭터 오른팔(어깨 덮개 포함)
-    "hem_edge_r":    ((97, 701), []),                               # 오른 자락의 바깥 가장자리 조각
-    "sleeve_l":      ((607, 376), [(532, 342)]),
-    "robe_front_r":  ((175, 687), [(246, 778), (143, 882), (292, 380), (305, 237)]),
-    "robe_front_l":  ((493, 743), [(626, 762), (646, 880), (502, 323), (490, 218)]),
-    "robe_lining":   ((328, 794), [(420, 795), (385, 799), (316, 910), (431, 908)]),
-    "robe_chest":    ((324, 340), [(294, 519), (419, 309), (471, 309), (454, 206)]),
+    "hood_edge_r":        ((289, 91), []),
+    "hood_edge_l":        ((494, 101), []),
+    "hood_edge_l_fold":   ((440, 119), []),
+    "cape_l":             ((543, 214), []),
+    "sleeve_r":           ((191, 330), []),                     # 그림 왼쪽 = 캐릭터 오른팔(어깨 덮개 포함)
+    "sleeve_r_cuff_fold": ((71, 380), []),
+    "hem_edge_r":         ((97, 701), []),                      # 오른 자락의 바깥 가장자리 조각
+    "sleeve_l":           ((607, 376), []),
+    "sleeve_l_inner":     ((532, 342), []),
+    "robe_front_r":       ((175, 687), []),
+    "robe_front_r_inner": ((246, 778), []),
+    "robe_front_r_hem":   ((143, 882), []),
+    "lapel_r_low":        ((292, 380), []),
+    "lapel_r_up":         ((305, 237), []),
+    "robe_front_l":       ((493, 743), []),
+    "robe_front_l_side":  ((626, 762), []),
+    "robe_front_l_hem":   ((646, 880), []),
+    "lapel_l_low":        ((502, 323), []),
+    "lapel_l_up":         ((490, 218), []),
+    "robe_lining_r":      ((328, 794), []),
+    "robe_lining_l":      ((420, 795), []),
+    "robe_lining_mid":    ((385, 799), []),
+    "robe_lining_r_low":  ((316, 910), []),
+    "robe_lining_l_low":  ((431, 908), []),
+    "chest_r":            ((324, 340), []),
+    "waist_r":            ((294, 519), []),
+    "chest_mid":          ((419, 309), []),
+    "chest_l":            ((471, 309), []),
+    "collar_l":           ((454, 206), []),
 }
 ELEMENTS_BACK = {
-    "hood":          ((310, 160), [(437, 114)]),
-    "cape_back":     ((182, 221), [(489, 225), (540, 237)]),
-    "sleeve_l":      ((100, 444), [(27, 453), (178, 341)]),         # 뒷면 그림 왼쪽 = 캐릭터 왼팔
-    "shorts_edge":   ((87, 685), []),                               # 하의 왼쪽 가장자리의 흰 조각
-    "sleeve_r":      ((549, 372), [(528, 525), (550, 616)]),
-    "robe_back_l":   ((221, 510), [(297, 684), (280, 800), (261, 793)]),
-    "robe_back_r":   ((482, 714), [(398, 543), (495, 887), (424, 927)]),
-    "center_band":   ((336, 496), []),
+    "hood":               ((310, 160), []),
+    "hood_rim":           ((437, 114), []),
+    "cape_back_l":        ((182, 221), []),
+    "cape_back_r":        ((489, 225), []),
+    "cape_back_r_edge":   ((540, 237), []),
+    "sleeve_l":           ((100, 444), []),                     # 뒷면 그림 왼쪽 = 캐릭터 왼팔
+    "sleeve_l_edge":      ((27, 453), []),
+    "sleeve_l_top":       ((178, 341), []),
+    "shorts_edge":        ((87, 685), []),                      # 하의 왼쪽 가장자리의 흰 조각
+    "sleeve_r":           ((549, 372), []),
+    "sleeve_r_low":       ((528, 525), []),
+    "sleeve_r_tail":      ((550, 616), []),
+    "robe_back_l":        ((221, 510), []),
+    "robe_back_mid":      ((297, 684), []),
+    "robe_back_mid_low":  ((280, 800), []),
+    "robe_back_mid_slit": ((261, 793), []),
+    "robe_back_r":        ((482, 714), []),
+    "robe_back_r_up":     ((398, 543), []),
+    "robe_back_r_hem":    ((495, 887), []),
+    "robe_back_r_hem_in": ((424, 927), []),
+    "center_band":        ((336, 496), []),
 }
 # 와인색(안감·끈): (바깥 씨앗, [면 씨앗])
 WINE_FRONT = {
@@ -94,7 +126,7 @@ FOLDS_BACK = [
     (437, 85, 428, 92, 416, 99, 1.5, 0.57),
 ]
 # 버클(띠 위의 네모 고리): (중심 x, y, 너비, 높이, 기울기°)
-BUCKLES_FRONT = [(345, 262, 24, 28, -25), (388, 322, 24, 30, -35), (455, 415, 14, 14, -35)]
+BUCKLES_FRONT = [(347, 262, 20, 24, -25), (390, 323, 18, 24, -35), (458, 414, 13, 14, -35)]
 COL_BUCKLE = (0.62, 0.60, 0.60)
 # 어두운 옷감의 대표색: 영역별 (위쪽 색, 아래쪽 색) 세로 그라데이션. 기준 그림의 어두운 픽셀 중앙값
 COL_DARK = {"front": (0.196, 0.161, 0.176), "back": (0.255, 0.231, 0.255)}
@@ -132,7 +164,7 @@ SMUDGES_BACK = [(462, 903, 31, 18, -179, 0.7, 0.67, 0.67), (424, 924, 31, 13, 85
 SCRATCH_BACK = [(259, 794, 66, 10, 96, 0.85, 0.84, 0.83), (86, 690, 53, 4, 106, 0.98, 0.98, 0.98), (295, 685, 27, 6, 93, 0.82, 0.8, 0.8)]
 COL_INK = (0.07, 0.06, 0.07)
 # ---- 3회차에 보탠 상수 ----
-COL_LEATHER = (0.34, 0.31, 0.32)       # 가죽 띠 안쪽(먹선 사이)의 회색
+COL_LEATHER = (0.29, 0.265, 0.27)       # 가죽 띠 안쪽(먹선 사이)의 회색
 COL_WINE_TAIL = (0.40, 0.27, 0.31)     # 뒷면 가운데로 내려오는 넓은 띠(위는 와인색, 아래로 갈수록 탁함)
 COL_BACK_EXT = (0.898, 0.884, 0.884)   # 뒤판을 정면 실루엣까지 넓힌 자리의 색 = 로브의 밝은 천 색
 COL_DARK_BACK_GRAD = ((0.24, 0.215, 0.24), (0.295, 0.272, 0.298))   # 뒷면 어두운 옷감: 위(조끼) → 아래(하의) 색
@@ -141,12 +173,22 @@ STRIPS_FRONT = [
     ([(243, 102), (470, 418)], 25, 25, COL_LEATHER, 3),                                  # 가슴 대각선 띠
     ([(335, 255), (500, 255)], 30, 30, COL_LEATHER, 3),                                  # 가슴 가로 띠
     ([(187, 470), (300, 430)], 36, 34, COL_LEATHER, 3),                                  # 왼쪽 허리띠
+    ([(300, 411), (402, 412)], 20, 20, COL_WINE, 2),                                     # 허리의 와인색 띠
     ([(276, 515), (262, 600), (249, 660), (230, 735), (217, 800), (212, 870), (216, 945)], 7, 14, COL_WINE, 1.5),   # 긴 와인색 끈
 ]
 STRIPS_BACK = [
     ([(330, 668), (322, 790), (305, 960)], 42, 34, COL_WINE_TAIL, 2.5),                  # 가운데 넓은 띠
     ([(377, 300), (376, 400), (371, 470), (369, 540), (381, 600), (390, 655)], 8, 12, COL_WINE, 1.5),   # 긴 와인색 끈
 ]
+# ---- 4회차에 보탠 상수 ----
+# 소매 끝단(검은 단): 손으로 잰 다각형(정면 픽셀). 이 안에서 흰 천 조각이 아닌 곳을 옷감 색으로 칠하고 둘레는 먹선으로 남긴다
+CUFFS_FRONT = [
+    [(8, 449), (42, 396), (98, 398), (112, 440), (132, 500), (152, 548), (120, 592), (60, 500)],          # 그림 왼쪽(오른팔)
+    [(652, 346), (702, 392), (738, 386), (762, 447), (706, 502), (652, 552), (640, 560), (648, 500), (668, 440), (652, 400)],
+]
+COL_CUFF = ((0.26, 0.235, 0.26), (0.29, 0.265, 0.29))    # 단 옷감: 위 → 아래
+CUFF_INK_PX = 3.0                                        # 단 둘레 먹선 굵기
+CUFF_BUCKLES = [(57, 421, 8, 16, -30), (722, 394, 22, 11, -18)]   # 단 위의 버클(중심 x, y, 너비, 높이, 기울기°)
 COL_METAL = (0.80, 0.78, 0.78)
 COL_STUD = (0.70, 0.68, 0.68)
 COL_WINE_DARK = (0.30, 0.16, 0.20)
@@ -164,20 +206,16 @@ DETAILS_FRONT = [
     ("line", 377, 196, 389, 204, 1.5, COL_INK), ("line", 389, 196, 377, 204, 1.5, COL_INK),       # 여밈 끈(X 자)
     ("line", 377, 212, 389, 220, 1.5, COL_INK), ("line", 389, 212, 377, 220, 1.5, COL_INK),
     ("rect", 412, 247, 5, 9, 0, COL_METAL), ("rect", 378, 253, 7, 7, 45, COL_STUD),                # 가슴띠 구멍·징
-    ("rect", 383, 392, 40, 30, 0, COL_WINE), ("rect", 328, 406, 34, 24, 0, COL_WINE),              # 허리띠 와인색 장식
-    ("line", 370, 378, 370, 406, 1.5, COL_INK), ("line", 378, 378, 378, 406, 1.5, COL_INK),
-    ("line", 386, 378, 386, 406, 1.5, COL_INK), ("line", 394, 378, 394, 406, 1.5, COL_INK),
-    ("line", 363, 377, 403, 377, 1.5, COL_INK), ("line", 363, 407, 403, 407, 1.5, COL_INK),
     ("rect", 341, 302, 18, 22, 0, COL_WINE),                                                       # 왼쪽 작은 술
     ("ell", 297, 730, 70, 10, 90, COL_WINE_DARK), ("line", 297, 664, 297, 790, 1.5, COL_INK),      # 매달린 긴 술
-    # 스커트 세로 주름(먹선 + 옆의 밝은 줄)과 밑단 선
-    ("line", 285, 552, 281, 676, 1.6, COL_INK), ("line", 289, 556, 285, 672, 3.0, COL_PLEAT_HI),
-    ("line", 309, 552, 306, 678, 1.6, COL_INK), ("line", 313, 556, 310, 674, 3.0, COL_PLEAT_HI),
-    ("line", 333, 552, 331, 680, 1.6, COL_INK), ("line", 337, 556, 335, 676, 3.0, COL_PLEAT_HI),
-    ("line", 357, 552, 357, 682, 1.6, COL_INK), ("line", 361, 556, 361, 678, 3.0, COL_PLEAT_HI),
-    ("line", 381, 552, 383, 682, 1.6, COL_INK), ("line", 385, 556, 387, 678, 3.0, COL_PLEAT_HI),
-    ("line", 404, 552, 408, 680, 1.6, COL_INK), ("line", 408, 556, 412, 676, 3.0, COL_PLEAT_HI),
-    ("line", 268, 646, 424, 650, 1.6, COL_INK),
+    # 스커트 주름: 기준 그림에서 하나씩 잰 선(길이·기울기가 서로 다르다. 아래로 갈수록 벌어진다) + 옆의 밝은 줄, 단 접힘선
+    ("line", 322, 548, 314, 678, 1.6, COL_INK), ("line", 326, 552, 319, 672, 3.0, COL_PLEAT_HI),
+    ("line", 345, 500, 342, 650, 2.0, COL_INK), ("line", 349, 520, 347, 644, 3.0, COL_PLEAT_HI),
+    ("line", 366, 566, 369, 686, 1.6, COL_INK),
+    ("line", 383, 530, 388, 574, 2.4, COL_INK), ("line", 392, 532, 388, 574, 1.6, COL_INK),
+    ("line", 400, 545, 408, 690, 1.6, COL_INK), ("line", 404, 560, 411, 684, 3.0, COL_PLEAT_HI),
+    ("line", 345, 646, 400, 649, 1.6, COL_INK),
+    ("line", 374, 688, 378, 742, 3.0, COL_INK),                                                    # 밑단 아래로 늘어진 실
     # 가방 뒤 자리의 천 주름(가방이 덮는 곳)
     ("line", 440, 440, 470, 590, 2.5, COL_BAG_FOLD), ("line", 500, 430, 540, 585, 2.5, COL_BAG_FOLD),
     ("line", 560, 450, 600, 590, 2.5, COL_BAG_FOLD), ("line", 540, 640, 565, 750, 2.5, COL_BAG_FOLD),
@@ -187,7 +225,14 @@ STUD_ROWS_FRONT = [(339, 326, 376, 10, 2.5, COL_STUD), (322, 436, 530, 12, 3.0, 
                    (298, 556, 650, 10, 2.5, COL_STUD), (473, 195, 235, 13, 2.5, COL_STUD)]
 DETAILS_BACK = [
     ("line", 328, 700, 322, 800, 4.0, (0.16, 0.08, 0.11)),                                                       # 가운데 띠의 접힌 줄
-    ("line", 392, 318, 420, 352, 2.5, COL_METAL), ("line", 420, 318, 392, 352, 2.5, COL_METAL),                  # 등 문양(X)
+    ("line", 408, 328, 432, 362, 3.0, COL_METAL), ("line", 432, 328, 406, 372, 3.0, COL_METAL),                  # 등 문양(X)
+    ("rect", 417, 197, 12, 18, 0, COL_INK), ("rect", 417, 197, 6, 11, 0, COL_SHORTS_BRUSH),                      # 사슬 고리 3개
+    ("rect", 417, 220, 12, 18, 0, COL_INK), ("rect", 417, 220, 6, 11, 0, COL_SHORTS_BRUSH),
+    ("rect", 417, 243, 12, 18, 0, COL_INK), ("rect", 417, 243, 6, 11, 0, COL_SHORTS_BRUSH),
+    ("line", 417, 254, 422, 300, 7.0, COL_WINE), ("line", 422, 300, 425, 378, 2.5, COL_WINE_DARK),               # 사슬 끝의 와인색 술
+    ("ell", 447, 428, 9, 4, 30, COL_METAL),                                                                      # 초승달 장식
+    ("ell", 330, 163, 13, 7, 90, COL_INK), ("line", 330, 110, 330, 150, 2.0, COL_INK),                           # 후드 가운데 매듭과 솔기
+    ("line", 251, 225, 252, 266, 4.0, COL_WINE_DARK),                                                            # 왼쪽 조끼 위의 와인색 줄
     ("rect", 458, 598, 20, 20, 45, COL_INK), ("rect", 458, 598, 9, 9, 45, COL_WINE_DARK),                        # 마름모 장식
     ("ell", 207, 663, 7, 7, 0, COL_METAL), ("ell", 207, 663, 3, 3, 0, COL_INK),                                  # 스커트 단추
     # 하의: 주머니 덮개(네 변)와 그 아래 접힘선 2줄, 회색 붓자국
@@ -196,7 +241,7 @@ DETAILS_BACK = [
     ("line", 120, 700, 104, 870, 1.6, COL_INK), ("line", 270, 700, 276, 860, 1.6, COL_INK),
     ("ell", 190, 748, 55, 8, -8, COL_SHORTS_BRUSH), ("ell", 128, 790, 34, 7, -75, COL_SHORTS_BRUSH),
 ]
-STUD_ROWS_BACK = [(426, 420, 500, 13, 2.0, COL_STUD), (404, 190, 250, 14, 3.0, COL_STUD)]
+STUD_ROWS_BACK = [(444, 455, 505, 12, 2.0, COL_STUD)]
 
 # ------------------------------------------------------------------ 부위 영역 (손으로 잰 다각형, 픽셀)
 REGION_FRONT = {
@@ -250,6 +295,13 @@ HOOD_BUMP = (335, 150, 125, 100, 0.035)   # 뒷면 후드의 볼록함: 뒷면 �
 OFF_CAPE, OFF_HARNESS, OFF_STRAPS = 0.002, 0.0035, 0.005   # 몸판 위로 띄우는 거리(m)
 PANEL_HOLE_MIN = 150               # 천 조각 윤곽에 남기는 구멍의 최소 넓이(px). 더 작은 얼룩은 STAINS 타원으로 그린다
 BACK_EXT_SKIP, BACK_EXT_INK = 7, 2.5   # 뒤판을 넓힐 때 건너뛰는 외곽 먹선 폭과 새로 긋는 먹선 굵기(px)
+# 옆으로 돌아가는 가파른 면: 정면 투영 그림이 가로로 늘어지지 않게 단색 칸(팔레트)을 찍는다
+STEEP_SLOPE = 1.5                  # 칸 안의 깊이 변화 / 칸 폭 이 이 값을 넘으면 가파른 면
+PALETTE = {"cloth": ((2, 2, 18, 30), COL_CLOTH), "dark": ((20, 2, 36, 30), (0.27, 0.245, 0.27)),
+           "wine": ((38, 2, 54, 30), COL_WINE)}   # 정면 타일의 빈 구석(정면 픽셀 x0, y0, x1, y1)과 색
+# 팔 들기 시험용 쉐이프키(sleeve_lift): 어깨 솔기 위 끝(정면 픽셀)을 축으로 소매를 든다. 솔기에서 BEND_PX 에 걸쳐 접힌다
+SHOULDER_PIVOT = {"sleeve_r": (215, 290), "sleeve_l": (520, 300)}
+LIFT_DEG, BEND_PX = 25.0, 60
 FIG_OPEN_R = 3                     # 실루엣에서 이 반지름보다 가는 잡티(핀 자국 등)는 뺀다
 
 
@@ -407,10 +459,20 @@ def paint(spec, name, ms):
     cloth = np.zeros((TILE_H, TILE_W), bool)
     for el, cs, col in ms["panels"]:
         m = _fill_contours(cs, sx, sy)
-        if el == "robe_lining":   # 안감은 흰 바탕과 구분되게 밝은 천 색을 넘지 않게 한다(비스듬히 보면 구멍처럼 보였다)
+        if el.startswith("robe_lining"):   # 안감은 흰 바탕과 구분되게 밝은 천 색을 넘지 않게 한다(비스듬히 보면 구멍처럼 보였다)
             col = np.minimum(col, COL_LIGHT)
         img[m] = col
         cloth |= m
+    if front:   # 소매 끝단: 다각형 안에서 흰 천이 아닌 곳을 옷감 색으로(둘레 CUFF_INK_PX 는 먹선으로 남는다)
+        ink_r = int(round(CUFF_INK_PX * sx))
+        for poly in CUFFS_FRONT:
+            m = _poly_mask([poly], TILE_W, TILE_H, sx, sy) & alpha & ~cloth
+            img[m] = COL_INK
+            m = ndi.binary_opening(ndi.binary_erosion(m, _disk(ink_r)), _disk(ink_r))
+            ys = [y for _, y in poly]
+            k = np.clip((ty - min(ys)) / (max(ys) - min(ys)), 0, 1)[..., None]
+            grad = np.broadcast_to(np.array(COL_CUFF[0]) * (1 - k) + np.array(COL_CUFF[1]) * k, img.shape)
+            img[m] = grad[m]
     yy, xx = np.mgrid[0:TILE_H, 0:TILE_W]
     for cx, cy, a, b, ang, r, g, bb in (SMUDGES_FRONT if front else SMUDGES_BACK):
         img[_ell_mask(xx, yy, sx, sy, cx, cy, a, b, ang) & cloth] = (r, g, bb)
@@ -443,10 +505,14 @@ def paint(spec, name, ms):
         for cx, cy, bw, bh, ang in BUCKLES_FRONT:
             q = [(x * sx, y * sy) for x, y in _rect_pts(cx, cy, bw, bh, ang)]
             d.polygon(q, fill=_rgb255(COL_BUCKLE_IN))
-            d.line(q + q[:1], fill=_rgb255(COL_BUCKLE), width=5)
+            d.line(q + q[:1], fill=_rgb255(COL_BUCKLE), width=4)
             t = np.radians(ang + 90)   # 핀: 고리 가운데에서 긴 변 쪽으로 한 줄
             d.line([(cx * sx, cy * sy), ((cx + np.cos(t) * bh / 2) * sx, (cy + np.sin(t) * bh / 2) * sy)],
                    fill=_rgb255(COL_BUCKLE), width=4)
+        for cx, cy, bw, bh, ang in CUFF_BUCKLES:
+            q = [(x * sx, y * sy) for x, y in _rect_pts(cx, cy, bw, bh, ang)]
+            d.polygon(q, fill=_rgb255(COL_METAL))
+            d.line(q + q[:1], fill=_rgb255(COL_INK), width=3)
     for x0, y0, x1, y1, x2, y2, wd, g in (FOLDS_FRONT if front else FOLDS_BACK):
         col = tuple(int(255 * g * c / COL_CLOTH[1]) for c in COL_CLOTH)
         d.line([(x0 * sx, y0 * sy), (x1 * sx, y1 * sy), (x2 * sx, y2 * sy)], fill=col, width=max(2, int(round(wd * 1.5))))
@@ -540,13 +606,25 @@ def depth_field(spec, ms):
     return ndi.gaussian_filter(np.maximum(d_body, np.maximum(d_sl, d_sr)), 3.0)
 
 
-def _sheet(spec, name, cells, step, depth_fn, u_off, obj_verts, obj_faces, obj_uvs):
-    """cells: 격자 칸 (i, j) 불리언 배열. 그 칸들로 한 각도의 판을 만든다."""
+def _sheet(spec, name, cells, step, depth_fn, u_off, obj_verts, obj_faces, obj_uvs, pal=None):
+    """cells: 격자 칸 (i, j) 불리언 배열. 그 칸들로 한 각도의 판을 만든다.
+    pal(px, py) 가 팔레트 UV 를 주면, 가파른 칸(옆면)은 정면 투영 대신 그 단색 칸을 찍는다."""
     v = partlib.get_view(spec, name)
     w, h = v["ref_size"]
     index = {}
     for j, i in zip(*np.nonzero(cells)):
         quad = []
+        if pal is not None:
+            corners = [(a * step, b * step) for (a, b) in ((i, j), (i + 1, j), (i + 1, j + 1), (i, j + 1))]
+            ds = [depth_fn(px, py) for px, py in corners]
+            uv = pal((i + 0.5) * step, (j + 0.5) * step) if (max(ds) - min(ds)) / (step * v["m_per_px"]) > STEEP_SLOPE else None
+            if uv is not None:
+                for (px, py), dd in zip(corners, ds):
+                    quad.append(len(obj_verts))
+                    obj_verts.append(partlib.px_to_world(spec, px, py, -dd, name))
+                    obj_uvs.append(uv)
+                obj_faces.append(quad if name == "front" else quad[::-1])
+                continue
         for (a, b) in ((i, j), (i + 1, j), (i + 1, j + 1), (i, j + 1)):
             if (a, b) not in index:
                 px, py = a * step, b * step
@@ -582,6 +660,11 @@ def build(spec):
         tiles[name] = paint(spec, name, ms)
         geo[name] = ms
     cross_trim(spec, tiles)
+    wf, hf = geo["front"]["w"], geo["front"]["h"]
+    pal_uv = {}
+    for key, ((x0, y0, x1, y1), col) in PALETTE.items():   # 팔레트 칸을 정면 타일의 빈 구석에 그린다
+        tiles["front"][int(y0 * TILE_H / hf):int(y1 * TILE_H / hf), int(x0 * TILE_W / wf):int(x1 * TILE_W / wf)] = _rgb255(col) + (255,)
+        pal_uv[key] = (0.5 * (x0 + x1) / 2 / wf, 1 - (y0 + y1) / 2 / hf)
     atlas = np.concatenate([tiles["front"], tiles["back"]], axis=1)
     img = partlib.image_from_array(spec["part"], "outfit_atlas", atlas)
     mat = partlib.flat_material("outfit_mat", image=img, use_alpha=True)
@@ -616,6 +699,22 @@ def build(spec):
                 bump = bh * max(0.0, 1 - ((px - cx) / rx) ** 2 - ((py - cy) / ry) ** 2) ** 0.5
             return float(field[int(min(max(fy, 0), fh - 1)), int(min(max(fx, 0), fw - 1))]) + bump
 
+        tile = tiles[name]
+        tsx, tsy = TILE_W / w, TILE_H / h
+
+        def pal(px, py, tile=tile, tsx=tsx, tsy=tsy, r=STEP_CLOTH // 2):
+            """그 칸의 그림이 대체로 무슨 색인지 보고 팔레트 칸을 고른다. 절반 넘게 투명하면(찢어진 가장자리) 그대로 둔다."""
+            blk = tile[int(max(py - r, 0) * tsy):int((py + r) * tsy), int(max(px - r, 0) * tsx):int((px + r) * tsx)]
+            if blk.size == 0:
+                return None
+            op = blk[..., 3] > 127
+            if op.mean() < 0.95:
+                return None
+            c = blk[op][:, :3].mean(0) / 255
+            if c[0] > 1.5 * c[1] and c[0] > 0.25:
+                return pal_uv["wine"]
+            return pal_uv["cloth"] if partlib.luminance(c) > 0.55 else pal_uv["dark"]
+
         s = STEP_CLOTH
         act = _cells(figd, s)
         nj = act.shape[0]
@@ -631,10 +730,10 @@ def build(spec):
         # 케이프가 완전히 덮는 칸에는 로브를 두지 않는다(케이프 가장자리 한 칸은 겹쳐 둔다)
         hidden = ndi.binary_erosion(c_cape, np.ones((3, 3), bool))
         c_robe = c_body & ~c_under & ~c_lining & ~hidden & ~c_hood
-        _sheet(spec, name, act & c_sl, s, base, u_off, *data["sleeve_l"])
-        _sheet(spec, name, act & c_sr, s, base, u_off, *data["sleeve_r"])
-        _sheet(spec, name, c_robe & ~low, s, base, u_off, *data["robe"])
-        _sheet(spec, name, c_robe & low, s, base, u_off, *data["hem"])
+        _sheet(spec, name, act & c_sl, s, base, u_off, *data["sleeve_l"], pal=pal)
+        _sheet(spec, name, act & c_sr, s, base, u_off, *data["sleeve_r"], pal=pal)
+        _sheet(spec, name, c_robe & ~low, s, base, u_off, *data["robe"], pal=pal)
+        _sheet(spec, name, c_robe & low, s, base, u_off, *data["hem"], pal=pal)
         # 열린 앞자락 사이로 보이는 로브 뒤판 안쪽(정면 그림의 안감 자리): 몸 뒤쪽 깊이에 둔다
         _sheet(spec, name, act & c_lining, s, lambda px, py: -LINING_BACK * base(px, py), u_off, *data["hem"])
         # 이너·스커트: 로브 앞자락보다 GAP_INNER 물러난 속 통. 로브 밑으로 한 칸 들어가 있다
@@ -664,6 +763,20 @@ def build(spec):
     for n in names:
         verts, faces, uvs = data[n]
         objs[n] = partlib.new_mesh_object("outfit_" + n, verts, faces, mat, uvs)
+    # 팔 들기 시험용 쉐이프키: 솔기(가중치 0)는 몸판에 붙어 있고 그 바깥 BEND_PX 구간이 접힌다
+    for n, (ppx, ppy) in SHOULDER_PIVOT.items():
+        ob = objs[n]
+        x0, _, z0 = partlib.px_to_world(spec, ppx, ppy, 0.0, "front")
+        sgn = 1.0 if x0 > 0 else -1.0
+        bend = partlib.px_len(spec, BEND_PX)
+        ob.shape_key_add(name="Basis")
+        key = ob.shape_key_add(name="sleeve_lift")
+        key.value = 0.0
+        for i, vert in enumerate(ob.data.vertices):
+            t = min(max(sgn * (vert.co.x - x0) / bend, 0.0), 1.0)
+            a = sgn * np.radians(LIFT_DEG) * t * t * (3 - 2 * t)
+            dx, dz = vert.co.x - x0, vert.co.z - z0
+            key.data[i].co = (x0 + dx * np.cos(a) - dz * np.sin(a), vert.co.y, z0 + dx * np.sin(a) + dz * np.cos(a))
     return objs
 
 

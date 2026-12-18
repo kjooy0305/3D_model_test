@@ -1,0 +1,134 @@
+{
+ "part": "head",
+ "tris_part": 9485,
+ "tris_standin": 188,
+ "tri_budget": 10000,
+ "materials": [
+  "head_mat"
+ ],
+ "images": [
+  {
+   "name": "head_atlas",
+   "size": [
+    2048,
+    2048
+   ],
+   "file": "parts/head/tex/head_atlas.png"
+  }
+ ],
+ "objects": [
+  {
+   "name": "head_face",
+   "tris": 1622,
+   "parent": null,
+   "materials": [
+    "head_mat"
+   ],
+   "shape_keys": [
+    "Basis",
+    "aa"
+   ],
+   "depth_min_m": -0.13077,
+   "depth_max_m": 0.03895
+  },
+  {
+   "name": "head_hair_back",
+   "tris": 3691,
+   "parent": null,
+   "materials": [
+    "head_mat"
+   ],
+   "shape_keys": [],
+   "depth_min_m": -0.06699,
+   "depth_max_m": 0.24137
+  },
+  {
+   "name": "head_hair_front",
+   "tris": 1572,
+   "parent": null,
+   "materials": [
+    "head_mat"
+   ],
+   "shape_keys": [],
+   "depth_min_m": -0.17439,
+   "depth_max_m": 0.02
+  },
+  {
+   "name": "head_hair_side_l",
+   "tris": 852,
+   "parent": null,
+   "materials": [
+    "head_mat"
+   ],
+   "shape_keys": [],
+   "depth_min_m": -0.14088,
+   "depth_max_m": 0.04644
+  },
+  {
+   "name": "head_hair_side_r",
+   "tris": 852,
+   "parent": null,
+   "materials": [
+    "head_mat"
+   ],
+   "shape_keys": [],
+   "depth_min_m": -0.14088,
+   "depth_max_m": 0.04644
+  },
+  {
+   "name": "head_mouth_inner",
+   "tris": 48,
+   "parent": null,
+   "materials": [
+    "head_mat"
+   ],
+   "shape_keys": [],
+   "depth_min_m": -0.10857,
+   "depth_max_m": -0.09145
+  },
+  {
+   "name": "head_ribbon",
+   "tris": 848,
+   "parent": null,
+   "materials": [
+    "head_mat"
+   ],
+   "shape_keys": [],
+   "depth_min_m": 0.01234,
+   "depth_max_m": 0.15233
+  },
+  {
+   "name": "standin_eye_l",
+   "tris": 70,
+   "parent": null,
+   "materials": [
+    "head_mat"
+   ],
+   "shape_keys": [],
+   "depth_min_m": -0.1175,
+   "depth_max_m": 0.00259
+  },
+  {
+   "name": "standin_eye_r",
+   "tris": 70,
+   "parent": null,
+   "materials": [
+    "head_mat"
+   ],
+   "shape_keys": [],
+   "depth_min_m": -0.10595,
+   "depth_max_m": 0.02556
+  },
+  {
+   "name": "standin_neck",
+   "tris": 48,
+   "parent": null,
+   "materials": [
+    "head_mat"
+   ],
+   "shape_keys": [],
+   "depth_min_m": -0.018,
+   "depth_max_m": 0.091
+  }
+ ]
+}

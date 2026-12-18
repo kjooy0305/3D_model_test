@@ -1,0 +1,65 @@
+{
+ "part": "arm_bandage",
+ "tris_part": 886,
+ "tris_standin": 0,
+ "tri_budget": 900,
+ "materials": [
+  "arm_bandage_mat"
+ ],
+ "images": [
+  {
+   "name": "arm_bandage_tex",
+   "size": [
+    630,
+    1480
+   ],
+   "file": "parts/arm_bandage/tex/arm_bandage_tex.png"
+  }
+ ],
+ "objects": [
+  {
+   "name": "arm_bandage_arm",
+   "tris": 280,
+   "parent": null,
+   "materials": [
+    "arm_bandage_mat"
+   ],
+   "shape_keys": [],
+   "depth_min_m": -0.03731,
+   "depth_max_m": 0.03731
+  },
+  {
+   "name": "arm_bandage_fingers",
+   "tris": 354,
+   "parent": "arm_bandage_hand",
+   "materials": [
+    "arm_bandage_mat"
+   ],
+   "shape_keys": [],
+   "depth_min_m": -0.01904,
+   "depth_max_m": 0.01109
+  },
+  {
+   "name": "arm_bandage_hand",
+   "tris": 120,
+   "parent": "arm_bandage_arm",
+   "materials": [
+    "arm_bandage_mat"
+   ],
+   "shape_keys": [],
+   "depth_min_m": -0.01656,
+   "depth_max_m": 0.01656
+  },
+  {
+   "name": "arm_bandage_straps",
+   "tris": 132,
+   "parent": "arm_bandage_arm",
+   "materials": [
+    "arm_bandage_mat"
+   ],
+   "shape_keys": [],
+   "depth_min_m": -0.03504,
+   "depth_max_m": 0.03348
+  }
+ ]
+}
