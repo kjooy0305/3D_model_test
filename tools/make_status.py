@@ -47,7 +47,7 @@ def main():
         last = audited[-1] if audited else None
         if last and last["pass"]:
             state = "pass"
-        elif last and last["round"] >= MAX_ROUNDS:
+        elif os.path.exists(os.path.join(ROOT, "PAUSED")) or (last and last["round"] >= MAX_ROUNDS):
             state = "stopped"
         elif history:
             state = "running"

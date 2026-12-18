@@ -25,15 +25,14 @@ SUPER_N_TOE = 2.0      # 발끝 쪽 절반은 타원(둥근 앞코)
 ROW_EPS_PX = 1.3       # 높이 단을 고를 때 허용하는 외곽 오차
 MAX_ROWS = 28
 SOLE_BLOCK_N = 7       # 앞 밑창·굽 덩어리의 한쪽 옆선 점 수
-PANEL_FAR_DEG = 54     # 옆 카메라에서 안 보이는 -X 쪽은 이 각도까지 앞/뒤 판을 쓴다(앞·뒤 그림의 내용이 보이도록)
-X_BLEND_FRONT = 1.0    # 좌우 폭: 앞 그림 비율(나머지는 뒤 그림). 뒤 그림은 비스듬히 그려져 폭이 1.8배라 앞 그림만 쓴다
-PANEL_FAR_BACK_DEG = 18   # -X 쪽 뒤 판은 한 칸만(뒤 그림은 비스듬한 그림이라 넓게 써도 점수가 안 나오고, 안쪽 옆면만 얼룩진다)
-PANEL_NEAR_DEG = 18    # 옆 카메라가 보는 +X 쪽: 단면 각도가 앞(270도)·뒤(90도)에서 이 안쪽인 면만 앞/뒤 판(나머지 옆 판)
-NEAR_SHAFT_DEG = 36    # 접힌 깃(NEAR_SHAFT_Z 위)은 +X 쪽도 앞/뒤 판을 한 칸 더 준다(정면 가운데 이음매를 옆으로. 옆 -0.4, 앞 +0.6)
-NEAR_SHAFT_Z = 0.058   # 접힌 깃 높이만(그 아래 흰 안감 줄은 옆 그림 것이 정면 쪽 칸까지 와야 옆에서 안감이 좁아지지 않는다)
-NEAR_TOE_DEG = 18      # 앞코 높이(NEAR_TOE_Z 아래)의 +X 쪽 앞 끝 칸. -1(옆 판)로 하면 옆 +1.3, 앞 -1.6 / 36 이면 옆 -7.8, 앞 +2.6 (4회차에 재 봄)
-NEAR_TOE_Z = -0.050
-BACK_CX_PX = 80        # 뒤 그림에서 발목 통의 가운데(통이 5~150px 에 그려져 있다). 뒤 판은 이 줄을 형태의 x=0 에 맞춘다
+# 판 고르기: 면 중심의 단면 각도(0=+X, 90=뒤, 180=-X, 270=앞)가 앞(270)·뒤(90)에서 이 각도 안이면 앞/뒤 판, 아니면 옆 판.
+# 45 = 네 판이 단면을 똑같이 나눈다(6회차: +X/-X, 깃/앞코마다 따로 두던 절충 값들을 이 하나로 바꿨다).
+PANEL_HALF_DEG = 45.0
+# 좌우 폭을 잴 때 몸통 외곽에서 빼는 리본 구역(다각형, 각 그림의 px). 리본은 boot_ribbon 이 따로 만든다.
+FRONT_RIBBON_CUT = [[(0, 45), (34, 45), (41, 70), (49, 99), (47, 122), (0, 122)],
+                    [(152, 86), (204, 86), (204, 172), (161, 172), (159, 128), (152, 120)]]
+BACK_RIBBON_CUT = [[(0, 146), (41, 146), (38, 166), (30, 186), (26, 198), (0, 198)],
+                   [(190, 40), (155, 40), (150, 70), (141, 101), (190, 101)]]
 RIM_DROP = 0.016       # 입구 테두리가 안쪽 앞(-X, 앞) 대각선으로 이만큼 낮다(옆·앞 윤곽은 그대로, 비스듬히 보면 통 안이 보인다)
 RIM_DROP_DEG = 225
 RIM_DROP_POW = 8       # 클수록 낮아지는 구간이 좁다(정면 가운데는 1.3mm 만 내려가 옆 그림의 깃 윗선이 안 깎인다)
@@ -52,12 +51,9 @@ SIDE_TREAD_PY = 435    # 밑창 바닥
 SIDE_ARCH_PY = 410     # 이 아래 줄은 앞 밑창과 굽 사이가 비어 있어 양 끝을 통째로 쓴다
 TREAD_GAP_PX = (264, 266)      # 앞 밑창 뒤끝과 굽 앞면(옆 그림의 가로 픽셀). 굽 앞면은 곧게 선다
 TREAD_RAMP_PX = (238, 251)     # 앞 밑창 바닥이 굽 쪽으로 비스듬히 올라가기 시작하는 곳과 그 중간(옆 그림 바닥 외곽에서 잼)
-# 밑창 옆면을 내려가며 앞 그림에서 잰 폭 쪽으로 좁히는 단: (내려간 정도 0~1, 앞 밑창에서 좁히는 비율, 굽에서 좁히는 비율)
-# 굽은 뒤 그림에서 네모난 덩어리라 조금만 깎는다
-SOLE_BEVEL = ((0.55, 0.45, 0.05), (1.0, 1.0, 0.15))
-SOLE_BEVEL_MAX_PY = 426        # 앞 그림에서 폭을 읽는 맨 아래 줄
-FRONT_TOP_CLAMP_PY = 46        # 앞 그림: 이 위는 입구가 둥글게 보이는 원근이라 이 줄의 폭을 쓴다(5회차: 70 → 46, 46~70 줄은 그림 폭대로 좁아진다)
-BACK_TOP_CLAMP_PY = 78
+# 밑창 옆면의 단: (내려간 정도 0~1, 가운데 쪽으로 좁히는 비율). 새 앞·뒤 그림에서 밑창 옆면은 곧게 내려가고
+# 바닥 모서리만 둥글다(앞 그림 33→45px, 305~319px 줄)
+SOLE_BEVEL = ((0.75, 0.0), (1.0, 0.10))
 BOTTOM_CLAMP_Z = -0.084        # 이 아래는 폭을 고정(바닥은 평평)
 RIBBON_ROWS_PY = (148, 230)    # 옆 그림에서 리본이 뒤로 튀어나온 줄(몸통 외곽은 위아래를 이어서 쓴다)
 
@@ -72,23 +68,28 @@ STRAPS = [
     {"name": "instepA", "a": (195, 242), "b": (250, 268), "w": 28, "arc": (198, 342), "col": (106, 98, 103)},
     {"name": "instepB", "a": (150, 283), "b": (222, 306), "w": 26, "arc": (198, 342), "col": (78, 72, 78)},
 ]
-BACK_STRIP_W = 0.009           # 뒤축 세로 덧댐 띠 폭(아래쪽, 뒤 그림 60~78px)
-BACK_STRIP_W_TOP = 0.022       # 고리로 이어지는 위쪽 폭(뒤 그림 28~78px)
-BACK_STRIP_TAPER_Z = 0.045     # 이 높이 위에서 넓어진다(뒤 그림 120px 줄)
-BACK_STRIP_Z = (0.078, -0.050)
-LOOP_HALF_W = 0.011            # 뒤 고리 반폭
+BACK_STRIP_W = 0.006           # 뒤축 세로 덧댐 띠 폭(아래쪽, 뒤 그림 88~98px 의 두 세로선 사이)
+BACK_STRIP_W_TOP = 0.015       # 고리로 이어지는 위쪽 폭(뒤 그림 85~111px)
+BACK_STRIP_TAPER_Z = 0.012     # 이 높이 위에서 넓어진다(뒤 그림의 발목 띠 아래)
+BACK_STRIP_Z = (0.078, -0.056)
+BACK_STRIP_DX = -0.003         # 띠 가운데가 통 가운데에서 벗어난 정도(뒤 그림에서 띠 가운데 98px = x -4.4mm)
+LOOP_HALF_W = 0.0075           # 뒤 고리 반폭(띠 위쪽 폭과 같다)
 LOOP_SIDE_PY = (10, 40)        # 옆 그림에서 고리가 보이는 줄
 LOOP_MIN_Y_MM = 60.0
 LACE_X_MM = 4.0                # 입구 안쪽 혀 판의 중심
-# 끈 띠 판의 높이별 좌우 끝(mm): 앞 그림의 혀 띠 양옆 먹선에서 잰 것(DRAW['laces'] 의 다각형과 같은 자리)
-# 맨 위의 오른쪽 끝은 그림에서 18.4mm 이지만 몸통 곡면에서 3.6mm 뜨므로 14mm 에서 자른다
-LACE_EDGES_MM = [(80.0, 0.0, 14.0), (66.0, 0.4, 14.0), (31.0, -1.0, 8.8), (17.0, -2.6, 5.2), (2.0, -3.4, 4.3)]
-LACE_OFF = 0.00096         # 끈 띠를 몸통 앞면에서 띄우는 거리(몸통 고리의 꺾인 모서리보다 앞에 오게)
+# 끈 덮개(boot_laces): 발등 앞면을 따라 감은 얇은 조각. 앞 그림에서 끈이 보이는 줄(138~205px)과 단면 각도 범위
+LACE_PY = (138, 205)
+LACE_DEGS = (246.0, 258.0, 270.0, 282.0, 294.0)
+LACE_OFF = 0.0006          # 몸통 앞면에서 띄우는 거리
+# 안쪽(-X) 리본 고리: 앞 그림 왼쪽·뒤 그림 오른쪽에 보이는 자락. (x mm, z mm) 다각형, 깊이는 통 가운데
+RIBBON_IN_LOOP_MM = [(-31.0, 66.0), (-40.0, 65.0), (-49.0, 43.0), (-40.0, 29.0), (-30.0, 36.0)]
+RIBBON_IN_Y_MM = 46.0
 RIBBON_CELL_PX = 12
 RIBBON_OFF = 0.0012
 RIBBON_KNOT_PX = (305, 175)    # 리본 매듭(옆 그림) = 리본 물체 원점
 # 리본을 몸통에서 띄우는 혹: (옆 그림 중심 px, 반지름 px, 띄움 m)
-RIBBON_LIFTS = [((372, 186), 42, 0.0060), ((324, 250), 40, 0.0025), ((308, 178), 14, 0.0040)]
+# 6회차: 새 앞·뒤 그림에서 리본 자락이 몸통 밖으로 15~18mm 나와 있어 고리와 늘어진 끝을 더 띄웠다
+RIBBON_LIFTS = [((380, 186), 44, 0.0110), ((326, 246), 40, 0.0120), ((308, 178), 14, 0.0040)]
 
 # ---- 색 (기준 그림의 해당 자리에서 잰 대표색)
 INK = (11, 8, 10)
@@ -108,28 +109,39 @@ C_VAMP_HI = (150, 137, 141)    # 옆: 발등 번들거림
 C_STRAP_HI = (136, 128, 133)   # 옆: 발등 띠 윗면의 밝은 곳
 C_SOLE = (72, 66, 73)          # 밑창
 C_ARCH = (46, 42, 48)          # 굽 앞면 그늘
-C_STRIP = (82, 75, 81)         # 뒤축 덧댐 띠(뒤 그림 60~76, 110~360 에서 잼. 4회차 값 118,104,108 은 너무 밝았다)
+C_STRIP = (89, 79, 85)         # 뒤축 덧댐 띠(뒤 그림 92~106, 40~80px)
 C_STRIP_SIDE = (118, 104, 108)  # 뒤축 덧댐 띠가 옆 판에 비치는 가장자리(옆 그림 뒤축 끝의 번들거림 쪽 색)
 C_LOOP = (70, 62, 70)          # 뒤 고리
 C_RIB = (104, 54, 70)          # 리본
 C_RIB_SH = (45, 25, 31)        # 리본 주름 그늘
-C_F_BOWL = (92, 83, 91)        # 앞: 발목 통·발등
-C_F_LACE = (170, 146, 149)     # 앞: 혀·끈 띠
-C_F_TONGUE = (148, 134, 141)   # 앞: 깃 아래 혀 끝
-C_F_COLLAR = (216, 205, 206)   # 앞: 흰 깃(왼쪽 그늘 쪽)
-C_F_PINK = (166, 146, 151)     # 앞: 깃 아래 왼쪽 면
-C_F_TOE = (152, 136, 140)      # 앞: 앞코 덧댐
-C_F_DARK = (44, 39, 45)        # 앞: 앞코 띠 그늘
-C_B_BASE = (78, 71, 78)        # 뒤: 바탕
-C_B_SHAFT = (96, 86, 94)       # 뒤: 발목 통
-C_B_BUCKLE = (141, 139, 142)   # 뒤: 버클 은색
-C_B_LINING = (229, 224, 228)   # 뒤: 띠 아래 흰 안감
-C_B_EDGE = (175, 168, 174)     # 뒤: 뒤꿈치 왼쪽 가장자리의 밝은 띠(뒤 그림 18~34, 270~350)
+C_F_BOWL = (80, 72, 77)        # 앞: 가죽 바탕(깃 52~68, 20~80px 의 중앙값)
+C_F_DARK = (40, 36, 39)        # 앞: 깃 안쪽 자락·발등 옆의 어두운 면
+C_F_BAND = (93, 84, 89)        # 앞: 깃 가운데 띠, 발등 가운데
+C_F_WHITE = (237, 231, 229)    # 앞: 흰 혀
+C_F_EMBLEM = (200, 186, 186)   # 앞: 깃 위 타원 장식
+C_F_RING = (148, 137, 136)     # 앞: 둥근 버클의 테
+C_F_BUCKLE = (64, 57, 62)      # 앞: 버클 안
+C_F_LACE = (112, 102, 106)     # 앞: 끈
+C_F_TOE = (76, 67, 74)         # 앞: 앞코
+C_F_HI = (163, 162, 164)       # 앞: 앞코 번들거림
+C_F_SOLE = (62, 56, 62)        # 앞: 밑창
+C_RIB_IN = (34, 14, 20)        # 앞: 안쪽 리본 고리(그늘져 검붉다)
+C_B_BASE = (76, 69, 76)        # 뒤: 뒤꿈치 덮개
+C_B_SHAFT = (90, 80, 87)       # 뒤: 발목 통
+C_B_DARK = (43, 37, 41)        # 뒤: 띠 왼쪽 끝·띠 아래의 어두운 면
+C_B_STRAP = (78, 69, 74)       # 뒤: 발목 띠
+C_B_BAR = (141, 130, 132)      # 뒤: 띠 고리의 은색 세로 살
+C_B_LINING = (193, 181, 181)   # 뒤: 띠 아래로 비치는 안감
+C_B_EDGE = (167, 158, 161)     # 뒤: 깃 왼쪽 가장자리의 밝은 띠(45~50, 25~60px)
+C_B_FOOT = (50, 43, 51)        # 뒤: 뒤꿈치 왼쪽으로 보이는 발 옆면
+C_B_SOLE = (70, 63, 71)        # 뒤: 굽
+C_B_SOLE_DARK = (41, 35, 41)   # 뒤: 굽 왼쪽으로 보이는 앞 밑창
 
 # ---- 옆 그림에서 잰 선(px)
 SOLE_LINE_SIDE = [(2, 386), (30, 392), (60, 397), (150, 402), (230, 400), (280, 388), (300, 372), (320, 356),
                   (350, 352), (418, 343)]
-SOLE_LINE_BACK = [(14, 372), (120, 372), (222, 386)]
+SOLE_LINE_BACK = [(8, 252), (42, 245), (90, 240), (146, 245)]
+SOLE_LINE_FRONT = [(32, 272), (60, 281), (100, 285), (146, 281), (184, 272)]
 LINE_W = 3.0
 OUTLINE_W = 3.2
 
@@ -221,61 +233,101 @@ DRAW = {
         ("box", (209, 309), 6.5, 6.5, -25, INK), ("box", (209, 309), 5, 5, -25, C_WHITE), ("ell", (210, 310), 1.8, 1.8, 0, INK),
     ],
     "front": [
-        # body 면 3: 흰 깃 / body 면 4: 앞코 덧댐
-        ("poly", [(30, 160), (60, 170), (90, 174), (120, 167), (136, 157), (128, 200), (112, 226), (88, 219),
-                  (60, 207), (40, 186)], C_F_COLLAR),
-        ("line", [(100, 182), (128, 172)], 22, C_WHITE),
-        ("line", [(38, 196), (40, 238)], 20, C_F_PINK),
-        ("line", [(24, 250), (22, 275)], 5, C_WHITE),
-        ("poly", [(22, 336), (40, 346), (70, 360), (100, 350), (126, 330), (128, 346), (118, 400), (100, 426),
-                  (50, 426), (22, 400), (14, 360)], C_F_TOE),
-        ("line", [(42, 331), (70, 343), (105, 329)], 14, C_F_DARK),
-        # 먹선
-        ("line", [(30, 142), (60, 156), (90, 160), (120, 154), (142, 138)], 9, INK),
-        ("line", [(30, 160), (40, 186), (60, 207), (88, 220), (112, 227), (128, 200), (136, 157)], 4, INK),
-        ("line", [(22, 242), (50, 229), (82, 222)], 4, INK),
-        ("line", [(80, 224), (80, 290), (78, 330)], 2, INK),
-        ("line", [(100, 296), (120, 290)], 2, INK),
-        ("line", [(14, 300), (12, 330)], 8, INK),
-        ("line", [(22, 336), (50, 355), (70, 362), (98, 352), (126, 332)], 4, INK),
-        ("line", [(70, 362), (70, 430)], 3, INK),
-    ],
-    # 끈 띠 판(boot_laces 와 뒤 고리 앞면만 쓴다): 앞 판 그림 위에 혀·끈을 더 그린 것.
-    # 몸통 앞면에는 이 분홍 띠를 그리지 않는다(옆에서 볼 때 앞 가장자리에 분홍 줄로 비치던 것).
-    "laces": [
-        ("poly", [(90, 12), (128, 18), (118, 66), (106, 146), (88, 146), (91, 66)], C_F_LACE),
-        ("poly", [(84, 178), (98, 178), (96, 212), (82, 210)], C_F_TONGUE),
-        ("line", [(90, 12), (91, 66), (88, 146)], 4, INK),
-        ("line", [(128, 18), (118, 66), (106, 146)], 4, INK),
-        ("line", [(92, 68), (116, 68)], 3, INK),
-        ("line", [(93, 80), (113, 80)], 2, INK),
-        ("line", [(93, 90), (112, 90)], 2, INK),
-        ("line", [(92, 102), (111, 102)], 3, INK),
-        ("line", [(84, 178), (82, 210), (96, 212), (98, 178)], 3, INK),
+        # 깃: 가운데 띠, 오른쪽 안 자락(어두움), 왼쪽 바깥 자락
+        ("poly", [(70, 0), (140, 0), (136, 40), (73, 40)], C_F_BAND),
+        ("poly", [(138, 6), (151, 8), (150, 62), (146, 90), (132, 94), (136, 40)], C_F_DARK),
+        ("poly", [(30, 8), (48, 4), (49, 52), (40, 48), (33, 30)], C_F_DARK),
+        ("line", [(49, 3), (49, 50), (58, 96)], 4, INK),
+        ("line", [(151, 4), (150, 60), (146, 92)], 3, INK),
+        ("line", [(60, 8), (64, 60), (70, 95)], 1.5, INK),
+        # 깃 위 타원 장식
+        ("ell", (102, 20), 13, 17, 0, INK),
+        ("ell", (102, 21), 10.5, 14.5, 0, C_F_EMBLEM),
+        ("line", [(96, 10), (93, 21), (97, 33)], 2, INK),
+        # body 면 1: 흰 혀(앞 그림 73~135, 40~94px)와 V 자 선
+        ("poly", [(73, 41), (97, 41), (103, 43), (112, 40), (135, 41), (134, 62), (131, 92), (126, 95), (119, 90),
+                  (110, 87), (100, 87), (91, 91), (84, 94), (79, 80), (74, 60)], C_F_WHITE),
+        ("line", [(72, 40), (74, 60), (79, 80), (84, 95)], 4, INK),
+        ("line", [(136, 40), (135, 62), (131, 94)], 4, INK),
+        ("line", [(73, 40), (97, 40), (103, 42), (112, 39), (136, 40)], 3, INK),
+        ("line", [(78, 48), (92, 63), (104, 78)], 2, INK),
+        ("line", [(104, 78), (118, 62), (132, 45)], 2, INK),
+        # 발목 띠(98~122px)와 그 아래 그늘
+        ("poly", [(50, 99), (152, 97), (152, 120), (50, 122)], C_F_BOWL),
+        ("poly", [(54, 123), (152, 121), (150, 138), (58, 139)], INK),
+        ("line", [(50, 99), (84, 97)], 3, INK),
+        ("line", [(121, 96), (152, 97)], 3, INK),
+        ("line", [(64, 100), (64, 121)], 1.5, INK),
+        ("line", [(142, 99), (142, 120)], 1.5, INK),
+        # 둥근 버클: 먹 원 + 은색 테 + 어두운 속
+        ("ell", (102, 109), 20.5, 20.5, 0, INK),
+        ("ell", (102, 109), 18, 18, 0, C_F_RING),
+        ("ell", (102, 109), 14.5, 14.5, 0, INK),
+        ("ell", (102, 110), 9, 8, 0, C_F_BUCKLE),
+        # 발등: 가운데 밝은 면, 양옆 어두운 면, 끈
+        ("poly", [(84, 140), (126, 140), (130, 170), (134, 200), (72, 200), (78, 170)], C_F_BAND),
+        ("poly", [(57, 140), (70, 140), (66, 172), (62, 204), (52, 204), (55, 170)], C_F_DARK),
+        ("poly", [(138, 140), (152, 140), (158, 172), (160, 204), (150, 204), (146, 170)], C_F_DARK),
+        ("line", [(72, 142), (68, 172), (64, 204)], 3, INK),
+        ("line", [(137, 140), (144, 170), (150, 203)], 3, INK),
+        ("line", [(88, 166), (100, 154), (112, 164)], 2, INK),
+        ("line", [(75, 161), (100, 150), (124, 152), (139, 159)], 5, INK),
+        ("line", [(75, 161), (100, 150), (124, 152), (139, 159)], 2.2, C_F_LACE),
+        ("line", [(68, 179), (104, 175), (143, 171)], 5, INK),
+        ("line", [(68, 179), (104, 175), (143, 171)], 2.2, C_F_LACE),
+        ("line", [(70, 199), (104, 186), (142, 174)], 5, INK),
+        ("line", [(70, 199), (104, 186), (142, 174)], 2.2, C_F_LACE),
+        ("line", [(96, 182), (122, 189), (149, 199)], 5, INK),
+        ("line", [(96, 182), (122, 189), (149, 199)], 2.2, C_F_LACE),
+        # body 면 2: 앞코(210px 아래), 앞코 솔기의 굵은 먹선
+        ("poly", [(48, 232), (60, 214), (80, 206), (105, 204), (130, 207), (156, 216), (170, 236), (182, 272),
+                  (146, 281), (100, 285), (60, 281), (32, 272)], C_F_TOE),
+        ("line", [(57, 212), (80, 203), (105, 201), (132, 204), (160, 214)], 6, INK),
+        ("line", [(68, 232), (84, 236), (100, 233), (121, 230)], 2, INK),
+        ("ell", (67, 243), 7.5, 2.8, 0, C_F_HI),
+        ("ell", (150, 242), 11, 3, -8, C_F_HI),
+        ("ell", (161, 238), 5, 2.5, 0, C_F_HI),
+        ("ell", (106, 236), 13, 1.6, -7, C_F_HI),
+        ("ell", (63, 223), 4.5, 2.6, -35, C_F_HI),
+        ("ell", (66, 203), 2, 3.5, 0, C_F_HI),
+        # 밑창 아랫단의 가로 홈
+        ("line", [(38, 300), (100, 303), (182, 298)], 1.5, INK),
     ],
     "back": [
-        ("band", 0, 165, C_B_SHAFT),
-        # 뒤 고리의 세로 구멍과 가로 살(고리는 형태, 구멍은 그림)
-        ("line", [(74, 22), (74, 40)], 13, C_SHADOW),
-        ("ring", (74, 31), 7, 10, 0, 2, C_STRIP),
-        ("line", [(65, 48), (83, 48)], 3, INK),
-        ("line", [(65, 66), (83, 66)], 3, INK),
-        ("line", [(66, 84), (82, 84)], 3, INK),
-        ("line", [(67, 102), (81, 102)], 3, INK),
-        ("line", [(40, 262), (60, 238), (100, 233), (135, 270), (148, 330), (150, 370)], 4, INK),
-        ("line", [(40, 264), (30, 300), (28, 345), (32, 362)], 8, C_B_EDGE),
-        ("line", [(18, 383), (18, 431)], 3, C_HI),
-        ("line", [(85, 42), (125, 60), (140, 95), (146, 140)], 4, C_GREY),
-        # 발목 띠의 넓은 은색 버클(기준 48~118, 172~206), 그 오른쪽 끝의 흰 번들거림
-        ("box", (73, 189), 24, 15, -1, C_SHADOW),
-        ("ring", (73, 189), 24, 15, -1, 4, C_B_BUCKLE),
-        ("line", [(100, 173), (119, 172), (119, 205), (100, 206), (100, 173)], 3, INK),
-        ("box", (109, 189), 8, 14, 0, C_WHITE),
-        # 띠 아래로 비치는 흰 안감, 뒤꿈치 덮개의 세로 봉제선 두 줄
-        ("poly", [(38, 222), (60, 226), (98, 219), (114, 246), (96, 233), (60, 233), (40, 242)], C_B_LINING),
-        ("line", [(66, 240), (66, 366)], 2, INK),
-        ("line", [(76, 240), (76, 366)], 2, INK),
-        ("line", [(71, 244), (71, 362)], 4, C_STRIP),
+        ("band", 0, 92, C_B_SHAFT),
+        # 깃 왼쪽 가장자리의 밝은 띠와 바깥 자락
+        ("poly", [(52, 5), (58, 6), (51, 40), (47, 78), (42, 78), (42, 30)], C_B_EDGE),
+        ("line", [(48, 2), (40, 30), (40, 82)], 3.5, INK),
+        ("poly", [(30, 8), (44, 3), (38, 30), (38, 80), (34, 50)], C_B_DARK),
+        # 가운데 덧댐 띠의 양옆 선과 가로 솔기, 주름
+        ("line", [(88, 34), (110, 36)], 2, INK),
+        ("line", [(54, 76), (68, 63), (84, 67)], 1.5, INK),
+        ("line", [(108, 72), (124, 61), (132, 72)], 1.5, INK),
+        ("line", [(144, 2), (148, 40), (143, 80)], 2, INK),
+        # 발목 띠(90~118px): 왼쪽 끝은 어둡고, 가운데에 은색 세로 살 둘
+        ("poly", [(42, 91), (140, 93), (132, 117), (42, 117)], C_B_STRAP),
+        ("poly", [(42, 91), (70, 92), (70, 117), (42, 117)], C_B_DARK),
+        ("poly", [(126, 93), (141, 94), (133, 117), (126, 117)], C_B_DARK),
+        ("line", [(42, 90), (80, 92), (110, 91), (141, 94)], 3.5, INK),
+        ("line", [(42, 117), (80, 119), (130, 117)], 3.5, INK),
+        ("line", [(81, 94), (81, 117)], 3, INK),
+        ("line", [(84.5, 96), (84.5, 115)], 3, C_B_BAR),
+        ("line", [(106.5, 96), (106.5, 113)], 3, C_B_BAR),
+        ("line", [(110, 94), (109, 117)], 3, INK),
+        # 띠 아래: 어두운 면과 비치는 안감
+        ("poly", [(42, 119), (72, 120), (66, 140), (50, 152), (42, 150)], C_B_DARK),
+        ("poly", [(112, 120), (134, 119), (135, 142), (126, 136), (118, 130)], C_B_DARK),
+        ("poly", [(52, 150), (68, 139), (75, 130), (82, 124), (90, 123), (97, 128), (103, 123), (115, 124), (118, 132),
+                  (124, 136), (130, 148), (128, 151), (118, 142), (100, 139), (80, 139), (64, 146), (54, 154)], C_B_LINING),
+        # 뒤꿈치 덮개의 둥근 솔기와 그 왼쪽으로 보이는 발 옆면
+        ("poly", [(10, 250), (14, 225), (26, 198), (40, 160), (44, 180), (38, 215), (42, 246)], C_B_FOOT),
+        ("line", [(43, 240), (44, 205), (50, 172), (62, 152), (80, 142), (100, 140), (118, 144), (130, 156), (137, 180),
+                  (140, 215), (142, 242)], 3.5, INK),
+        ("line", [(42, 158), (36, 200), (40, 244)], 2, INK),
+        # 굽: 왼쪽에 앞 밑창이 어둡게 보인다
+        ("poly", [(6, 254), (38, 250), (38, 292), (8, 288)], C_B_SOLE_DARK),
+        ("line", [(38, 252), (38, 292)], 4, INK),
+        ("line", [(40, 262), (146, 262)], 1.5, INK),
     ],
 }
 # 리본 판(옆 그림 좌표): ribbon 그늘 면 3개와 주름선
@@ -292,9 +344,6 @@ DRAW_RIBBON = [
 ATLAS_W, ATLAS_H, TS = 2048, 2048, 2
 PANEL_H = 1024                      # 판 한 칸의 세로 크기(텍스처 px)
 SIDE_IN_Y = 1024                    # 안쪽 옆면(-X) 판을 놓는 세로 자리
-LACES_CROP_PX = (70, 0, 140, 232)   # 끈 띠 판으로 쓰는 앞 그림 구역
-LACES_ATLAS_Y = 340                 # 끈 띠 판을 놓는 텍스처 세로 자리(리본 판 아래)
-LACES_ON_BODY = False               # True 면 몸통 앞면에도 혀·끈 띠를 그린다(옆에서 볼 때 앞 가장자리에 분홍 줄이 비친다). 끈 띠 판이 정면을 보고 서 있어 필요 없다
 PANEL_Y0 = {}                       # 판 이름 -> 텍스처 세로 밀림
 
 
@@ -308,6 +357,16 @@ def _row_interval(row):
     ends = np.r_[xs[cuts], xs[-1]]
     i = int(np.argmax(ends - starts))
     return float(starts[i]), float(ends[i] + 1)
+
+
+def _poly_mask(spec, name, polys):
+    """상수 다각형들을 그 각도 그림 크기의 마스크로."""
+    from PIL import Image, ImageDraw
+    w, h = P.get_view(spec, name)["ref_size"]
+    im = Image.new("L", (w, h), 0)
+    for poly in polys:
+        ImageDraw.Draw(im).polygon([tuple(p) for p in poly], fill=1)
+    return np.asarray(im).astype(bool)
 
 
 def _red_mask(rgb):
@@ -349,8 +408,8 @@ class Shape:
         self.spec = spec
         side_rgb = P.load_ref(spec, "side")
         side = _extents(spec, "side", span_below=SIDE_ARCH_PY)
-        front = _extents(spec, "front")
-        back = _extents(spec, "back")
+        front = _extents(spec, "front", exclude=_poly_mask(spec, "front", FRONT_RIBBON_CUT))
+        back = _extents(spec, "back", exclude=_poly_mask(spec, "back", BACK_RIBBON_CUT))
         mpp = P.get_view(spec, "side")["m_per_px"]
         z_top, z_bot = _z_of(spec, "side", SIDE_RIM_PY), _z_of(spec, "side", SIDE_BOTTOM_PY)
         self.z_top, self.z_bot = z_top, z_bot
@@ -365,35 +424,22 @@ class Shape:
                 b = min(b, side[ra][1] * (1 - t) + side[rb][1] * t)
             y0.append(a), y1.append(b)
             zc = max(z, BOTTOM_CLAMP_Z)
-            pf = min(max(int(round(_py_of(spec, "front", zc))), FRONT_TOP_CLAMP_PY), max(front))
-            pb = min(max(int(round(_py_of(spec, "back", zc))), BACK_TOP_CLAMP_PY), max(back))
+            # 좌우 끝: 앞 그림과 뒤 그림(좌우가 뒤집혀 보인다)에서 같은 높이 줄을 재서 가운데 값을 쓴다
+            pf = min(max(int(round(_py_of(spec, "front", zc))), min(front)), max(front))
+            pb = min(max(int(round(_py_of(spec, "back", zc))), min(back)), max(back))
             f, bk = front[pf], back[pb]
-            w = X_BLEND_FRONT
-            x0.append(w * f[0] + (1 - w) * (-bk[1]))
-            x1.append(w * f[1] + (1 - w) * (-bk[0]))
-            k0.append(bk[0]), k1.append(bk[1])
+            x0.append(0.5 * (f[0] - bk[1]))
+            x1.append(0.5 * (f[1] - bk[0]))
         sm = lambda a, k: ndi.uniform_filter1d(ndi.median_filter(np.array(a), size=k, mode="nearest"), 5, mode="nearest")
         self.zs = zs
         self.y0, self.y1 = np.array(y0), np.array(y1)
         self.x0, self.x1 = sm(x0, 9), sm(x1, 9)
-        self.bk0, self.bk1 = sm(k0, 15), sm(k1, 15)    # 뒤 그림에서 잰 좌우 끝(화면 좌표)
         self.side_ext = side
         self.front_ext = front
 
     def panel_px(self, p, panel):
-        """월드 좌표가 그 판의 기준 그림 픽셀 어디에 해당하는지.
-        뒤 판은 그림이 형태보다 넓게 그려져 있어, 높이마다 그림의 좌우 끝을 형태의 좌우 끝에 맞춰 늘려 쓴다."""
-        view = PANELS[panel][0]
-        px, py = P.world_to_px(self.spec, p[0], p[1], p[2], view)
-        if panel == "back":      # 그림이 옆으로 밀려 그려져 있어 통의 가운데 줄(BACK_CX_PX)을 x=0 에 맞춘다(늘리지 않는다)
-            px = BACK_CX_PX - p[0] / P.get_view(self.spec, view)["m_per_px"]
-        return px, py
-
-    def front_x(self, z):
-        """앞 그림의 그 높이 줄에서 잰 좌우 끝(m). 밑창 옆면을 좁히는 데 쓴다."""
-        py = int(round(_py_of(self.spec, "front", z)))
-        py = min(max(py, min(self.front_ext)), min(max(self.front_ext), SOLE_BEVEL_MAX_PY))
-        return self.front_ext[py]
+        """월드 좌표가 그 판의 기준 그림 픽셀 어디에 해당하는지(늘리거나 옮기지 않는다)."""
+        return P.world_to_px(self.spec, p[0], p[1], p[2], PANELS[panel][0])
 
     def deg_of(self, x, z, back):
         """단면에서 x 자리의 각도(0=+X, 90=뒤, 270=앞)."""
@@ -520,15 +566,10 @@ def _panel_of(sh, c):
     """면 중심이 단면의 어느 각도에 있는지로 판을 고른다(0=+X, 90=뒤, 180=-X, 270=앞)."""
     cx, cy, ax, ay = sh.at(c[2])
     d = math.degrees(math.atan2((c[1] - cy) / ay, (c[0] - cx) / ax)) % 360
-    for mid, name in ((270, "front"), (90, "back")):
-        off = d - mid
-        near = off >= 0 if name == "front" else off <= 0     # +X 쪽인가
-        near_deg = NEAR_SHAFT_DEG if c[2] > NEAR_SHAFT_Z else PANEL_NEAR_DEG
-        if name == "front" and c[2] < NEAR_TOE_Z:
-            near_deg = NEAR_TOE_DEG
-        far_deg = PANEL_FAR_DEG if name == "front" else PANEL_FAR_BACK_DEG
-        if abs(off) <= (near_deg if near else far_deg):
-            return name
+    if abs(d - 270) <= PANEL_HALF_DEG:
+        return "front"
+    if abs(d - 90) <= PANEL_HALF_DEG:
+        return "back"
     return "side" if (d < 90 or d > 270) else "side_in"
 
 
@@ -633,10 +674,8 @@ def build_body_and_sole(spec, sh):
         else:
             zlow = lambda y: min(bottom(min(max(y, ya + 0.003), yb - 0.003)), zb - 0.002)
         prev = [(x, y, zb) for x, y in xy]
-        for t, *mix in SOLE_BEVEL:   # 내려가며 앞 그림에서 잰 폭 쪽으로 좁힌다(밑창 모서리가 둥글다)
-            fl, fr = sh.front_x(z_floor)
-            fl, fr = (cx - ax) + mix[bi] * (fl - (cx - ax)), (cx + ax) + mix[bi] * (fr - (cx + ax))
-            ring = [(fl + (x - (cx - ax)) / (2 * ax) * (fr - fl), y, zb + t * (zlow(y) - zb)) for x, y in xy]
+        for t, shrink in SOLE_BEVEL:   # 곧게 내려가다 바닥 모서리만 깎는다
+            ring = [(cx + (x - cx) * (1 - shrink), y, zb + t * (zlow(y) - zb)) for x, y in xy]
             sole.band(ring, prev)
             prev = ring
         sole.fan(prev, False, "solecol")
@@ -679,7 +718,7 @@ def build_straps(spec, sh):
     cx_top = sh.at(BACK_STRIP_Z[0])[0]
     prev = None
     for z in zs:
-        cx = sh.at(z)[0] * 0.5 + cx_top * 0.5
+        cx = sh.at(z)[0] * 0.5 + cx_top * 0.5 + BACK_STRIP_DX
         k = min(max((z - BACK_STRIP_TAPER_Z) / (BACK_STRIP_Z[0] - BACK_STRIP_TAPER_Z), 0.0), 1.0)
         hw = (BACK_STRIP_W + (BACK_STRIP_W_TOP - BACK_STRIP_W) * k) / 2
         l = (cx + hw, sh.y_on(cx + hw, z, True, STRAP_OFF), z)
@@ -698,10 +737,10 @@ def build_straps(spec, sh):
     rows.sort()
     prev = None
     for z, ya, yb in rows:
-        xa, xb = cx_top - LOOP_HALF_W, cx_top + LOOP_HALF_W
+        xa, xb = cx_top + BACK_STRIP_DX - LOOP_HALF_W, cx_top + BACK_STRIP_DX + LOOP_HALF_W
         ring = [(xb, ya, z), (xb, yb, z), (xa, yb, z), (xa, ya, z)]
         if prev:
-            for i, tag in enumerate(("side", "back", "side", "laces")):   # 고리는 면이 보는 쪽 판을 쓴다
+            for i, tag in enumerate(("side", "back", "side", "loop")):   # 고리는 면이 보는 쪽 판을 쓴다
                 q = [prev[i], prev[(i + 1) % 4], ring[(i + 1) % 4], ring[i]]
                 buf.add(q, tag)
                 polys.append(("loop", C_LOOP, q))
@@ -712,23 +751,15 @@ def build_straps(spec, sh):
 
 
 def build_laces(spec, sh, body_zs):
-    """앞 가운데 끈 띠(혀): 몸통 앞 끝보다 조금 앞에 정면을 보고 선 얇은 판. 무늬는 끈 띠 판 텍스처.
-    줄마다 깊이(Y)가 한 값이라 옆에서 보면 날만 보인다(몸통 곡면을 따라 감으면 옆 그림에 분홍 줄이 8~13px 비친다).
-    세로 줄은 몸통의 높이 단과 같은 자리에 두어, 깃이 튀어나오고 안감이 들어간 앞 윤곽을 그대로 따라간다."""
+    """끈 덮개: 발등 앞면(끈이 보이는 줄)을 몸통 곡면 그대로 0.6mm 띄워 감은 얇은 조각.
+    앞 판 그림을 몸통과 같은 투영으로 받으므로 어느 각도에서도 몸통의 끈 그림과 이어진다(따로 떼어 숨길 수 있는 물체)."""
     buf = MeshBuf("boot_laces")
-    zk = [e[0] / 1000 for e in LACE_EDGES_MM][::-1]
-    zs = sorted({zk[0], zk[-1]} | {z for z in body_zs if zk[0] < z < zk[-1]}, reverse=True)
-    prev = None
-    for z in zs:
-        xl = float(np.interp(z, zk, [e[1] for e in LACE_EDGES_MM][::-1])) / 1000
-        xr = float(np.interp(z, zk, [e[2] for e in LACE_EDGES_MM][::-1])) / 1000
-        cx, cy, ax, ay = sh.at(z)
-        y = cy - ay - LACE_OFF
-        zz = sh.rim_z(270.0, z)
-        row = [(xl, y, zz), (xr, y, zz)]
-        if prev:
-            buf.add([prev[0], prev[1], row[1], row[0]], "laces")
-        prev = row
+    za, zb = _z_of(spec, "front", LACE_PY[1]), _z_of(spec, "front", LACE_PY[0])
+    zs = sorted({za, zb} | {z for z in body_zs if za < z < zb})
+    rows = [[sh.point(d, z, LACE_OFF) for d in LACE_DEGS] for z in zs]
+    for k in range(len(rows) - 1):
+        for i in range(len(LACE_DEGS) - 1):
+            buf.add([rows[k][i], rows[k][i + 1], rows[k + 1][i + 1], rows[k + 1][i]], "front")
     return buf
 
 
@@ -773,6 +804,8 @@ def build_ribbon(spec, sh, rb):
                 continue
             a, b, d, e = world(gx, gy + c), world(gx + c, gy + c), world(gx + c, gy), world(gx, gy)
             buf.add([a, b, d, e], "ribbon")
+    # 안쪽(-X) 고리: 통 가운데 깊이에 정면을 보고 선 천 한 장(앞·뒤에서만 보이고 옆에서는 통에 가린다). 그림은 앞 판에 그린다
+    buf.add([(x / 1000, RIBBON_IN_Y_MM / 1000, z / 1000) for x, z in RIBBON_IN_LOOP_MM], "front")
     return buf
 
 
@@ -820,7 +853,7 @@ def paint_atlas(spec, sh, elem_polys, rb):
     cam_dir = {"side": (1, 0, 0), "side_in": (-1, 0, 0), "front": (0, -1, 0), "back": (0, 1, 0)}   # 면이 보는 쪽
     base_col = {"side": C_LEATHER, "side_in": C_LEATHER, "front": C_F_BOWL, "back": C_B_BASE}
     for name, (view, x0) in PANELS.items():
-        if name in ("ribbon", "laces"):
+        if name == "ribbon":
             continue
         v = P.get_view(spec, view)
         w, h = v["ref_size"]
@@ -829,19 +862,21 @@ def paint_atlas(spec, sh, elem_polys, rb):
         d.rectangle([x0, ty0, x0 + w * TS - 1, ty0 + PANEL_H - 1], fill=base_col[name] + (255,))
         # 안쪽 옆면(-X)은 바깥 옆면과 같은 그림에서 버클만 뺀 것(리본은 따로 떨어진 물체라 판에 없다)
         prims = DRAW["side" if name == "side_in" else name] + (DRAW["side_outer"] if name == "side" else [])
-        prims = prims + (DRAW["laces"] if name == "front" and LACES_ON_BODY else [])
         _draw_prims(d, T, [p for p in prims if p[0] == "band"], w)
 
         # sole 면 1(옆)·3(뒤): 밑창 윗선 아래
-        sole_line = {"side": SOLE_LINE_SIDE, "side_in": SOLE_LINE_SIDE, "back": SOLE_LINE_BACK}.get(name)
+        sole_line = {"side": SOLE_LINE_SIDE, "side_in": SOLE_LINE_SIDE, "back": SOLE_LINE_BACK, "front": SOLE_LINE_FRONT}.get(name)
+        sole_col = {"front": C_F_SOLE, "back": C_B_SOLE}.get(name, C_SOLE)
         if sole_line:
             poly = [(-5, sole_line[0][1])] + list(sole_line) + [(w + 5, sole_line[-1][1]), (w + 5, h + 5), (-5, h + 5)]
-            d.polygon([T(p) for p in poly], fill=C_SOLE + (255,))
+            d.polygon([T(p) for p in poly], fill=sole_col + (255,))
 
         # 띠·덧댐 띠·고리: 형태를 그 판에 비춰서 칠한다(앞 판은 DRAW 상수만 쓴다)
         if name != "front":
             proj = []
             for kind, col, q in elem_polys:
+                if name == "back" and kind == "strap":     # 뒤 판의 발목 띠는 뒤 그림에서 읽은 DRAW 상수로 그린다
+                    continue
                 qa = np.array(q)
                 n = np.cross(qa[1] - qa[0], qa[2] - qa[0]) + np.cross(qa[2] - qa[0], qa[3] - qa[0])
                 if np.dot(n, cam_dir[name]) <= 1e-12:
@@ -853,7 +888,7 @@ def paint_atlas(spec, sh, elem_polys, rb):
                 d.polygon([T(p) for p in pp], fill=tuple(col) + (255,))
             for kind, col, pp in proj:     # 가장자리 선(길이 방향 변만)
                 for a, b in ((pp[0], pp[1]), (pp[3], pp[2])) if kind == "strap" else ((pp[1], pp[2]), (pp[3], pp[0])):
-                    d.line([T(a), T(b)], fill=INK + (255,), width=int(LINE_W * TS), joint="curve")
+                    d.line([T(a), T(b)], fill=INK + (255,), width=int((2.0 if name == "back" else LINE_W) * TS), joint="curve")
 
         _draw_prims(d, T, [p for p in prims if p[0] != "band"], w)
         if sole_line:
@@ -870,19 +905,16 @@ def paint_atlas(spec, sh, elem_polys, rb):
         for ln in (a, b, [a[-1], b[-1]]) + (() if name in ("side", "side_in") else ([a[0], b[0]],)):
             d.line([T(p) for p in ln], fill=INK + (255,), width=ow, joint="curve")
 
-    # 끈 띠 판: 앞 판 그림 + 혀·끈
-    fw, fh = P.get_view(spec, "front")["ref_size"]
-    tmp = Image.new("RGBA", (fw * TS, fh * TS), C_F_BOWL + (255,))
-    Tl = lambda p: (p[0] * TS, p[1] * TS)
-    _draw_prims(ImageDraw.Draw(tmp), Tl, DRAW["front"] + DRAW["laces"], fw)
-    cx0, cy0, cx1, cy1 = LACES_CROP_PX
-    img.paste(tmp.crop((cx0 * TS, cy0 * TS, cx1 * TS, cy1 * TS)),
-              (PANELS["laces"][1] + cx0 * TS, LACES_ATLAS_Y + cy0 * TS))
+    # 안쪽(-X) 리본 고리: 앞 판에 그린다(몸통 외곽 밖이라 몸통 면에는 안 찍힌다)
+    T = lambda p: (PANELS["front"][1] + p[0] * TS, p[1] * TS)
+    loop = [T(sh.panel_px((x / 1000, 0.0, z / 1000), "front")) for x, z in RIBBON_IN_LOOP_MM]
+    d.polygon(loop, fill=C_RIB_IN + (255,))
+    d.line(loop + [loop[0]], fill=INK + (255,), width=int(LINE_W * TS), joint="curve")
     # 리본 판
     bx0, by0, bx1, by1 = rb["bbox"]
     x0 = PANELS["ribbon"][1] + bx0 * TS
     T = lambda p: (x0 + (p[0] - bx0) * TS, (p[1] - by0) * TS)
-    d.rectangle([x0, 0, ATLAS_W - 1, min((by1 - by0) * TS + 8, LACES_ATLAS_Y - 1)], fill=C_RIB + (0,))
+    d.rectangle([x0, 0, ATLAS_W - 1, (by1 - by0) * TS + 8], fill=C_RIB + (0,))
     d.polygon([T(p) for p in rb["outline"]], fill=C_RIB + (255,))
     _draw_prims(d, T, DRAW_RIBBON, bx1 - bx0)
     pts = [T(p) for p in rb["outline"]]
@@ -890,9 +922,11 @@ def paint_atlas(spec, sh, elem_polys, rb):
     # 리본 바깥은 다시 투명하게(선이 윤곽 밖으로 번진 만큼은 남긴다)
     # 색 견본(안쪽 통, 밑창 바닥)
     sw = {"inner": (ATLAS_W - 40, ATLAS_H - 40), "solecol": (ATLAS_W - 120, ATLAS_H - 40),
-          "rim": (ATLAS_W - 200, ATLAS_H - 40), "tongue": (ATLAS_W - 280, ATLAS_H - 40)}
+          "rim": (ATLAS_W - 200, ATLAS_H - 40), "tongue": (ATLAS_W - 280, ATLAS_H - 40),
+          "loop": (ATLAS_W - 360, ATLAS_H - 40)}
+    d.rectangle([ATLAS_W - 400, ATLAS_H - 80, ATLAS_W - 321, ATLAS_H - 1], fill=C_LOOP + (255,))
     d.rectangle([ATLAS_W - 240, ATLAS_H - 80, ATLAS_W - 161, ATLAS_H - 1], fill=C_RIM + (255,))
-    d.rectangle([ATLAS_W - 320, ATLAS_H - 80, ATLAS_W - 241, ATLAS_H - 1], fill=C_F_LACE + (255,))
+    d.rectangle([ATLAS_W - 320, ATLAS_H - 80, ATLAS_W - 241, ATLAS_H - 1], fill=C_F_WHITE + (255,))
     d.rectangle([ATLAS_W - 80, ATLAS_H - 80, ATLAS_W - 1, ATLAS_H - 1], fill=INNER_COL + (255,))
     d.rectangle([ATLAS_W - 160, ATLAS_H - 80, ATLAS_W - 81, ATLAS_H - 1], fill=C_SOLE + (255,))
     return np.asarray(img), sw
@@ -921,10 +955,9 @@ def prepare(spec):
 
     PANELS["side_in"] = ("side", 0)
     PANEL_Y0["side_in"] = SIDE_IN_Y
-    PANELS["laces"] = ("front", rib_x0 - LACES_CROP_PX[0] * TS)
-    PANEL_Y0["laces"] = LACES_ATLAS_Y
     rb = ribbon_shape(spec)
     PANELS["ribbon"] = ("side", rib_x0 - rb["bbox"][0] * TS)   # 리본 판은 옆 그림 좌표를 리본 상자만큼 옮겨 쓴다
+    PANEL_Y0["ribbon"] = -rb["bbox"][1] * TS
     body, sole, zs = build_body_and_sole(spec, sh)
     straps, polys = build_straps(spec, sh)
     laces = build_laces(spec, sh, zs)
@@ -948,10 +981,6 @@ def build(spec):
     kx = sh.at(knot[2])[0] + sh.at(knot[2])[2]
     rib_origin = (kx, knot[1], knot[2])
     ob = _make_object(sh, pr["ribbon"], mat_cut, rib_origin, sw)
-    layer = ob.data.uv_layers[0]
-    by0 = rb["bbox"][1]
-    for l in layer.data:      # 리본 판은 위로 by0 만큼 당겨 그렸다
-        l.uv = (l.uv[0], l.uv[1] + by0 * TS / ATLAS_H)
     obs[pr["ribbon"].name] = ob
     # 몸통에 매단다(월드 위치는 그대로)
     bpy.context.view_layer.update()

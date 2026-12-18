@@ -119,7 +119,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 const $ = s => document.querySelector(s);
 const bust = '?t=' + Date.now();
 const getJSON = async u => { try { const r = await fetch(u + bust); return r.ok ? await r.json() : null; } catch { return null; } };
-const stateName = { pass:'통과', running:'진행 중', stopped:'중단(8회)', todo:'대기' };
+const stateName = { pass:'통과', running:'진행 중', stopped:'멈춤', todo:'대기' };
 const kindName = { rigid:'위치만 움직임', deform:'모양이 변함' };
 const viewName = { front:'정면', side:'옆', back:'뒤', quarter:'비스듬히(앞)', quarter_back:'비스듬히(뒤)' };
 const moveName = { blink:'눈 감기', aa:'입 벌리기', look_left:'시선 왼쪽', look_right:'시선 오른쪽', look_up:'시선 위', look_down:'시선 아래' };

@@ -1,6 +1,6 @@
 {
  "part": "accessory",
- "tris_part": 1820,
+ "tris_part": 1768,
  "tris_standin": 0,
  "tri_budget": 2000,
  "materials": [
@@ -19,7 +19,7 @@
  "objects": [
   {
    "name": "accessory_bow",
-   "tris": 168,
+   "tris": 176,
    "parent": null,
    "materials": [
     "accessory_mat"
@@ -30,7 +30,7 @@
   },
   {
    "name": "accessory_chain_tag",
-   "tris": 186,
+   "tris": 142,
    "parent": null,
    "materials": [
     "accessory_mat"
@@ -41,7 +41,7 @@
   },
   {
    "name": "accessory_charm_a",
-   "tris": 174,
+   "tris": 162,
    "parent": null,
    "materials": [
     "accessory_mat"
@@ -52,7 +52,7 @@
   },
   {
    "name": "accessory_charm_b",
-   "tris": 118,
+   "tris": 114,
    "parent": null,
    "materials": [
     "accessory_mat"
@@ -63,7 +63,7 @@
   },
   {
    "name": "accessory_cross",
-   "tris": 464,
+   "tris": 456,
    "parent": null,
    "materials": [
     "accessory_mat"
@@ -74,7 +74,7 @@
   },
   {
    "name": "accessory_cross_small",
-   "tris": 150,
+   "tris": 146,
    "parent": null,
    "materials": [
     "accessory_mat"
@@ -85,7 +85,7 @@
   },
   {
    "name": "accessory_dagger",
-   "tris": 108,
+   "tris": 120,
    "parent": null,
    "materials": [
     "accessory_mat"
@@ -96,7 +96,7 @@
   },
   {
    "name": "accessory_earring",
-   "tris": 238,
+   "tris": 242,
    "parent": null,
    "materials": [
     "accessory_mat"
@@ -107,7 +107,7 @@
   },
   {
    "name": "accessory_medal",
-   "tris": 96,
+   "tris": 92,
    "parent": null,
    "materials": [
     "accessory_mat"

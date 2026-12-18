@@ -1,7 +1,7 @@
 {
  "part": "bag",
  "title": "크로스백 (덮개 + 버클 띠 + 손잡이 + 달린 참)",
- "state": "running",
+ "state": "stopped",
  "round": 5,
  "total": 85.92,
  "tri_budget": 2000,
@@ -99,10 +99,10 @@
   },
   {
    "round": 5,
-   "silhouette": 29.03,
-   "proportion": 16.99,
-   "color": 10.93,
-   "auto": 56.95,
+   "silhouette": 29.3,
+   "proportion": 17.34,
+   "color": 11.03,
+   "auto": 57.67,
    "tris": 1972,
    "audited": false
   }
