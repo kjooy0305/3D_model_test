@@ -8,8 +8,9 @@
    - 면(다각형), 세로 그라데이션, 흐린 그늘, 곡선(굵기가 끝에서 가늘어지는 스플라인)은 전부 아래 상수.
    - 기준 그림에서 윤곽을 따는 것은 드러난 손가락 살(요소 1개, 윤곽 4개까지, 대표색 한 가지)뿐이다.
      기준 그림의 픽셀은 붙이지 않는다.
-3. UV: 앞면은 정면 투영. 옆면·뒷면은 고리 중심 쪽으로 당긴 투영이라 바깥 먹선 텍셀을 밟지 않는다
-   (1회차의 옆면 검은 세로 줄을 없앤 방법). 고리 정점은 반 칸 돌려 놓아 정면 실루엣에 옆면이 서지 않는다.
+3. UV: 앞면은 정면 투영. 옆면·뒷면은 텍스처 오른쪽에 덧붙인 칸(PAD)을 찍는다. 그 칸에는 세로로만 변하는
+   바탕색과 가로 결, 띠 뒷면 조각, 손가락 살색이 그려져 있다(앞면 무늬가 옆으로 늘어지거나 뒤에 비치지 않는다).
+   고리 정점은 반 칸 돌려 놓아 정면 실루엣에 옆면이 서지 않는다.
 
 좌표: 아래 숫자는 모두 기준 그림의 픽셀(x, y). 월드 좌표는 partlib.px_to_world 로만 바꾼다.
 """
@@ -25,7 +26,7 @@ import partlib  # noqa: E402
 PART = "arm_bandage"
 
 # ------------------------------------------------------------------ 색 (기준 그림에서 잰 대표색, sRGB 0~255)
-C_LIGHT = (240, 236, 234)    # 붕대 밝은 면 (아래쪽 감김)
+C_LIGHT = (234, 230, 229)    # 붕대 밝은 면 (아래쪽 감김)
 C_GREY = (140, 136, 141)     # 띠 밑 붕대의 짙은 그늘
 C_GLOVE = (79, 73, 80)       # 장갑 손
 C_CUFF = (72, 67, 73)        # 위쪽 검은 띠(커프)
@@ -38,21 +39,26 @@ C_PLATE = (115, 103, 107)    # 손목 띠 오른쪽 밝은 판
 C_PLATE_DARK = (62, 55, 59)  # 손목 띠 오른쪽 어두운 판
 C_INK = (16, 13, 15)         # 먹선
 C_METAL = (232, 228, 228)    # 버클 금속·흰 조각
-C_FRAME_IN = (134, 124, 126) # 손목 버클 고리 안쪽
-C_SHINE = (222, 215, 217)    # 장갑 반사광
-C_SHINE_DIM = (112, 102, 107)  # 장갑 반사광 바깥의 흐린 줄
+C_FRAME_IN = (116, 108, 111) # 손목 버클 고리 안쪽
+C_SHINE = (232, 227, 228)    # 장갑 반사광
+C_SHINE_DIM = (140, 130, 134)  # 장갑 반사광 바깥의 흐린 줄
 C_GAP = (172, 165, 173)      # 새끼손가락 쪽 옆면의 세모 틈
 C_DOT = (215, 208, 210)      # 소매의 밝은 점
 C_LINE_SOFT = (128, 119, 121)  # 붕대의 옅은 결(먹선보다 흐린 선)
+C_LINE_MID = (84, 76, 77)       # 먹선과 옅은 결 사이(선 위 밝기 0.35~0.45)
+C_LINE_FAINT = (165, 156, 157)  # 가장 옅은 결(선 위 밝기 0.55 이상)
+C_SKIN = (212, 195, 196)        # 드러난 손가락 살(뒷면 칸에 쓴다)
+C_FRAME = (200, 195, 197)       # 손목 버클 고리 테
 
 # ------------------------------------------------------------------ 팔·손 통: 고리를 놓는 줄(y)
 ARM_TOP = dict(left=(104, 42), right=(198, 25))   # 커프 윗변은 기울어 있다: 첫 고리를 이 두 점을 잇는 기운 고리로 놓는다
 ARM_YS = [50, 60, 80, 98, 120, 150, 180, 215, 250, 288, 370, 432, 470]
 # 커프 윗면의 둥근 마개(돌기): (중심 x, y, 반지름) 고리 3개. 팔 물체에 같이 들어간다
-KNOB_RINGS = [(185, 50, 20), (185, 28, 20), (185, 20, 13)]
-KNOB_SIDES = 6
+KNOB_RINGS = [(185, 46, 20), (185, 31, 20), (185, 23.5, 15.5)]   # 낮은 둔덕(꼭대기는 KNOB_TIP 만큼 더 올라간 꼭짓점)
+KNOB_TIP = 3.5
+KNOB_SIDES = 8
 HAND_YS = [464, 500, 520, 545, 575, 610, 640, 656]
-HAND_RATIOS = [0.62, 0.56, 0.50, 0.46, 0.42, 0.36, 0.30, 0.22]   # 손 단면: 앞뒤 반지름 / 좌우 반지름(손가락 쪽으로 납작해진다)
+HAND_RATIOS = [0.78, 0.70, 0.60, 0.52, 0.44, 0.36, 0.30, 0.22]   # 손 단면: 앞뒤 반지름 / 좌우 반지름(손가락 쪽으로 납작해진다)
 HAND_FIRST_SCALE = 0.96      # 손 통의 첫 고리는 팔 통 안으로 들어가 있다(손목을 굽혀도 벌어지지 않게)
 # 팔의 가장자리를 그림에서 그대로 잴 수 있는 줄 범위(띠에 가린 줄은 위아래에서 이어 붙인다)
 ARM_LEFT_OK = [(45, 288), (358, 432), (504, 658)]
@@ -60,8 +66,6 @@ ARM_RIGHT_OK = [(45, 318), (392, 436), (504, 658)]
 ARM_SIDES, HAND_SIDES, FINGER_SIDES = 10, 8, 6
 ARM_DEPTH_RATIO = 0.82       # 팔 단면: 앞뒤 반지름 / 좌우 반지름
 WRIST_Y = 470                # 손목 분할(팔 통의 끝. 손 통은 HAND_YS[0] 에서 시작해 조금 겹친다)
-SIDE_INSET = 8.0             # 팔·손의 옆면·뒷면 UV 를 가장자리에서 안쪽으로 당기는 양(px). 바깥 먹선보다 커야 한다
-FINGER_INSET = 5.5           # 손가락의 같은 값
 
 # ------------------------------------------------------------------ 띠(윗변, 아랫변 꺾은선과 세로줄 위치)
 STRAPS = [
@@ -69,26 +73,26 @@ STRAPS = [
          top=[(32, 297), (45, 294), (70, 295), (112, 299), (150, 313), (168, 323), (176, 328), (178, 337)],
          bot=[(32, 350), (75, 349), (95, 352), (113, 360), (128, 372), (140, 385), (150, 382), (160, 376),
               (165, 367), (170, 356), (178, 346)],
-         cols=[32, 45, 75, 112, 140, 160, 172, 178], plain=(52, 72), fill=C_STRAP, shadow=7.0),
+         cols=[32, 45, 75, 112, 140, 160, 172, 178], fill=C_STRAP, shadow=7.0),
     dict(name="wrist",
          top=[(18, 442), (22, 438), (40, 436), (80, 442), (118, 445), (123, 450), (126, 458)],
          bot=[(16, 488), (22, 498), (60, 499), (100, 500), (117, 498), (121, 476), (126, 462)],
-         cols=[17, 24, 60, 100, 118, 126], plain=(24, 42), fill=C_WRIST, shadow=8.0),
+         cols=[17, 24, 60, 100, 118, 126], fill=C_WRIST, shadow=8.0),
 ]
 STRAP_DEPTH_RATIO = 0.86     # 띠 고리의 앞뒤 반지름 / 좌우 반지름 (팔보다 조금 크게)
-STRAP_OVER = 1.06            # 띠 고리의 좌우 반지름을 띠 폭의 절반보다 이만큼 크게(양 끝에 두께가 남는다)
+STRAP_OVER = 1.03            # 띠 고리의 좌우 반지름을 띠 폭의 절반보다 이만큼 크게(양 끝에 두께가 남는다)
 STRAP_BULGE = 3.0            # 띠 앞면 가운데가 볼록 나온 양(px). 네모 상자 단면을 둥글린다
-STRAP_PLAIN_TO = 0.6         # 뒷면 UV 가 찍는 세로 범위의 아래 끝(띠 높이의 비율. 그 아래에는 흰 조각이 있다)
 STRAP_SHADOW_W = 8.0         # 띠 아랫변의 굵은 먹 그림자 가운데 가장 굵은 값(띠마다 shadow)
 # 손목 띠 윗면과 앞면 사이의 굵은 먹선
-WRIST_TOP_LINES = [([(20, 451), (40, 447), (64, 445)], 4.0), ([(77.5, 445), (100, 444.5), (119.6, 449)], 3.5)]
+WRIST_TOP_LINES = [([(20, 450), (40, 446), (64, 444.5)], 6.0), ([(77.5, 444.5), (100, 444), (119.6, 448.5)], 5.0)]
+STRAP_TOP_SHADE = ([(100, 298), (125, 304.5), (150, 315), (172, 327)], 7.0)       # 가운데 띠 윗면 오른쪽의 굵은 먹 그늘
 STRAP_END_FACE = [(33, 299), (49, 296), (49, 349), (33, 349)]                    # 가운데 띠 왼쪽 끝 면
 # 버클 막대(밝은 선): (x0, y0, x1, y1, 굵기)
 BUCKLE_BARS = [
     (82.5, 299, 76, 338, 2.4), (88, 300, 82, 338, 2.0),
     (121, 306, 112, 348, 2.4), (133, 308, 123, 352, 2.4), (143, 316, 135, 357, 2.2),
 ]
-BUCKLE_FRAME = dict(rect=(47, 452, 65, 486), width=3.0)                           # 손목 버클 네모 고리
+BUCKLE_FRAME = dict(rect=(48, 453, 64, 485), width=2.2)                           # 손목 버클 네모 고리
 BUCKLE_BAR = [(67, 446), (77, 445), (74, 490), (64, 491)]                         # 손목 버클의 흰 세로 막대
 WRIST_PLATES = [([(79, 450), (99, 452), (96, 488), (76, 487)], C_PLATE),          # 버클 오른쪽 회색 판 2개
                 ([(100, 454), (111, 456), (108, 488), (97, 488)], C_PLATE_DARK)]
@@ -115,41 +119,45 @@ KNOB_LINES = [                                            # 커프 윗면의 둥
 ]
 CUFF_SHINE = dict(line=[(109, 39), (106, 60), (103, 82)], width=2.4, color=(214, 208, 212))   # 커프 왼쪽 모서리 반사광
 SLEEVE_LINE = [(36, 374), (75, 377), (100, 379), (115, 375), (126, 366), (145, 372)]   # 이 선 아래는 검은 소매
-UNDER_STRAP_GREY = [(40, 352), (73, 352), (73, 376), (38, 374)]            # 띠 밑 붕대의 그늘 조각
+UNDER_STRAP_GREY = [(52, 352), (73, 352), (73, 374), (51, 373)]
+UNDER_STRAP_DARK = ([(42, 352), (53, 352), (52, 373), (40, 372)], (100, 96, 101))   # 그 왼쪽의 더 짙은 자리            # 띠 밑 붕대의 그늘 조각
 SLEEVE_SLITS = [                                          # 소매의 터진 틈으로 보이는 붕대
-    [(40, 419), (42, 409), (61, 405), (65, 409), (49, 416)],
-    [(95, 407), (103, 404), (119, 412), (123, 429), (111, 421)],
+    ([(41, 417.5), (42.5, 410), (58, 406.5), (64, 409), (52, 413.5)], C_LIGHT),
+    ([(96, 407), (104, 405.5), (119, 414), (122, 428), (112, 420)], (222, 215, 216)),
 ]
 SLEEVE_DOTS = [(66, 378, 2.2, 4.0), (71, 390, 3.0, 5.5), (80, 382, 3.0, 2.0), (81, 433, 2.5, 5.0)]  # cx, cy, rx, ry
-SLEEVE_CREASES = [([(40, 404), (62, 400), (100, 400), (136, 394)], 2.0)]
+SLEEVE_CREASES = [([(40, 404), (62, 400.5), (100, 400.5), (136, 394)], 4.5)]
 
 # ------------------------------------------------------------------ 붕대 면: 위쪽 감김(회색) + 아래쪽 감김(밝음)
 # 위쪽 감김의 범위(왼쪽·오른쪽은 팔 실루엣이 자른다)와 세로 그라데이션 (y, 색)
 UPPER_WRAP = [(60, 108), (100, 108), (150, 110), (200, 121), (216, 128), (250, 165), (236, 190), (221, 212),
               (212, 199), (198, 191), (172, 187), (150, 189), (130, 193), (110, 197), (96, 201), (80, 194), (56, 184)]
-UPPER_STOPS = [(108, (216, 207, 209)), (150, (211, 202, 203)), (166, (198, 188, 190)), (200, (185, 176, 176))]
+UPPER_STOPS = [(108, (213, 204, 206)), (140, (216, 209, 210)), (158, (212, 204, 205)), (172, (196, 186, 188)),
+               (190, (183, 173, 174)), (200, (183, 173, 174))]
 # 흐린 면: (다각형, 색, 흐림 px)
 SOFT_FACES = [
-    ([(150, 119), (216, 130), (224, 142), (200, 140), (158, 131)], (231, 225, 225), 3.0),        # 위쪽 감김의 밝은 자리
-    ([(196, 196), (226, 206), (214, 235), (200, 268), (188, 298), (174, 300), (176, 262), (164, 240),
-      (172, 224), (190, 212)], (190, 179, 180), 2.5),                                            # 아래쪽 오른쪽 그늘
-    ([(58, 200), (82, 204), (73, 235), (69, 264), (52, 264), (48, 235)], (205, 196, 197), 3.0),  # 왼쪽 가장자리 그늘
+    ([(135, 112), (185, 118), (190, 130), (180, 142), (150, 140), (135, 128)], (232, 226, 226), 3.0),  # 위쪽 감김의 밝은 자리
+    ([(146, 150), (205, 150), (222, 160), (215, 170), (146, 168)], (189, 178, 180), 3.5),        # 위쪽 감김 오른쪽의 짙은 주름 그늘
+    ([(200, 268), (188, 300), (160, 304), (158, 280), (172, 272)], (190, 180, 181), 2.5),
+    ([(160, 226), (192, 224), (196, 252), (182, 262), (162, 246)], (207, 199, 199), 2.5),        # 아래쪽 오른쪽 그늘(옅은 안쪽)                                            # 아래쪽 오른쪽 그늘(옅은 안쪽)
+    ([(196, 198), (226, 206), (214, 235), (203, 262), (195, 262), (195, 230)], (194, 182, 183), 2.5),  # 같은 그늘의 짙은 가장자리
+    ([(56, 186), (80, 192), (78, 210), (62, 222), (54, 206)], (196, 186, 187), 2.5),             # 왼쪽 가장자리 그늘
 ]
 
 # ------------------------------------------------------------------ 붕대 결(먹선): 곡선의 조절점과 가장 굵은 곳의 굵기
 WRAP_LINES = [          # (조절점, 가장 굵은 곳의 굵기, 색). 손으로 잡은 선을 그림의 가장 어두운 자리로 옮겨 다시 잰 값
     ([(100.5, 111.2), (119.5, 108.2), (139.5, 109.0), (159.9, 112.3), (180.3, 116.8), (200.0, 121.2)], 2.6, C_INK),
-    ([(84.9, 139.8), (100.2, 132.5), (115.8, 126.2), (132.0, 121.2), (146.2, 115.4), (159.1, 112.1), (176.0, 116.0)], 2.2, C_INK),
+    ([(84.9, 139.8), (100.2, 132.5), (115.8, 126.2), (132.0, 121.2), (146.2, 115.4), (159.1, 112.1), (176.0, 116.0)], 2.2, C_LINE_MID),
     ([(83.1, 150.1), (92.3, 141.6), (104.1, 135.5), (116.9, 130.5), (128.8, 125.7)], 1.6, C_LINE_SOFT),
-    ([(121.9, 128.4), (124.9, 138.1), (138.0, 147.1), (150.5, 157.0), (162.0, 158.5)], 3.4, C_INK),
+    ([(121.9, 128.4), (124.9, 138.1), (138.0, 147.1), (150.5, 157.0), (162.0, 158.5)], 3.4, C_LINE_MID),
     ([(150.1, 140.1), (156.0, 148.1), (161.5, 156.4), (167.7, 164.3), (175.3, 171.0)], 3.6, C_INK),
     ([(90.3, 155.1), (94.5, 152.3), (99.1, 150.4), (103.7, 152.0)], 2.5, C_INK),
-    ([(66.6, 177.4), (81.7, 177.2), (99.6, 170.1), (117.4, 165.0), (136.4, 161.8), (149.0, 156.8), (161.9, 158.5)], 2.2, C_INK),
-    ([(161.5, 157.2), (174.9, 154.0), (192.5, 158.1), (212.5, 165.6), (230.0, 177.6)], 1.6, C_LINE_SOFT),
-    ([(195.8, 134.4), (206.0, 137.8), (216.7, 141.5), (225.2, 138.7)], 1.6, C_LINE_SOFT),
-    ([(91.8, 120.7), (98.4, 117.6), (103.5, 113.0), (109.4, 111.9)], 1.6, C_LINE_SOFT),
-    ([(162.3, 158.7), (170.3, 166.4), (178.9, 174.3), (182.6, 182.7), (188.9, 188.2), (200.0, 192.1)], 3.4, C_INK),
-    ([(65.9, 185.2), (74.3, 188.8), (85.2, 195.8), (89.3, 205.0), (100.8, 200.3)], 1.4, C_INK),
+    ([(66.6, 177.4), (81.7, 177.2), (99.6, 170.1), (117.4, 165.0), (136.4, 161.8), (149.0, 156.8), (161.9, 158.5)], 2.2, C_LINE_SOFT),
+    ([(161.5, 157.2), (174.9, 154.0), (192.5, 158.1), (212.5, 165.6), (230.0, 177.6)], 1.6, C_LINE_FAINT),
+    ([(195.8, 134.4), (206.0, 137.8), (216.7, 141.5), (225.2, 138.7)], 1.6, C_LINE_FAINT),
+    ([(91.8, 120.7), (98.4, 117.6), (103.5, 113.0), (109.4, 111.9)], 1.6, C_LINE_FAINT),
+    ([(162.3, 158.7), (170.3, 166.4), (178.9, 174.3), (182.6, 182.7), (188.9, 188.2), (200.0, 192.1)], 3.4, C_LINE_MID),
+    ([(65.9, 185.2), (74.3, 188.8), (85.2, 195.8), (89.3, 205.0), (100.8, 200.3)], 1.4, C_LINE_FAINT),
     ([(96.1, 201.6), (115.3, 195.7), (134.9, 190.9), (154.9, 187.9), (175.4, 187.1), (195.6, 190.5), (213.0, 199.9), (219.8, 212.3)], 5.5, C_INK),
     ([(101.0, 200.2), (91.5, 206.2), (82.4, 212.7), (74.4, 220.5), (68.5, 230.3)], 2.6, C_INK),
     ([(112.1, 197.1), (122.5, 207.5), (133.2, 218.1), (142.8, 229.3), (149.6, 241.1), (156.4, 248.7), (169.2, 255.6), (178.8, 266.6)], 3.8, C_INK),
@@ -157,13 +165,13 @@ WRAP_LINES = [          # (조절점, 가장 굵은 곳의 굵기, 색). 손으�
     ([(61.0, 247.5), (73.4, 242.2), (87.8, 241.6), (100.8, 243.6), (112.2, 246.8)], 2.6, C_INK),
     ([(58.0, 258.2), (68.6, 257.2), (84.5, 252.0), (101.0, 249.3), (114.1, 245.7), (130.7, 243.9), (147.3, 246.1)], 3.8, C_INK),
     ([(60.6, 260.5), (72.7, 255.8), (84.9, 252.0), (97.1, 249.9), (109.1, 250.4), (120.8, 254.3)], 2.4, C_INK),
-    ([(72.2, 260.8), (82.8, 266.4), (95.7, 271.2), (109.6, 275.1), (123.1, 277.7)], 1.6, C_LINE_SOFT),
+    ([(72.2, 260.8), (82.8, 266.4), (95.7, 271.2), (109.6, 275.1), (123.1, 277.7)], 1.6, C_LINE_FAINT),
     ([(63.4, 280.3), (79.8, 278.9), (96.0, 280.9), (111.6, 285.8), (126.6, 292.8), (140.9, 298.2), (151.8, 302.6), (165.7, 306.6)], 2.6, C_INK),
-    ([(114.8, 256.5), (123.6, 265.9), (133.1, 275.1), (141.0, 283.6), (142.4, 295.4)], 1.6, C_LINE_SOFT),
+    ([(114.8, 256.5), (123.6, 265.9), (133.1, 275.1), (141.0, 283.6), (142.4, 295.4)], 1.6, C_LINE_MID),
     ([(161.7, 188.0), (167.5, 204.0), (174.2, 219.7), (179.7, 236.0), (183.2, 253.0), (187.1, 268.9), (190.5, 281.2)], 3.4, C_INK),
     ([(179.3, 188.6), (182.4, 205.9), (188.8, 224.0), (193.3, 243.2), (194.1, 257.4), (192.4, 273.8), (185.3, 291.8)], 3.6, C_INK),
     ([(149.1, 245.9), (153.9, 259.3), (157.4, 274.1), (160.9, 289.1), (165.7, 302.4), (173.3, 312.3)], 3.8, C_INK),
-    ([(190.3, 188.9), (181.7, 198.5), (189.4, 207.3), (199.5, 213.6), (204.6, 226.6), (205.6, 237.9)], 1.6, C_LINE_SOFT),
+    ([(190.3, 188.9), (181.7, 198.5), (189.4, 207.3), (199.5, 213.6), (204.6, 226.6), (205.6, 237.9)], 1.6, C_LINE_FAINT),
 ]
 TAPER_MIN = 0.5            # 곡선 양 끝의 굵기 = 가장 굵은 곳의 이 비율
 
@@ -173,7 +181,7 @@ HAND_SHINES = [             # 밝은 반사광 면(가는 줄 3개)
     [(83, 512), (76, 526), (72, 534), (68, 530), (76, 516)],
     [(78, 534), (73, 560), (68, 582), (63, 586), (58, 576), (62, 556), (69, 538)],
 ]
-HAND_SHINE_DIM = ([(86, 502), (68, 513), (55, 524), (51, 540), (51, 560), (54, 574)], 3.0)
+HAND_SHINE_DIM = ([(86, 502), (68, 513), (55, 524), (51, 540), (51, 560), (54, 574)], 5.5)
 HAND_GAP = [(10.5, 565), (23, 572), (11, 583)]
 HAND_LINES = [              # 손목에서 부채꼴로 퍼지는 힘줄·손가락 사이 선(그림의 어두운 자리로 옮겨 다시 잰 값)
     ([(34.3, 500.8), (41.5, 525.7), (42.2, 550.9), (40.6, 577.8), (40.3, 605.3), (41.1, 632.6), (45.8, 658.6), (61.9, 678.0)], 2.0),
@@ -182,16 +190,16 @@ HAND_LINES = [              # 손목에서 부채꼴로 퍼지는 힘줄·손가
     ([(85.9, 599.3), (94.9, 601.1), (103.0, 605.4), (110.8, 607.9)], 1.6),
     ([(19.0, 532.5), (24.9, 544.4), (29.0, 562.6), (30.4, 576.1)], 1.6),
 ]
-HATCH = dict(x0=118, x1=160, y_top=697, y_bot=718, step=6.0, lean=8.0, width=1.2)   # 검지 끝의 빗금
+HATCH = dict(start=(120, 711.5), end=(154, 701.5), half=8.0, lean=4.0, step=4.4, width=0.8)   # 검지 살 위의 빗금: 축을 따라 step 마다 한 줄   # 검지 끝의 빗금
 
 # ------------------------------------------------------------------ 손가락: 중심선 (x, y, 반지름) 4점 = 뿌리, 마디1, 마디2, 끝
 #   depth = 각 점이 손등 중심보다 카메라 쪽으로 나온 거리(px). 손가락이 앞으로 말려 있다.
 FINGERS = [
-    dict(name="pinky", pts=[(13, 645, 13), (23, 680, 12), (32, 702, 13), (47, 742, 14.5)], depth=[0, 4, 12, 22]),
-    dict(name="ring", pts=[(35, 645, 10), (49, 680, 13), (58, 702, 12.5), (68, 741, 12)], depth=[0, 5, 14, 24]),
-    dict(name="middle", pts=[(62, 645, 17), (75, 680, 13), (87, 714, 13.5), (130, 738, 13.5)], depth=[0, 6, 15, 26]),
-    dict(name="index", pts=[(97, 652, 21), (115, 676, 12), (116, 705, 12), (155, 710, 13)], depth=[0, 6, 14, 20]),
-    dict(name="thumb", pts=[(112, 652, 10), (124, 676, 10), (134, 686, 12.5), (156, 668, 13.5)], depth=[14, 18, 22, 26]),
+    dict(name="pinky", pts=[(12, 645, 14), (22, 679, 13), (32, 702, 13), (48, 742, 12.5)], depth=[0, 4, 12, 22]),
+    dict(name="ring", pts=[(35, 645, 10), (49, 680, 13), (58, 702, 12.5), (74, 741, 12.5)], depth=[0, 5, 14, 24]),
+    dict(name="middle", pts=[(62, 645, 17), (75, 680, 13), (91, 715, 15), (136, 736, 11.5)], depth=[0, 6, 15, 26]),
+    dict(name="index", pts=[(97, 652, 21), (116, 674, 11), (120, 707.5, 13), (158, 700.5, 12)], depth=[0, 6, 14, 20], bare=True),
+    dict(name="thumb", pts=[(112, 652, 10), (124, 672, 10.5), (133, 686, 12.5), (154.5, 664.5, 11.7)], depth=[14, 18, 22, 26], bare=True),
 ]
 FINGER_ROOT_IN = 12.0       # 손가락 뿌리를 손등 통 안으로 묻는 길이(px)
 KNUCKLE_HALF = 4.0          # 마디마다 받침 고리 2개를 마디 중심에서 이만큼 떨어뜨려 놓는다(px)
@@ -200,6 +208,19 @@ SKIN_OUTLINE = 2.4          # 손가락 살 테두리 먹선 굵기
 FACE_SMOOTH = 1.2           # 손가락 살 윤곽을 따기 전에 마스크를 흐리는 정도(px)
 OUTLINE_BANDAGE = 5.2       # 붕대·커프 쪽 바깥 먹선 굵기(y < OUTLINE_SPLIT_Y)
 OUTLINE_SPLIT_Y = 300
+LEFT_EDGE_SHADE = dict(y0=196, y1=292, width=8.5)   # 붕대 왼쪽 가장자리의 굵은 먹 그늘(바깥 테두리와 겹친다)
+# 텍스처 오른쪽에 덧붙인 칸(기준 그림 폭 밖). 옆면·뒷면은 앞면 투영을 늘여 쓰지 않고 이 칸을 찍는다
+PAD = 40                    # 덧붙인 폭(px)
+COL_PLAIN = 10              # 팔·손·손가락의 뒷면 칸 가운데(그림 폭 + 이 값). 세로로만 변한다
+BACK_SLANT = 9.0            # 팔 뒷면의 가로 결을 좌우로 기울이는 양(px). 붕대가 비스듬히 감긴 것처럼 보인다
+COL_SWATCH = 30             # 띠 뒷면 조각·손가락 살 칸 가운데
+BACK_CUFF_Y = 118           # 뒷면에서 커프와 붕대가 갈리는 높이
+BACK_WRAP_LINES = [(150, 1.6, C_LINE_SOFT), (200, 3.0, C_INK), (232, 1.6, C_LINE_SOFT), (258, 2.4, C_INK),
+                   (284, 1.6, C_LINE_SOFT)]         # 뒷면 붕대의 가로 결(y, 굵기, 색)
+BACK_SLEEVE_Y = 374         # 뒷면에서 붕대와 소매가 갈리는 높이
+BACK_GLOVE_Y = 470          # 그 아래는 장갑색
+SKIN_FROM_Y = 600           # 살 칸의 시작 높이
+SWATCH_INK = 3.0            # 띠 뒷면 조각의 위·아래 먹선 굵기
 S = 2       # 텍스처 배율(기준 그림 1px = 2 텍셀)
 SS = 2      # 그릴 때 한 번 더 키웠다가 줄인다(계단 방지)
 OUTLINE_W = 3.2
@@ -243,7 +264,7 @@ def _poly_y(poly, x):
 
 
 def inner_faces(ref, mask, n=4, min_area=120, eps=1.5):
-    """요소 안의 뚜렷한 면: 윤곽 n 개까지와 각 면의 대표색."""
+    """요소 안의 뚜렷한 면: 윤곽 n 개까지와 각 면의 대표색(위쪽 1/3, 아래쪽 1/3 의 중앙값)."""
     from PIL import Image, ImageDraw
     from scipy import ndimage as ndi
     m = ndi.gaussian_filter(mask.astype(float), FACE_SMOOTH) > 0.5      # 잔선·잡티를 지우고 큰 면만 남긴다
@@ -254,8 +275,17 @@ def inner_faces(ref, mask, n=4, min_area=120, eps=1.5):
         sel = (np.asarray(im) > 0) & mask
         if sel.sum() < 30:
             continue
-        col = tuple(int(v) for v in (ref[sel].mean(0) * 255).round())
-        out.append((c, col))
+        ys = np.nonzero(sel.any(1))[0]
+        y0, y1 = int(ys.min()), int(ys.max())
+        cut = (y1 - y0) / 3
+        stops = []
+        for k in range(3):                       # 면마다 위·가운데·아래 대표색 3개(세로 그라데이션)
+            band = sel.copy()
+            band[:int(round(y0 + cut * k))] = False
+            band[int(round(y0 + cut * (k + 1))) + 1:] = False
+            if band.any():
+                stops.append((y0 + cut * (k + 0.5), tuple(int(v) for v in (np.median(ref[band], 0) * 255).round())))
+        out.append((c, stops))
     return out
 
 
@@ -351,14 +381,15 @@ def paint(spec, ref, L, R):
     h, w = ref.shape[:2]
     lum = partlib.luminance(ref)
     yy, xx = np.mgrid[0:h, 0:w]
-    cv = Canvas(w, h, C_GLOVE)
+    cv = Canvas(w + PAD, h, C_GLOVE)
 
     # --- 붕대: 밝은 바탕 + 위쪽 감김(세로 그라데이션) + 흐린 그늘
     cv.poly([(0, 80), (w, 80), (w, 378), (0, 378)], C_LIGHT)
     cv.vgrad_poly(UPPER_WRAP, UPPER_STOPS)
     for pts, col, blur in SOFT_FACES:
         cv.soft_poly(pts, col, blur)
-    cv.poly(UNDER_STRAP_GREY, C_GREY)
+    cv.soft_poly(UNDER_STRAP_GREY, C_GREY, 1.0)
+    cv.soft_poly(UNDER_STRAP_DARK[0], UNDER_STRAP_DARK[1], 1.0)
 
     # --- 붕대 결(끝이 가늘어지는 곡선)
     for pts, wd, col in WRAP_LINES:
@@ -387,8 +418,8 @@ def paint(spec, ref, L, R):
     cv.line(SLEEVE_LINE, C_INK, 2.5)
     for pts, wd in SLEEVE_CREASES:
         cv.stroke(pts, C_INK, wd)
-    for p in SLEEVE_SLITS:
-        cv.poly(p, C_LIGHT)
+    for p, col in SLEEVE_SLITS:
+        cv.poly(p, col)
     for cx, cy, rx, ry in SLEEVE_DOTS:
         cv.ellipse(cx, cy, rx, ry, C_DOT)
 
@@ -397,7 +428,10 @@ def paint(spec, ref, L, R):
         pts = f["pts"]
         for (x0, y0, r0), (x1, y1, r1) in zip(pts[:-1], pts[1:]):
             cv.line([(x0, y0), (x1, y1)], C_INK, r0 + r1)
-        for (x0, y0, r0), (x1, y1, r1) in zip(pts[:-1], pts[1:]):
+        segs = list(zip(pts[:-1], pts[1:]))
+        if f.get("bare"):          # 끝 토막이 통째로 살인 손가락: 장갑색을 깔지 않는다(살 테두리 밖으로 장갑색 줄이 남지 않게)
+            segs = segs[:-1]
+        for (x0, y0, r0), (x1, y1, r1) in segs:
             cv.line([(x0, y0), (x1, y1)], C_GLOVE, r0 + r1 - 2 * OUTLINE_W)
 
     # --- 손등(장갑) 바탕, 반사광 줄, 힘줄 선
@@ -415,11 +449,11 @@ def paint(spec, ref, L, R):
     for c, col in inner_faces(ref, skin, n=4, min_area=120, eps=0.8):
         pts = [tuple(p) for p in c]
         cv.line(pts + [pts[0]], C_INK, 2 * SKIN_OUTLINE)       # 테두리는 살 바깥쪽으로만 남는다
-        cv.poly(pts, col)
-    hx = HATCH["x0"]
-    while hx < HATCH["x1"]:
-        cv.line([(hx + HATCH["lean"], HATCH["y_top"]), (hx, HATCH["y_bot"])], C_INK, HATCH["width"])
-        hx += HATCH["step"]
+        cv.vgrad_poly(pts, col)
+    (hx0, hy0), (hx1, hy1) = HATCH["start"], HATCH["end"]
+    for t in np.arange(0.0, 1.0001, HATCH["step"] / math.hypot(hx1 - hx0, hy1 - hy0)):
+        cx, cy = hx0 + (hx1 - hx0) * t, hy0 + (hy1 - hy0) * t
+        cv.line([(cx + HATCH["lean"], cy - HATCH["half"]), (cx - HATCH["lean"], cy + HATCH["half"])], C_INK, HATCH["width"])
 
     # --- 팔·손 바깥 테두리
     upper = [y for y in ARM_YS if y < OUTLINE_SPLIT_Y] + [OUTLINE_SPLIT_Y]
@@ -433,6 +467,9 @@ def paint(spec, ref, L, R):
     cv.line([(L(y) + ins, y) for y in lower], C_INK, OUTLINE_W)
     cv.line([(R(y) - ins, y) for y in lower], C_INK, OUTLINE_W)
 
+    es = LEFT_EDGE_SHADE
+    cv.stroke([(L(y) + es["width"] / 2 - 0.5, y) for y in np.linspace(es["y0"], es["y1"], 7)], C_INK, es["width"], 0.5)
+
     # --- 띠와 버클
     mid, wrist = STRAPS
     for st in STRAPS:
@@ -444,24 +481,60 @@ def paint(spec, ref, L, R):
     for st in STRAPS:
         cv.line([(x, y - st["shadow"] / 2 + 1) for x, y in st["bot"]], C_INK, st["shadow"])
         cv.line(st["top"] + st["bot"][::-1] + [st["top"][0]], C_INK, OUTLINE_W)
+    cv.stroke(STRAP_TOP_SHADE[0], C_INK, STRAP_TOP_SHADE[1], 0.5)
     for pts, wd in WRIST_TOP_LINES:
         cv.stroke(pts, C_INK, wd, 0.6)
     fr = BUCKLE_FRAME
     x0, y0, x1, y1 = fr["rect"]
     cv.poly([(x0 - 2, y0 - 2), (x1 + 2, y0 - 2), (x1 + 2, y1 + 2), (x0 - 2, y1 + 2)], C_INK)
-    cv.poly([(x0, y0), (x1, y0), (x1, y1), (x0, y1)], C_FRAME_IN, C_METAL, fr["width"])
+    cv.poly([(x0, y0), (x1, y0), (x1, y1), (x0, y1)], C_FRAME_IN, C_FRAME, fr["width"])
     cv.poly(BUCKLE_BAR, C_METAL, C_INK, 1.6)
     for x0, y0, x1, y1, wd in BUCKLE_BARS:
         cv.line([(x0, y0), (x1, y1)], C_METAL, wd)
     cv.poly(STRAP_TAB, C_METAL, C_INK, 1.6)
+    paint_back_columns(cv, w, h)
     return cv.result()
+
+
+def strap_swatch(st):
+    """띠 뒷면 조각의 세로 범위(위, 아래)."""
+    return min(y for _, y in st["top"]), max(y for _, y in st["bot"])
+
+
+def paint_back_columns(cv, w, h):
+    """옆면·뒷면이 찍는 칸. 왼쪽 칸 = 팔·손(세로로만 변하는 바탕색 + 가로 결), 오른쪽 칸 = 띠 뒷면 조각과 손가락 살."""
+    half = PAD / 2
+    a0, a1 = w, w + half
+    cv.poly([(a0, 0), (w + PAD, 0), (w + PAD, h), (a0, h)], C_GLOVE)
+    cv.poly([(a0, 0), (a1, 0), (a1, BACK_CUFF_Y), (a0, BACK_CUFF_Y)], C_CUFF)
+    cv.poly([(a0, BACK_CUFF_Y), (a1, BACK_CUFF_Y), (a1, BACK_SLEEVE_Y), (a0, BACK_SLEEVE_Y)], C_LIGHT)
+    cv.vgrad_poly([(a0, BACK_CUFF_Y), (a1, BACK_CUFF_Y), (a1, UPPER_STOPS[-1][0]), (a0, UPPER_STOPS[-1][0])], UPPER_STOPS)
+    cv.poly([(a0, BACK_SLEEVE_Y), (a1, BACK_SLEEVE_Y), (a1, BACK_GLOVE_Y), (a0, BACK_GLOVE_Y)], C_SLEEVE)
+    cv.line([(a0, BACK_CUFF_Y), (a1, BACK_CUFF_Y)], C_INK, OUTLINE_W)
+    cv.line([(a0, BACK_SLEEVE_Y), (a1, BACK_SLEEVE_Y)], C_INK, 2.5)
+    for y, wd, col in BACK_WRAP_LINES:
+        cv.line([(a0, y), (a1, y)], col, wd)
+    b0, b1 = w + half, w + PAD
+    for st in STRAPS:
+        y0, y1 = strap_swatch(st)
+        cv.poly([(b0, y0), (b1, y0), (b1, y1), (b0, y1)], st["fill"])
+        cv.poly([(b0, y0), (b1, y0), (b1, y0 + SWATCH_INK), (b0, y0 + SWATCH_INK)], C_INK)
+        cv.poly([(b0, y1 - SWATCH_INK), (b1, y1 - SWATCH_INK), (b1, y1), (b0, y1)], C_INK)
+    cv.poly([(b0, SKIN_FROM_Y), (b1, SKIN_FROM_Y), (b1, h), (b0, h)], C_SKIN)
 
 
 # ================================================================== 메시
 def _uv(spec, v):
     w, h = spec["ref_size"]
     px, py = partlib.world_to_px(spec, *v)
-    return (px / w, 1 - py / h)
+    return (px / (w + PAD), 1 - py / h)
+
+
+def _uv_col(spec, v, col):
+    """뒷면 칸의 UV: 가로는 칸 가운데(col), 세로는 정점의 높이 그대로."""
+    w, h = spec["ref_size"]
+    _, py = partlib.world_to_px(spec, *v)
+    return ((w + col) / (w + PAD), 1 - py / h)
 
 
 def make_object(name, verts, faces, face_uvs, mat):
@@ -482,31 +555,31 @@ def make_object(name, verts, faces, face_uvs, mat):
     return ob
 
 
-def tube(spec, rings, sides, cap_start=True, cap_end=True, tip_out=0.0, inset_px=SIDE_INSET):
+def tube(spec, rings, sides, cap_start=True, cap_end=True, tip_out=0.0, cols=None, side_front=False, slant=0.0):
     """rings: [(중심(월드 3), 화면 가로 반지름 벡터(월드 3), 앞뒤 반지름(m))]. 고리마다 sides 개 정점.
     정점은 반 칸 돌려 놓는다(정면 실루엣 자리에 정점이 아니라 옆면이 온다). 그만큼 가로 반지름을 키워 폭을 맞춘다.
-    앞면은 정면 투영 UV, 옆면·뒷면은 고리 중심으로 inset_px 만큼 당긴 UV 를 쓴다."""
-    m = spec["views"][0]["m_per_px"]
+    앞면은 정면 투영 UV, 옆면·뒷면은 텍스처의 뒷면 칸(cols: 고리마다 칸 가운데, 기본 COL_PLAIN)을 찍는다."""
+    cols = cols or [COL_PLAIN] * len(rings)
     off = math.pi / sides
     grow = 1.0 / math.cos(off)
-    verts, inner, faces, fuvs = [], [], [], []
-    for c, u, ry in rings:
+    verts, faces, fuvs, back_uv = [], [], [], []
+    for (c, u, ry), col in zip(rings, cols):
         c, u = np.asarray(c, float), np.asarray(u, float)
-        shr = max(0.3, 1.0 - inset_px * m / (np.linalg.norm(u) or 1.0))
         for i in range(sides):
             a = off + 2 * math.pi * i / sides
             p = c + math.cos(a) * u * grow + np.array([0.0, -math.sin(a) * ry, 0.0])
             verts.append(p)
-            inner.append(c + (p - c) * shr)
+            bu, bv = _uv_col(spec, p, col)
+            back_uv.append((bu, bv + slant * math.cos(a) / spec["ref_size"][1]))   # 뒷면 가로 결을 slant(px) 만큼 기울인다
     front_uv = [_uv(spec, v) for v in verts]
-    back_uv = [_uv(spec, v) for v in inner]
     n = len(rings)
     for r in range(n - 1):
         for i in range(sides):
             j = (i + 1) % sides
             f = (r * sides + i, r * sides + j, (r + 1) * sides + j, (r + 1) * sides + i)
             faces.append(f)
-            src = front_uv if i + 1 <= sides // 2 - 1 else back_uv
+            is_side = i in (sides // 2 - 1, sides - 1)     # 정면에서 모서리로 서는 옆면 2칸
+            src = front_uv if (i + 1 <= sides // 2 - 1 or (side_front and is_side)) else back_uv
             fuvs.append([src[k] for k in f])
     if cap_start:
         verts.append(np.asarray(rings[0][0], float))
@@ -571,31 +644,33 @@ def build_strap(spec, st):
     cx, rx = (cols[0] + cols[-1]) / 2, (cols[-1] - cols[0]) / 2 * STRAP_OVER
     ry = partlib.px_len(spec, rx) * STRAP_DEPTH_RATIO
     w, h = spec["ref_size"]
-    verts, faces, fuvs, front, plain = [], [], [], [], []
+    verts, faces, fuvs, front, plain, flat = [], [], [], [], [], []
+    W = w + PAD
+    s0, s1 = strap_swatch(st)
+    sw_ys = (s0 + SWATCH_INK + 3, (s0 + s1) / 2, s1 - SWATCH_INK - 3, s1 - 1.0, s0 + 1.0)   # 앞위, 앞가운데, 앞아래, 뒤아래, 뒤위
     for x in cols:
         s = math.sqrt(max(0.0, 1 - ((x - cx) / rx) ** 2))
         yt, yb = _poly_y(st["top"], x), _poly_y(st["bot"], x)
         ym = (yt + yb) / 2
         for y, dep in ((yt, -s * ry), (ym, -s * ry - STRAP_BULGE * m), (yb, -s * ry), (yb, s * ry), (yt, s * ry)):
             verts.append(partlib.px_to_world(spec, x, y, dep))
-            front.append((x / w, 1 - y / h))
-        xm = st["plain"][0] + (x - cols[0]) / (cols[-1] - cols[0]) * (st["plain"][1] - st["plain"][0])
-        yt2, yb2 = _poly_y(st["top"], xm), _poly_y(st["bot"], xm)
-        pt, pb = yt2 + OUTLINE_W + 2, yt2 + (yb2 - yt2) * STRAP_PLAIN_TO
-        for y in (pt, (pt + pb) / 2, pb, pb, pt):
-            plain.append((xm / w, 1 - y / h))
+            front.append((x / W, 1 - y / h))
+        xm = w + COL_SWATCH - 4 + 8 * (x - cols[0]) / (cols[-1] - cols[0])
+        for y in sw_ys:
+            plain.append((xm / W, 1 - y / h))
+            flat.append((xm / W, 1 - (s0 + s1) / 2 / h))
     for i in range(len(cols) - 1):
         a, b = i * 5, (i + 1) * 5
         for k in range(5):
             k2 = (k + 1) % 5
             f = (a + k, a + k2, b + k2, b + k)
             faces.append(f)
-            src = front if k < 2 else plain
+            src = front if k < 2 else (plain if k == 3 else flat)     # 뒷면만 위·아래 먹선이 있는 조각, 윗면·아랫면은 민무늬
             fuvs.append([src[q] for q in f])
     for a in (0, (len(cols) - 1) * 5):                       # 양 끝면
         f = tuple(range(a, a + 5))
         faces.append(f)
-        fuvs.append([plain[a + 1]] * 5)
+        fuvs.append([flat[a]] * 5)
     return verts, faces, fuvs
 
 
@@ -632,11 +707,11 @@ def build(spec):
     tl = np.array(partlib.px_to_world(spec, *ARM_TOP["left"], 0.0))
     tr = np.array(partlib.px_to_world(spec, *ARM_TOP["right"], 0.0))
     rings.insert(0, ((tl + tr) / 2, (tr - tl) / 2, float(np.linalg.norm(tr - tl)) / 2 * ARM_DEPTH_RATIO))
-    v, f, uv = tube(spec, rings, ARM_SIDES, cap_start=True, cap_end=False)
+    v, f, uv = tube(spec, rings, ARM_SIDES, cap_start=True, cap_end=False, slant=BACK_SLANT)
     m = spec["views"][0]["m_per_px"]
     krings = [(np.array(partlib.px_to_world(spec, x, y, 0.0)), np.array([r * m, 0, 0]), r * m * ARM_DEPTH_RATIO)
               for x, y, r in KNOB_RINGS]
-    kv, kf, kuv = tube(spec, krings, KNOB_SIDES, cap_start=False, cap_end=True, inset_px=FINGER_INSET)
+    kv, kf, kuv = tube(spec, krings, KNOB_SIDES, cap_start=False, cap_end=True, tip_out=KNOB_TIP * m)
     f += [tuple(i + len(v) for i in face) for face in kf]
     v += kv
     uv += kuv
@@ -672,7 +747,7 @@ def build(spec):
         rings, joints = finger_rings(spec, fg)
         FINGER_JOINTS[fg["name"]] = tuple(np.asarray(j) - np.asarray(wrist) for j in joints)
         v, f, uv = tube(spec, rings, n, cap_start=False, cap_end=True, tip_out=rings[-1][2] * 0.5,
-                        inset_px=FINGER_INSET)
+                        cols=[COL_PLAIN] * 4 + [COL_SWATCH] * 2, side_front=True)     # 끝 토막의 뒷면은 살색 칸. 마디에서 꺾여 정면에 드러나는 옆면은 앞면 투영
         base = len(fv)
         ff += [tuple(i + base for i in face) for face in f]
         fv += v

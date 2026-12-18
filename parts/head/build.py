@@ -1,27 +1,22 @@
 """머리 부위(얼굴 + 머리카락 + 리본) 제작 코드. build(spec) 하나를 내놓는다.
 
-2회차: 1회차의 "눈으로 읽은 가닥 중심선 + 타원체 광선" 방식을 버리고 방법을 바꿨다.
+3회차: 2회차의 "기준 그림을 띠로 나눠 밝기별 윤곽을 따서 칠하기"를 통째로 버렸다(규칙 6번 금지 2).
 
 형태
-- 머리카락 덩어리 = 높이(z)마다 타원 단면을 쌓은 통. 단면의 앞·뒤 끝은 옆 그림, 좌·우 끝은 뒤 그림의
-  외곽(줄마다 잰 왼끝·오른끝 표: SIDE_FRONT, SIDE_BACK, BACK_EDGES)에서 온다.
-- 그 통을 각도(theta) 구간으로 잘라 가닥(strip)으로 만든다. 가닥마다 닫힌 초승달 단면, 끝 높이와 뾰족한 끝.
-  앞머리 7, 옆머리 한쪽 3(늘어진 2 + 귀 위 짧은 1), 뒷머리 9.
-- 얼굴: 정면에서 잰 턱선 반폭 표 + 옆 그림에서 잰 옆얼굴 윤곽(FACE_PROFILE_SIDE)의 높이장 곡면. 눈구멍·입 틈은 진짜 구멍.
-- 리본: 옆 그림과 뒤 그림에서 리본 덩어리의 바깥 윤곽을 1개씩 따서 두 판을 직각으로 세운다.
+- 머리카락 덩어리 = 높이(z)마다 타원 단면을 쌓은 통. 좌·우 끝은 정면 그림(FRONT_HALF_W), 앞·뒤 끝은 옆 그림
+  (SIDE_FRONT, SIDE_BACK)의 줄별 외곽 표에서 온다. 그 통을 각도 구간으로 잘라 가닥으로 만든다.
+- 앞머리 가닥은 정면 그림에서 잰 좌우 경계와 끝점(BANGS), 옆머리·뒷머리는 각도 표(SIDE_STRIPS, BACK_*).
+- 리본은 고리 4 + 매듭 + 끈 2(따로 떨어진 띠) + 땋은 머리 구슬 4개. 전부 옆 그림에서 잰 상수(RIBBON_*)다.
 
-텍스처 (전부 코드가 새로 그린다. 기준 그림 픽셀은 들어가지 않는다)
-- 머리카락은 각도별 면(옆·뒤·정면)에 그 각도의 기준 그림 좌표로 투영한다(면의 법선으로 어느 면을 쓸지 정함).
-- 기준 그림에서 따는 윤곽은 아래가 전부다(요소당 바깥 1개 + 안쪽 면 4개 이하, RULES 6번).
-    요소                         바깥 윤곽                 안쪽 면
-    머리 가닥 띠(각도별 면을 N등분) 따지 않음(표의 좌우 끝)   그늘 면 2(밝기<0.87 의 큰 덩어리) + 먹선 면 2(밝기<0.45)
-    리본(옆 1, 뒤 왼·오른 1씩)     먹선 덩어리 1(구멍 메움)  안감·윤기 면 4 이하
-    귀                           따지 않음(타원 상수)       그늘 면 2 + 먹선 면 2
-    얼굴·눈·입                    따지 않음                 따지 않음(전부 상수로 그림)
-- 밝기 경계는 채점 도구와 같은 2단(0.45 / 0.87)뿐이다. 색은 기준 그림에서 잰 대표색 상수.
+텍스처 (전부 코드가 새로 그린다. 기준 그림 픽셀·자동 윤곽은 머리카락·리본에 쓰지 않는다)
+- 머리카락: 가닥마다 UV 를 u = 가닥의 가로(0~1), v = 뿌리→아래 로 두고, 가닥 띠 무늬(STRAND_VARIANTS:
+  가장자리 먹선 굵기, 그늘 띠 폭, 결 선 위치)를 상수로 그린다.
+- 리본·구슬: 단색 칸(SWATCH)만 쓴다.
+- 기준 그림에서 윤곽을 따는 요소는 귀 하나뿐이다(그늘 면 2 + 먹선 면 2, 요소당 4개 한도 안).
 
 세 기준 그림의 원점 높이가 어긋나 있다(정면이 옆·뒤보다 0.052 m 높다. 코·입·턱으로 확인).
-1회차 감사 지적 1번대로 옆·뒤 그림에 맞추고(DZ=0), 정면에서 잰 것은 DZ["front"] 만큼 내려 쓴다.
+머리 규칙("어긋날 때는 정면을 우선")과 2회차 감사 지적 2번대로 정면에 맞추고(DZ front = 0),
+옆·뒤 그림에서 잰 것은 ZS 만큼 올려 쓴다. 뒤 그림은 축척도 달라(머리 폭이 정면의 0.6배) 폭은 정면을 따른다.
 """
 import math
 import os
@@ -35,7 +30,8 @@ import partlib  # noqa: E402
 PART = "head"
 
 # ================================================================== 잰 수치 (상수)
-DZ = {"front": -0.052, "side": 0.0, "back": 0.0}   # 각도별 원점 높이 보정(m)
+ZS = 0.052                                        # 옆·뒤 그림의 원점이 정면보다 낮은 만큼(m)
+DZ = {"front": 0.0, "side": ZS, "back": ZS}       # 각도별 원점 높이 보정(m)
 
 # ---- 색 (기준 그림 대표색, sRGB 0~255)
 C_INK = (48, 38, 42)
@@ -50,53 +46,73 @@ C_EYE_SHADE = (188, 174, 178)
 C_IRIS = (172, 158, 163)
 C_IRIS_RING = (112, 102, 108)
 C_PUPIL = (78, 68, 76)
-# 각도별 머리카락 색: 밝은 면 중앙값, 그늘 평균, 먹선 평균
-C_HAIR_LIGHT = {"front": (237, 232, 230), "side": (232, 228, 229), "back": (232, 228, 228)}
-C_HAIR_MID = {"front": (196, 187, 189), "side": (204, 198, 200), "back": (200, 193, 196)}
-C_HAIR_INK = {"front": (50, 41, 44), "side": (58, 52, 56), "back": (74, 63, 70)}
-C_RIBBON = {"side": (51, 45, 50), "back": (76, 62, 72)}
+C_TEETH = (248, 246, 244)
+# 머리카락 색(정면 그림): 밝은 면 중앙값, 그늘 평균, 먹선 평균
+C_HAIR_LIGHT = (237, 232, 230)
+C_HAIR_MID = (196, 187, 189)
+C_HAIR_INK = (50, 41, 44)
+C_RIBBON = (51, 45, 50)                # 옆 그림 리본 먹색 평균
+C_RIBBON_GLOSS = (120, 110, 116)       # 리본 고리의 회색 윤기
 
 # ---- 머리카락 통(단면 표). 픽셀은 그 각도의 기준 그림 좌표.
 CY = 0.020                 # 단면 타원의 중심 깊이 y(m)
-Z_TOP = 0.189              # 정수리 높이(m). 옆·뒤 그림 모두 위가 잘려 있어 윤곽의 휨으로 이어 그린 값
+Z_TOP = 0.189 + ZS         # 정수리 높이(m). 세 그림 모두 위가 잘려 있어 윤곽의 휨으로 이어 그린 값
 # 옆 그림: (py, 앞머리 앞끝 px)
 SIDE_FRONT = [(0, 181), (20, 115), (40, 91), (60, 77), (80, 68), (100, 56), (120, 44), (140, 35), (160, 27),
               (180, 20), (200, 14), (240, 12), (280, 20), (320, 26), (360, 40), (400, 55)]
 # 옆 그림: (py, 뒤통수·뒷머리 뒤끝 px). 400 아래는 그림 밖이라 기울기로 이어 그린 값
 SIDE_BACK = [(0, 408), (20, 451), (40, 472), (60, 494), (80, 509), (100, 522), (120, 533), (140, 543), (160, 553),
              (180, 559), (200, 562), (240, 562), (260, 567), (280, 575), (300, 582), (320, 589), (340, 596),
-             (360, 603), (380, 612), (400, 620), (480, 648), (560, 676), (700, 700), (900, 690), (1300, 600)]
+             (360, 603), (380, 605), (400, 603), (440, 597), (460, 594), (480, 597), (500, 603), (520, 608),
+             (540, 614), (560, 618), (700, 640), (900, 640), (1300, 580)]
 # 옆 그림: (py, 귀 앞 옆머리의 앞끝 px)
 SIDE_LOCK_FRONT = [(275, 190), (400, 192), (480, 180), (560, 150), (700, 140), (900, 150)]
-# 뒤 그림: (py, 왼끝 px, 오른끝 px). 리본·잔가닥·옷을 뺀 머리카락만. 666 아래는 전신 뒷모습 비율로 이어 그린 값
-BACK_EDGES = [(0, 170, 351), (20, 142, 375), (40, 125, 398), (60, 109, 413), (80, 100, 425), (100, 96, 430),
-              (140, 93, 434), (200, 92, 436), (260, 88, 440), (300, 80, 448), (340, 66, 462), (380, 52, 476),
-              (420, 40, 488), (460, 30, 498), (500, 19, 510), (540, 8, 522), (580, 0, 535), (620, -8, 545),
-              (666, -15, 553), (800, -10, 548), (1000, 20, 520), (1300, 70, 470)]
-RXF = 0.125                # 귀 앞 옆머리가 놓이는 가로 반지름(m): 정면 그림에서 옆머리 안쪽 끝이 볼에 닿는 자리
-LOCK_EDGE_DEG = -40.0      # 앞머리와 옆머리가 갈리는 각도(0 = 옆, -90 = 정면, 90 = 뒤)
-RING_Z = [0.186, 0.182, 0.176, 0.165, 0.150, 0.130, 0.105, 0.080, 0.055, 0.030, 0.005, -0.020, -0.045, -0.075,
-          -0.105, -0.140, -0.185, -0.220, -0.253, -0.320, -0.400, -0.480, -0.560]
+# 정면 그림: (py, 머리카락 덩어리의 반폭 px, 가운데 = 원점 x). 잔가닥·리본 제외. 354 아래는 전신 그림 비율로 이어 그린 값
+FRONT_HALF_W = [(0, 182), (30, 190), (60, 195), (100, 199), (150, 203), (200, 207), (250, 212), (300, 216),
+                (354, 220), (500, 228), (700, 215), (900, 170)]
+RXF = 0.150                # 귀 앞 옆머리가 놓이는 가로 반지름(m): 정면 그림에서 옆머리 바깥 끝(px 70, 370 안팎)
+LOCK_Z = 0.060 + ZS        # 이 높이 아래에서 옆머리가 볼 쪽(RXF)으로 붙는다
+LOCK_EDGE_DEG = -52.0      # 앞머리와 옆머리가 갈리는 각도(0 = 옆, -90 = 정면, 90 = 뒤): 정면 그림의 얼굴 끝 px 100, 346
+RING_Z = [ZS + z for z in (0.186, 0.182, 0.176, 0.165, 0.150, 0.130, 0.105, 0.080, 0.055, 0.030, 0.005, -0.020,
+                           -0.045, -0.075, -0.105, -0.140, -0.185, -0.240, -0.300, -0.380, -0.460, -0.540, -0.620)]
 THICK_TOP, THICK_HANG = 0.004, 0.012    # 가닥 두께(m): 머리에 붙은 곳, 늘어진 곳
 BULGE = 0.0015                          # 가닥 가운데가 볼록한 정도(m)
+TIP_ROWS = (1.0, 0.75, 0.5, 0.3, 0.14)  # 끝이 뾰족해지는 구간의 고리 위치(끝 쪽으로 촘촘히 = 둥근 곡선)
+STRAND_V_LEN = 0.30                     # 가닥 무늬의 세로 길이(m): 정수리에서 이만큼 내려오면 v = 1
 
-# 가닥: (이름, 물체, 시작각, 끝각, 끝 높이 z m, 뾰족해지는 길이 m, 끝이 쏠리는 쪽 0~1, 종류)
-# 앞머리 끝 높이는 정면 그림에서 잰 끝 py(212,150,182,150,188,135,200)를 옮긴 값
-BANG_END_PY = [212, 150, 182, 150, 188, 135, 200]
-BANG_TIP = [0.8, 0.3, 0.7, 0.5, 0.6, 0.3, 0.2]
-BACK_END_Z = [-0.50, -0.58, -0.62, -0.55, -0.64, -0.57, -0.62, -0.58, -0.50]
-BACK_TIP = [0.3, 0.7, 0.4, 0.6, 0.5, 0.4, 0.6, 0.3, 0.7]
-BACK_RANGE = (7.0, 173.0)
-SIDE_STRIPS = [("side_main_a", -40.0, -26.0, -0.300, 0.10, 0.4), ("side_main_b", -26.0, -12.0, -0.255, 0.09, 0.6),
-               ("side_temple", -12.0, 7.0, -0.004, 0.055, 0.35)]
+# 앞머리 가닥: (뿌리 왼끝 px, 오른끝 px, 끝점 px, 끝점 py, 무늬 번호). 정면 그림에서 잰 값
+BANGS = [(100, 135, 112, 172, 0), (135, 165, 142, 128, 1), (165, 205, 197, 186, 0), (205, 250, 246, 188, 2),
+         (250, 290, 268, 128, 1), (290, 320, 306, 140, 3), (320, 346, 338, 172, 0)]
+BANG_TAPER = 0.060
+# 옆머리 가닥: (이름, 시작각, 끝각, 끝 높이 z m, 뾰족해지는 길이 m, 끝이 쏠리는 쪽 0~1, 무늬 번호)
+SIDE_STRIPS = [("lock_a", -52.0, -36.0, -0.215, 0.12, 0.3, 0), ("lock_b", -36.0, -22.0, -0.265, 0.12, 0.6, 2),
+               ("lock_c", -22.0, -8.0, -0.170, 0.10, 0.5, 1), ("temple", -8.0, 9.0, 0.050, 0.055, 0.35, 3)]
+# 뒷머리 가닥(각도 9~171 을 11등분): 끝 높이, 끝이 쏠리는 쪽, 무늬 번호
+BACK_RANGE = (9.0, 171.0)
+BACK_END_Z = [-0.45, -0.56, -0.64, -0.52, -0.66, -0.58, -0.66, -0.50, -0.63, -0.55, -0.46]
+BACK_TIP = [0.2, 0.7, 0.4, 0.6, 0.5, 0.4, 0.6, 0.3, 0.7, 0.4, 0.8]
+BACK_VAR = [0, 4, 2, 1, 4, 3, 4, 2, 1, 4, 0]
+BACK_GAP_Z, BACK_GAP = -0.200, 0.70     # 이 높이 아래에서 가닥 폭을 각도 구간의 70% 로 줄여 틈을 낸다
+BACK_TAPER = 0.14
 
-# 잔가닥(가는 대롱): (그 각도에서의 깊이 m, [(px, py, 굵기 px)])
-FLY_SIDE = [(-0.03, [(520, 120, 3), (570, 180, 2.5), (600, 210, 2), (618, 222, 1)]),
-            (-0.02, [(22, 235, 3), (8, 265, 2), (0, 300, 1)]),
-            (0.02, [(15, 320, 3), (4, 345, 2), (0, 362, 1)])]
-FLY_BACK = [(-0.10, [(55, 330, 3), (20, 370, 2.5), (2, 420, 2), (8, 455, 1)]),
-            (-0.10, [(498, 330, 3), (528, 380, 2.5), (533, 430, 2), (520, 470, 1)]),
-            (-0.09, [(505, 360, 2), (540, 385, 1.5), (551, 400, 1)])]
+# 가닥 띠 무늬: 먹선 굵기(가닥 폭에 대한 비율, 왼·오른), 먹선이 시작되는 v, 그늘 띠(쪽, 폭), 결 선 [(u, 반폭, 색)]
+STRAND_VARIANTS = [
+    dict(ink=(0.07, 0.05), v0=0.28, shade=("R", 0.22), grain=[]),
+    dict(ink=(0.06, 0.00), v0=0.22, shade=(None, 0.0), grain=[(0.62, 0.018, "ink")]),
+    dict(ink=(0.00, 0.06), v0=0.30, shade=("L", 0.30), grain=[]),
+    dict(ink=(0.04, 0.04), v0=0.45, shade=(None, 0.0), grain=[(0.36, 0.02, "mid")]),
+    dict(ink=(0.03, 0.00), v0=0.20, shade=("R", 0.12), grain=[(0.45, 0.015, "mid"), (0.70, 0.012, "ink")]),
+]
+STRAND_BW, STRAND_BH = 128, 256
+
+# 삐친 가닥(납작한 쐐기): (그림, 깊이 m, 무늬 번호, [(px, py, 너비 px)])
+FLYS = [("front", 0.06, 0, [(52, 4, 14), (30, 36, 11), (10, 72, 7), (0, 100, 2)]),
+        ("front", 0.07, 1, [(34, 58, 12), (16, 108, 9), (4, 160, 5), (1, 186, 1.5)]),
+        ("front", 0.05, 0, [(22, 190, 12), (9, 248, 9), (3, 300, 6), (9, 344, 2)]),
+        ("front", 0.06, 1, [(404, 258, 10), (415, 300, 7), (420, 344, 2)]),
+        ("side", -0.03, 1, [(520, 120, 7), (570, 180, 5), (600, 210, 3), (618, 222, 1)]),
+        ("side", -0.02, 0, [(22, 235, 6), (8, 265, 4), (0, 300, 1.5)])]
+FLY_FLAT = 0.2                          # 잔가닥 단면의 두께/너비
 
 # ---- 얼굴. 정면 그림 픽셀 기준
 FACE_CX = 228.0
@@ -122,36 +138,32 @@ FACE_SHADES = [(150, 150, 46, 22), (283, 140, 44, 16), (318, 140, 16, 62), (140,
 EAR = dict(px=307.0, py=325.0, rx=22.0, ry=46.0, x=0.112)
 NECK = dict(z0=-0.100, z1=-0.215, y0=0.028, y1=0.045, rx=0.040, ry=0.046)    # 임시 목(standin_neck)
 
-# ---- 리본·그림에서 머리카락이 아닌 곳 (픽셀 상자·다각형)
-RIBBON_BOX_SIDE = (272, 85, 510, 450)
-RIBBON_BOX_BACK_L = (0, 55, 115, 365)        # 뒤 그림 왼쪽 = 캐릭터의 왼쪽(+X)
-RIBBON_BOX_BACK_R = (390, 55, 525, 365)
-RIBBON_SIDE_X = 0.121                         # 옆 리본 판이 놓이는 가로 위치(m)
-RIBBON_BACK_Y = 0.085                         # 뒤 리본 판이 놓이는 깊이(m)
-RIBBON_THICK = 0.003
-RIBBON_EPS = 1.3                              # 리본 윤곽 단순화(px)
-SIDE_NOT_HAIR = [[(0, 400), (55, 390), (95, 300), (118, 292), (190, 292), (197, 400), (185, 480), (160, 530),
-                  (148, 561), (0, 561)],
-                 [(268, 375), (335, 375), (345, 470), (352, 561), (255, 561), (262, 470)]]
-BACK_NOT_HAIR = [[(440, 545), (561, 520), (561, 666), (455, 666)], [(0, 560), (60, 600), (40, 666), (0, 666)]]
-FRONT_NOT_HAIR = [[(120, 215), (150, 216), (165, 150), (196, 182), (222, 150), (251, 188), (280, 140), (312, 132),
-                   (330, 150), (338, 215), (325, 250), (290, 275), (228, 285), (165, 275), (128, 245)],
-                  [(128, 245), (228, 285), (325, 250), (340, 300), (345, 354), (100, 354), (112, 290)],
-                  [(345, 0), (422, 0), (422, 250), (385, 250), (350, 110)]]
-ZONES = {"side": 10, "back": 9, "front": 12}     # 각도별 면을 나누는 띠 수(= 요소 수)
-N_SHADE, N_INKFACE = 2, 2                        # 띠 하나에서 따는 그늘 면·먹선 면 수 (합 4)
-MIN_SHADE_PX, MIN_INK_PX = 30, 12
-TRACE_EPS = 0.7                                  # 윤곽 단순화(px)
+# ---- 리본(옆 그림 픽셀에서 잰 상수). 고리: (중심 px, py, 반길이 px, 반폭 px, 기운 각도(0 = 위, + = 뒤쪽), 끝이 바깥으로 뜨는 m, 안쪽 색)
+RIBBON_LOOPS = [(380, 137, 40, 15, -12.0, 0.030, "gloss"), (415, 135, 38, 15, 14.0, 0.030, "gloss"),
+                (355, 228, 42, 22, -125.0, 0.014, "wing"), (438, 222, 40, 20, 120.0, 0.014, "wing")]
+RIBBON_KNOT = (392, 182, 10, 10, 0.0, 0.0, "gloss")
+# 끈: (너비 px, [(px, py, 머리에서 뜬 거리 m)])
+RIBBON_TAILS = [(20, [(388, 192, 0.008), (386, 260, 0.006), (388, 340, 0.008), (392, 440, 0.012)]),
+                (16, [(398, 192, 0.010), (430, 250, 0.012), (465, 320, 0.010), (497, 388, 0.014)])]
+# 땋은 옆머리(구슬): (px, py, 반길이, 반폭, 각도)
+BRAID_BEADS = [(300, 177, 14, 9, 60.0), (322, 171, 14, 9, 120.0), (344, 172, 14, 9, 60.0), (366, 176, 13, 9, 120.0)]
+RIBBON_OFF = 0.004                      # 리본이 머리카락 겉면에서 뜬 거리(m)
+RIBBON_THICK = 0.008                    # 고리의 볼록한 두께(m)
+TAIL_THICK = 0.003
+TRACE_EPS = 0.7                         # 귀 윤곽 단순화(px)
 
 # ---- 아틀라스 배치
 AT = 2048
 SSAA = 2
-FRONT_TOP = -90            # 정면 머리카락 면은 그림 위쪽(잘린 정수리)으로 이만큼 더 둔다
 FACE_PAGE = dict(x0=100.0, y0=50.0, scale=2.4, ax=860, ay=1010)
 EYE_PAGE = {"standin_eye_r": (1480, 1010), "standin_eye_l": (1680, 1010)}
 EYE_PAGE_SCALE = 2.0
 SWATCH = {"skin": (1260, 1620), "mouth": (1320, 1620), "tongue": (1380, 1620), "deep": (1260, 1680),
-          "ink": (1320, 1680), "shade": (1380, 1680)}
+          "ink": (1320, 1680), "shade": (1380, 1680), "light": (1260, 1740), "ribbon": (1320, 1740),
+          "gloss": (1380, 1740), "wing": (1260, 1800), "teeth": (1320, 1800)}
+UNDER = dict(inset=0.018, z=[ZS + z for z in (0.150, 0.100, 0.050, 0.000, -0.050, -0.100, -0.160, -0.220, -0.300,
+                                               -0.372)],
+             span=(12.0, 168.0), seg=12)   # 속머리(목덜미 가림막). 귀 뒤(12도)부터 둘러 귀가 옆에서 보이게 한다
 
 
 # ================================================================== 도우미
@@ -199,15 +211,11 @@ class Page:
         return auv(self.at[0] + (px - x0) * self.scale, self.at[1] + (py - y0) * self.scale)
 
 
-PAGES = {
-    "side": Page("side", (0, 0, 619, 561), 1.6, (0, 0)),
-    "back": Page("back", (0, 0, 561, 666), 1.5, (1000, 0)),
-    "front": Page("front", (0, FRONT_TOP, 422, 354), 2.0, (0, 1010)),
-    "ribbon_side": Page("side", RIBBON_BOX_SIDE, 1.6, (1650, 1140)),
-    "ribbon_back_l": Page("back", RIBBON_BOX_BACK_L, 1.4, (860, 1600)),
-    "ribbon_back_r": Page("back", RIBBON_BOX_BACK_R, 1.4, (1040, 1600)),
-    "ear": Page("side", (278, 272, 338, 378), 2.0, (1480, 1140)),
-}
+PAGES = {"ear": Page("side", (278, 272, 338, 378), 2.0, (1480, 1140))}
+
+
+def strand_uv(var, u, v):
+    return auv(var * STRAND_BW + 4 + min(1.0, max(0.0, u)) * (STRAND_BW - 8), 4 + min(1.0, max(0.0, v)) * (STRAND_BH - 8))
 
 
 class Mesh:
@@ -298,16 +306,22 @@ class Hull:
         return cx + rx * math.sqrt(max(0.05, 1 - s * s))
 
 
-def page_for(n, front_ok=True):
-    if front_ok and n[1] < -0.55:
+def page_for(n):
+    # 옆 그림은 +X 쪽만 그린 것이다. 옆 카메라가 못 보는 -X 쪽 면은 정면·뒤 그림을 넓게 쓴다.
+    lim_f, lim_b = (PAGE_FRONT_NY, PAGE_BACK_NY) if n[0] >= 0 else (-PAGE_FAR_NY, PAGE_FAR_NY)
+    if n[1] < lim_f:
         return "front"
-    if n[1] > 0.60:
+    if n[1] > lim_b:
         return "back"
     return "side"
 
 
-def hair_face(spec, m, pts, center):
-    """겉면 한 장: 바깥을 보게 돌리고, 법선이 향하는 각도의 면에 투영한다."""
+def hair_face(spec, m, pts, center, z_cap=None):
+    """겉면 한 장: 바깥을 보게 돌리고, 법선이 향하는 각도의 면에 투영한다.
+    그림 위로 잘려 나간 정수리(z_cap 위)는 잰 것이 없으므로 밝은 머리색 한 가지로 둔다."""
+    if z_cap is not None and min(p[2] for p in pts) >= z_cap - 1e-6:
+        m.face(pts if np.cross(pts[1] - pts[0], pts[2] - pts[0])[2] > 0 else pts[::-1], [swatch_uv("light")] * len(pts))
+        return
     a, b, c = pts[0], pts[1], pts[2]
     n = np.cross(b - a, c - a)
     if len(pts) == 4 and np.linalg.norm(n) < 1e-12:
@@ -319,11 +333,14 @@ def hair_face(spec, m, pts, center):
         pts, n = pts[::-1], -n
     ln = np.linalg.norm(n)
     n = n / ln if ln > 0 else np.array([1.0, 0, 0])
+    if n[2] > UP_PLAIN:          # 거의 위를 보는 면: 어느 각도의 그림에도 제대로 찍히지 않아 줄무늬로 번진다
+        m.face(pts, [swatch_uv("light")] * len(pts))
+        return
     pg = PAGES[page_for(n)]
     m.face(pts, [pg.uv(*w2p(spec, pg.view, p)) for p in pts])
 
 
-def build_strip(spec, m, hull, th_a, th_b, z_end, taper, tipf, bang, mirror, nu=4):
+def build_strip(spec, m, hull, th_a, th_b, z_end, taper, tipf, bang, mirror, nu=3):
     zs = [z for z in RING_Z if z > z_end + taper * 1.08] + [z_end + taper * f for f in (1.0, 0.6, 0.25)]
     tt = th_a + tipf * (th_b - th_a)
     deep = swatch_uv("deep")
@@ -345,15 +362,28 @@ def build_strip(spec, m, hull, th_a, th_b, z_end, taper, tipf, bang, mirror, nu=
     apex = np.array([hull.radii(hull.z0, bang)[0], CY, Z_TOP])
     tip = hull.point(tt, z_end, bang, 0.0, mirror)
     for j in range(nu):
-        hair_face(spec, m, [apex, outer[0][j], outer[0][j + 1]], center)
+        hair_face(spec, m, [apex, outer[0][j], outer[0][j + 1]], center, hull.z0)
     for r in range(len(zs) - 1):
         for j in range(nu):
-            hair_face(spec, m, [outer[r][j], outer[r][j + 1], outer[r + 1][j + 1], outer[r + 1][j]], center)
+            hair_face(spec, m, [outer[r][j], outer[r][j + 1], outer[r + 1][j + 1], outer[r + 1][j]], center, hull.z0)
             q = [inner[r][j], inner[r + 1][j], inner[r + 1][j + 1], inner[r][j + 1]]
             m.face(q, [deep] * 4)
     for j in range(nu):
         hair_face(spec, m, [outer[-1][j], outer[-1][j + 1], tip], center)
         m.face([inner[-1][j + 1], inner[-1][j], tip], [deep] * 3)
+
+
+def build_under(m, hull):
+    """속머리: 통 안쪽에 한 겹 더 둔 어두운 면. 귀 뒤·목 옆 틈으로 반대편이 비쳐 보이지 않게 한다."""
+    u = UNDER
+    deep = swatch_uv("deep")
+    rows = []
+    for z in u["z"]:
+        a, b = u["wide"] if z >= u["narrow_below"] else u["narrow"]
+        rows.append([hull.point(a + (b - a) * i / u["seg"], z, False, u["inset"]) for i in range(u["seg"] + 1)])
+    for r0, r1 in zip(rows[:-1], rows[1:]):
+        for i in range(u["seg"]):
+            m.face([r0[i], r0[i + 1], r1[i + 1], r1[i]], [deep] * 4)
 
 
 def build_fly(spec, m, view, depth, pts):
@@ -369,6 +399,7 @@ def build_fly(spec, m, view, depth, pts):
         nx, ny = -t[1] * w / 2, t[0] * w / 2
         c = p2w(spec, view, px, py, depth)
         hw = np.linalg.norm(p2w(spec, view, px + nx, py + ny, depth) - c)
+        hw *= FLY_FLAT                                   # 납작한 단면: 다른 각도에서 굵은 세로 막대로 보이지 않게
         rings.append([p2w(spec, view, px - nx, py - ny, depth), c - f * hw, p2w(spec, view, px + nx, py + ny, depth),
                       c + f * hw])
     for r0, r1 in zip(rings[:-1], rings[1:]):
@@ -388,7 +419,7 @@ def poly_mask(shape, polys):
 
 def top_components(mask, n, min_area):
     from scipy import ndimage as ndi
-    lab, k = ndi.label(mask)
+    lab, k = ndi.label(mask, structure=np.ones((3, 3)))     # 대각선으로 닿은 것도 한 덩어리
     if k == 0:
         return []
     sizes = ndi.sum(mask, lab, np.arange(1, k + 1))
@@ -401,7 +432,7 @@ def ribbon_blob(ink, box):
     x0, y0, x1, y1 = box
     m = np.zeros(ink.shape, bool)
     m[y0:y1, x0:x1] = ink[y0:y1, x0:x1]
-    m = ndi.binary_closing(m, iterations=2)
+    m = ndi.binary_closing(m, iterations=1)
     comps = top_components(m, 1, 100)
     return ndi.binary_fill_holes(comps[0]) if comps else m
 
@@ -442,7 +473,9 @@ def measure(spec):
         if extra is not None:
             ok &= ~extra
         n = ZONES[v]
-        zones[v] = [ok & (frac >= k / n) & (frac < (k + 1) / n) for k in range(n)]
+        # 양 끝 띠는 표의 끝보다 ZONE_MARGIN 만큼 바깥까지(외곽 먹선이 표의 끝에 걸쳐 있다)
+        zones[v] = [ok & (frac >= (k / n if k else -ZONE_MARGIN)) & (frac < ((k + 1) / n if k < n - 1 else 1 + ZONE_MARGIN))
+                    for k in range(n)]
     M["zones"] = zones
     return M
 
@@ -567,7 +600,7 @@ def draw_atlas(M):
     put("ear", paint_ear_page(M))
     im.paste(draw_face_page(), (FACE_PAGE["ax"], FACE_PAGE["ay"]))
     for name, col in (("skin", C_SKIN), ("mouth", C_MOUTH_DARK), ("tongue", C_TONGUE), ("deep", C_HAIR_DEEP),
-                      ("ink", C_HAIR_INK["side"]), ("shade", C_SKIN_SHADE)):
+                      ("ink", C_HAIR_INK["side"]), ("shade", C_SKIN_SHADE), ("light", C_HAIR_LIGHT["side"])):
         x, y = SWATCH[name]
         d.rectangle([x, y, x + 40, y + 40], fill=col)
     # 임시 눈: 반쯤 감긴 눈(눈동자 위 1/3 이 눈꺼풀 그늘에 가린다)
@@ -742,7 +775,7 @@ def build_mouth_inner(spec, mat):
         for a in np.linspace(0, 2 * math.pi, 16, endpoint=False):
             px, py = cx + rx * math.cos(a), cy + ry * math.sin(a)
             ring.append(len(verts))
-            verts.append(fw(spec, px, py, face_depth(cx, cy) + back + 0.0015)); uvs.append(uv)
+            verts.append(fw(spec, px, py, max(face_depth(px, py), face_depth(cx, cy)) + back + 0.0015)); uvs.append(uv)
         for k in range(16):
             faces.append((c, ring[(k + 1) % 16], ring[k]))
 
@@ -808,11 +841,11 @@ def build_ribbon_plate(spec, m, M, name, to_world, normal):
         m.face([front[i], front[j], back[j], back[i]], [uv[i], uv[j], uv[j], uv[i]])
 
 
-def build_ribbons(spec, m, M):
+def build_ribbons(spec, m, M, hull):
     for sx in (1.0, -1.0):
         def side_world(px, py, sx=sx):
             p = p2w(spec, "side", px, py)
-            return np.array([sx * RIBBON_SIDE_X, p[1], p[2]])
+            return np.array([sx * max(RIBBON_SIDE_X, hull.side_x(p[1], p[2]) + 0.0025), p[1], p[2]])
         build_ribbon_plate(spec, m, M, "ribbon_side", side_world, np.array([sx, 0.0, 0.0]))
     for name in ("ribbon_back_l", "ribbon_back_r"):
         def back_world(px, py):
@@ -840,7 +873,7 @@ def build(spec):
     a0, a1 = -180.0 - LOCK_EDGE_DEG, LOCK_EDGE_DEG
     for k in range(nb):
         z_end = p2w(spec, "front", 0, BANG_END_PY[k])[2]
-        build_strip(spec, front, hull, a0 + (a1 - a0) * k / nb, a0 + (a1 - a0) * (k + 1) / nb, z_end, 0.035,
+        build_strip(spec, front, hull, a0 + (a1 - a0) * k / nb, a0 + (a1 - a0) * (k + 1) / nb, z_end, 0.028,
                     BANG_TIP[k], True, False)
     for _, ta, tb, z_end, taper, tipf in SIDE_STRIPS:
         build_strip(spec, side_l, hull, ta, tb, z_end, taper, tipf, False, False)
@@ -854,7 +887,8 @@ def build(spec):
         build_fly(spec, front if pts[0][0] < 200 else back, "side", depth, pts)
     for depth, pts in FLY_BACK:
         build_fly(spec, back, "back", depth, pts)
-    build_ribbons(spec, ribbon, M)
+    build_ribbons(spec, ribbon, M, hull)
+    build_under(back, hull)
 
     make_object("head_hair_front", front, mat)
     make_object("head_hair_back", back, mat)

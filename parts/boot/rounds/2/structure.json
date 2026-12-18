@@ -37,8 +37,8 @@
     "boot_mat"
    ],
    "shape_keys": [],
-   "depth_min_m": -0.01756,
-   "depth_max_m": 0.02718
+   "depth_min_m": -0.01709,
+   "depth_max_m": 0.02726
   },
   {
    "name": "boot_ribbon",
@@ -70,7 +70,7 @@
     "boot_mat"
    ],
    "shape_keys": [],
-   "depth_min_m": -0.03791,
+   "depth_min_m": -0.03762,
    "depth_max_m": 0.09372
   }
  ]

@@ -42,7 +42,7 @@
   .shots figcaption { font-size:12px; color:var(--sub); margin-top:4px; }
   ul.find { margin:6px 0 0; padding-left:18px; font-size:13px; }
   a { color:var(--acc); }
-  video#cam { width:120px; border-radius:8px; transform:scaleX(-1); display:none; margin-top:8px; }
+  video#cam { width:200px; border-radius:8px; transform:scaleX(-1); display:none; margin-top:8px; }
 </style>
 <script type="importmap">
 { "imports": {
@@ -277,7 +277,7 @@ $('#btnAuto').onclick = e => { auto = !auto; e.target.classList.toggle('on', aut
 $('#btnReset').onclick = () => { setState(0, 0, 0); for (const n of morphNames) { state.morph[n] = 0; setters[n] && setters[n](0); } apply(); home(); };
 
 // ---------- 웹캠 추적 (얼굴 표정 값을 눈에 연결) ----------
-let face = null, camOn = false;
+let face = null, camOn = false, faceSeen = null;
 $('#btnCam').onclick = async e => {
   const note = $('#camNote'), video = $('#cam');
   if (camOn) { camOn = false; e.target.classList.remove('on'); video.srcObject?.getTracks().forEach(t => t.stop()); video.style.display = 'none'; return; }
@@ -290,17 +290,31 @@ $('#btnCam').onclick = async e => {
         baseOptions: { modelAssetPath: 'https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task' },
         runningMode: 'VIDEO', numFaces: 1, outputFaceBlendshapes: true });
     }
-    video.srcObject = await navigator.mediaDevices.getUserMedia({ video: { width: 640, height: 480 } });
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw Object.assign(new Error('이 브라우저는 카메라를 쓸 수 없습니다(크롬이나 엣지 최신 버전으로 열어 주세요)'), { name: 'NoMediaDevices' });
+    note.style.color = ''; note.textContent = '카메라 권한을 기다리는 중… 브라우저가 묻는 창에서 "허용"을 눌러 주세요.';
+    video.srcObject = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' } });
     await video.play(); video.style.display = 'block';
     camOn = true; auto = false; $('#btnAuto').classList.remove('on'); e.target.classList.add('on');
-    note.textContent = '눈을 깜빡이거나 좌우를 보면 모델 눈이 따라 움직입니다. 영상은 이 기기 밖으로 나가지 않습니다.';
-  } catch (err) { note.textContent = '웹캠을 쓸 수 없습니다: ' + err.message; }
+    note.textContent = '카메라 연결됨. 얼굴을 찾는 중…';
+  } catch (err) {
+    const why = { NotAllowedError: '카메라 권한이 막혀 있습니다. 주소창 왼쪽의 자물쇠(또는 카메라) 아이콘을 눌러 카메라를 "허용"으로 바꾸고 새로고침해 주세요. 윈도우라면 설정 → 개인 정보 → 카메라에서 브라우저 접근도 켜져 있어야 합니다.',
+      NotFoundError: '이 기기에서 카메라를 찾지 못했습니다. 노트북 카메라 덮개나 카메라 끄기 키(F8·F10 등)를 확인해 주세요.',
+      NotReadableError: '카메라를 다른 프로그램(줌, 디스코드, 카메라 앱 등)이 쓰고 있습니다. 그 프로그램을 닫고 다시 눌러 주세요.',
+      OverconstrainedError: '카메라가 요청한 화질을 지원하지 않습니다.' }[err.name];
+    note.textContent = (why || '추적을 시작하지 못했습니다.') + ' [' + err.name + ': ' + err.message + ']';
+    note.style.color = 'var(--warn)';
+  }
 };
 function track(now) {
   const video = $('#cam');
   if (!camOn || !face || video.readyState < 2) return;
   const res = face.detectForVideo(video, now);
   const cats = res.faceBlendshapes && res.faceBlendshapes[0] && res.faceBlendshapes[0].categories;
+  if (!!cats !== faceSeen) {
+    faceSeen = !!cats;
+    $('#camNote').textContent = faceSeen ? '카메라 연결됨 · 얼굴 인식됨. 눈을 깜빡이거나 좌우를 보면 모델 눈이 따라 움직입니다. 영상은 이 기기 밖으로 나가지 않습니다.'
+                                         : '카메라 연결됨 · 얼굴이 안 보입니다. 화면 정면에서 얼굴 전체가 밝게 보이도록 해 주세요.';
+  }
   if (!cats) return;
   const v = {}; for (const c of cats) v[c.categoryName] = c.score;
   const blink = Math.min(1, Math.max(0, ((v.eyeBlinkLeft + v.eyeBlinkRight) / 2 - 0.15) / 0.55));

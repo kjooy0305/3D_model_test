@@ -1,6 +1,6 @@
 {
  "part": "outfit",
- "tris_part": 9968,
+ "tris_part": 10356,
  "tris_standin": 0,
  "tri_budget": 11500,
  "materials": [
@@ -19,7 +19,7 @@
  "objects": [
   {
    "name": "outfit_cape",
-   "tris": 932,
+   "tris": 938,
    "parent": null,
    "materials": [
     "outfit_mat"
@@ -41,7 +41,7 @@
   },
   {
    "name": "outfit_hem",
-   "tris": 1726,
+   "tris": 1906,
    "parent": null,
    "materials": [
     "outfit_mat"
@@ -63,7 +63,7 @@
   },
   {
    "name": "outfit_robe",
-   "tris": 2082,
+   "tris": 2130,
    "parent": null,
    "materials": [
     "outfit_mat"
@@ -74,7 +74,7 @@
   },
   {
    "name": "outfit_skirt",
-   "tris": 730,
+   "tris": 752,
    "parent": null,
    "materials": [
     "outfit_mat"
@@ -85,7 +85,7 @@
   },
   {
    "name": "outfit_sleeve_l",
-   "tris": 594,
+   "tris": 630,
    "parent": null,
    "materials": [
     "outfit_mat"
@@ -96,7 +96,7 @@
   },
   {
    "name": "outfit_sleeve_r",
-   "tris": 668,
+   "tris": 728,
    "parent": null,
    "materials": [
     "outfit_mat"
@@ -107,7 +107,7 @@
   },
   {
    "name": "outfit_straps",
-   "tris": 1674,
+   "tris": 1710,
    "parent": null,
    "materials": [
     "outfit_mat"
