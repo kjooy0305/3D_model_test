@@ -295,13 +295,12 @@ HOOD_BUMP = (335, 150, 125, 100, 0.035)   # 뒷면 후드의 볼록함: 뒷면 �
 OFF_CAPE, OFF_HARNESS, OFF_STRAPS = 0.002, 0.0035, 0.005   # 몸판 위로 띄우는 거리(m)
 PANEL_HOLE_MIN = 150               # 천 조각 윤곽에 남기는 구멍의 최소 넓이(px). 더 작은 얼룩은 STAINS 타원으로 그린다
 BACK_EXT_SKIP, BACK_EXT_INK = 7, 2.5   # 뒤판을 넓힐 때 건너뛰는 외곽 먹선 폭과 새로 긋는 먹선 굵기(px)
-# 옆으로 돌아가는 가파른 면: 정면 투영 그림이 가로로 늘어지지 않게 단색 칸(팔레트)을 찍는다
-STEEP_SLOPE = 1.5                  # 칸 안의 깊이 변화 / 칸 폭 이 이 값을 넘으면 가파른 면
-PALETTE = {"cloth": ((2, 2, 18, 30), COL_CLOTH), "dark": ((20, 2, 36, 30), (0.27, 0.245, 0.27)),
-           "wine": ((38, 2, 54, 30), COL_WINE)}   # 정면 타일의 빈 구석(정면 픽셀 x0, y0, x1, y1)과 색
 # 팔 들기 시험용 쉐이프키(sleeve_lift): 어깨 솔기 위 끝(정면 픽셀)을 축으로 소매를 든다. 솔기에서 BEND_PX 에 걸쳐 접힌다
 SHOULDER_PIVOT = {"sleeve_r": (215, 290), "sleeve_l": (520, 300)}
 LIFT_DEG, BEND_PX = 25.0, 60
+TUBE_POW = 0.75                    # 통 단면: sin(pi/2*s)^TUBE_POW. 타원(옆면이 수직)보다 가장자리가 덜 가팔라 정면 그림이 옆면에서 덜 늘어진다
+TIP_SLOPE = 0.5                    # 소매 끝점에서 통이 두꺼워지는 기울기(깊이/거리)
+MIN_HALF_GAP = 0.0004              # 앞판·뒤판이 두께 0 인 곳에서도 이만큼씩은 떨어져 있게(겹침 깜빡임 방지, 합 0.8mm)
 FIG_OPEN_R = 3                     # 실루엣에서 이 반지름보다 가는 잡티(핀 자국 등)는 뺀다
 
 
@@ -585,7 +584,7 @@ def _tube(mask, t_max, m_per_px):
     rim = np.minimum(RIM_PX, 0.3 * hw)
     s = np.clip((e - rim) / np.maximum(hw - rim, 1.0), 0, 1)
     prof = np.where(e <= 0, 0.0, np.where(e < rim, RIM_DEPTH * e / rim,
-                                           RIM_DEPTH + (1 - RIM_DEPTH) * np.sqrt(1 - (1 - s) ** 2)))
+                                           RIM_DEPTH + (1 - RIM_DEPTH) * np.sin(np.pi / 2 * s) ** TUBE_POW))
     t = np.minimum(t_max, 0.45 * 2 * hw * m_per_px)
     out[y0:y1 + 1] = prof * t
     return out
@@ -603,28 +602,27 @@ def depth_field(spec, ms):
     taper = np.clip(ndi.distance_transform_edt(~body) / SLEEVE_TAPER_PX, SLEEVE_TAPER_MIN, 1.0)
     d_sl = _tube((fig & sl).T, T_SLEEVE, m).T * taper
     d_sr = _tube((fig & sr).T, T_SLEEVE, m).T * taper
+    # 소매 끝: 끝점에서 TIP_SLOPE 기울기로만 두꺼워지게 한다(끝의 판 한 칸이 비스듬히 보면 떨어진 조각처럼 보였다)
+    x = np.arange(w)[None, :]
+    vf, vb = partlib.get_view(spec, "front"), partlib.get_view(spec, "back")
+    lo = vf["origin_px"][0] - (vb["ref_size"][0] - vb["origin_px"][0])
+    hi = vf["origin_px"][0] + vb["origin_px"][0]
+    for msk, d in ((fig & sl, d_sl), (fig & sr, d_sr)):
+        xs = np.nonzero(msk.any(0))[0]
+        tip = xs[-1] if xs.mean() > w / 2 else xs[0]
+        # 뒷면 그림은 정면보다 좁아(695 < 769px) 뒤판이 정면 x = lo~hi 밖에는 없다. 거기서 두께가 0 이 되게 한다
+        tip = min(max(tip, lo + 2), hi - 2)
+        np.minimum(d, TIP_SLOPE * np.abs(x - tip) * m, out=d)
     return ndi.gaussian_filter(np.maximum(d_body, np.maximum(d_sl, d_sr)), 3.0)
 
 
-def _sheet(spec, name, cells, step, depth_fn, u_off, obj_verts, obj_faces, obj_uvs, pal=None):
-    """cells: 격자 칸 (i, j) 불리언 배열. 그 칸들로 한 각도의 판을 만든다.
-    pal(px, py) 가 팔레트 UV 를 주면, 가파른 칸(옆면)은 정면 투영 대신 그 단색 칸을 찍는다."""
+def _sheet(spec, name, cells, step, depth_fn, u_off, obj_verts, obj_faces, obj_uvs):
+    """cells: 격자 칸 (i, j) 불리언 배열. 그 칸들로 한 각도의 판을 만든다."""
     v = partlib.get_view(spec, name)
     w, h = v["ref_size"]
     index = {}
     for j, i in zip(*np.nonzero(cells)):
         quad = []
-        if pal is not None:
-            corners = [(a * step, b * step) for (a, b) in ((i, j), (i + 1, j), (i + 1, j + 1), (i, j + 1))]
-            ds = [depth_fn(px, py) for px, py in corners]
-            uv = pal((i + 0.5) * step, (j + 0.5) * step) if (max(ds) - min(ds)) / (step * v["m_per_px"]) > STEEP_SLOPE else None
-            if uv is not None:
-                for (px, py), dd in zip(corners, ds):
-                    quad.append(len(obj_verts))
-                    obj_verts.append(partlib.px_to_world(spec, px, py, -dd, name))
-                    obj_uvs.append(uv)
-                obj_faces.append(quad if name == "front" else quad[::-1])
-                continue
         for (a, b) in ((i, j), (i + 1, j), (i + 1, j + 1), (i, j + 1)):
             if (a, b) not in index:
                 px, py = a * step, b * step
@@ -660,11 +658,6 @@ def build(spec):
         tiles[name] = paint(spec, name, ms)
         geo[name] = ms
     cross_trim(spec, tiles)
-    wf, hf = geo["front"]["w"], geo["front"]["h"]
-    pal_uv = {}
-    for key, ((x0, y0, x1, y1), col) in PALETTE.items():   # 팔레트 칸을 정면 타일의 빈 구석에 그린다
-        tiles["front"][int(y0 * TILE_H / hf):int(y1 * TILE_H / hf), int(x0 * TILE_W / wf):int(x1 * TILE_W / wf)] = _rgb255(col) + (255,)
-        pal_uv[key] = (0.5 * (x0 + x1) / 2 / wf, 1 - (y0 + y1) / 2 / hf)
     atlas = np.concatenate([tiles["front"], tiles["back"]], axis=1)
     img = partlib.image_from_array(spec["part"], "outfit_atlas", atlas)
     mat = partlib.flat_material("outfit_mat", image=img, use_alpha=True)
@@ -697,23 +690,7 @@ def build(spec):
                 fy = vf["origin_px"][1] + (py - vb["origin_px"][1])
                 cx, cy, rx, ry, bh = HOOD_BUMP
                 bump = bh * max(0.0, 1 - ((px - cx) / rx) ** 2 - ((py - cy) / ry) ** 2) ** 0.5
-            return float(field[int(min(max(fy, 0), fh - 1)), int(min(max(fx, 0), fw - 1))]) + bump
-
-        tile = tiles[name]
-        tsx, tsy = TILE_W / w, TILE_H / h
-
-        def pal(px, py, tile=tile, tsx=tsx, tsy=tsy, r=STEP_CLOTH // 2):
-            """그 칸의 그림이 대체로 무슨 색인지 보고 팔레트 칸을 고른다. 절반 넘게 투명하면(찢어진 가장자리) 그대로 둔다."""
-            blk = tile[int(max(py - r, 0) * tsy):int((py + r) * tsy), int(max(px - r, 0) * tsx):int((px + r) * tsx)]
-            if blk.size == 0:
-                return None
-            op = blk[..., 3] > 127
-            if op.mean() < 0.95:
-                return None
-            c = blk[op][:, :3].mean(0) / 255
-            if c[0] > 1.5 * c[1] and c[0] > 0.25:
-                return pal_uv["wine"]
-            return pal_uv["cloth"] if partlib.luminance(c) > 0.55 else pal_uv["dark"]
+            return float(field[int(min(max(fy, 0), fh - 1)), int(min(max(fx, 0), fw - 1))]) + bump + MIN_HALF_GAP
 
         s = STEP_CLOTH
         act = _cells(figd, s)
@@ -730,10 +707,10 @@ def build(spec):
         # 케이프가 완전히 덮는 칸에는 로브를 두지 않는다(케이프 가장자리 한 칸은 겹쳐 둔다)
         hidden = ndi.binary_erosion(c_cape, np.ones((3, 3), bool))
         c_robe = c_body & ~c_under & ~c_lining & ~hidden & ~c_hood
-        _sheet(spec, name, act & c_sl, s, base, u_off, *data["sleeve_l"], pal=pal)
-        _sheet(spec, name, act & c_sr, s, base, u_off, *data["sleeve_r"], pal=pal)
-        _sheet(spec, name, c_robe & ~low, s, base, u_off, *data["robe"], pal=pal)
-        _sheet(spec, name, c_robe & low, s, base, u_off, *data["hem"], pal=pal)
+        _sheet(spec, name, act & c_sl, s, base, u_off, *data["sleeve_l"])
+        _sheet(spec, name, act & c_sr, s, base, u_off, *data["sleeve_r"])
+        _sheet(spec, name, c_robe & ~low, s, base, u_off, *data["robe"])
+        _sheet(spec, name, c_robe & low, s, base, u_off, *data["hem"])
         # 열린 앞자락 사이로 보이는 로브 뒤판 안쪽(정면 그림의 안감 자리): 몸 뒤쪽 깊이에 둔다
         _sheet(spec, name, act & c_lining, s, lambda px, py: -LINING_BACK * base(px, py), u_off, *data["hem"])
         # 이너·스커트: 로브 앞자락보다 GAP_INNER 물러난 속 통. 로브 밑으로 한 칸 들어가 있다
@@ -763,17 +740,20 @@ def build(spec):
     for n in names:
         verts, faces, uvs = data[n]
         objs[n] = partlib.new_mesh_object("outfit_" + n, verts, faces, mat, uvs)
-    # 팔 들기 시험용 쉐이프키: 솔기(가중치 0)는 몸판에 붙어 있고 그 바깥 BEND_PX 구간이 접힌다
+    # 팔 들기 시험용 쉐이프키: 몸판과 맞닿은 선(가중치 0)은 붙어 있고, 거기서 BEND_PX 에 걸쳐 접힌다
+    gf = geo["front"]
+    body = gf["fig"] & ~_poly_mask(REGION_FRONT["sleeve_l"] + REGION_FRONT["sleeve_r"], gf["w"], gf["h"])
+    dist = ndi.distance_transform_edt(~body)
     for n, (ppx, ppy) in SHOULDER_PIVOT.items():
         ob = objs[n]
         x0, _, z0 = partlib.px_to_world(spec, ppx, ppy, 0.0, "front")
         sgn = 1.0 if x0 > 0 else -1.0
-        bend = partlib.px_len(spec, BEND_PX)
         ob.shape_key_add(name="Basis")
         key = ob.shape_key_add(name="sleeve_lift")
         key.value = 0.0
         for i, vert in enumerate(ob.data.vertices):
-            t = min(max(sgn * (vert.co.x - x0) / bend, 0.0), 1.0)
+            px, py = partlib.world_to_px(spec, vert.co.x, vert.co.y, vert.co.z, "front")
+            t = min(dist[int(min(max(py, 0), gf["h"] - 1)), int(min(max(px, 0), gf["w"] - 1))] / BEND_PX, 1.0)
             a = sgn * np.radians(LIFT_DEG) * t * t * (3 - 2 * t)
             dx, dz = vert.co.x - x0, vert.co.z - z0
             key.data[i].co = (x0 + dx * np.cos(a) - dz * np.sin(a), vert.co.y, z0 + dx * np.sin(a) + dz * np.cos(a))

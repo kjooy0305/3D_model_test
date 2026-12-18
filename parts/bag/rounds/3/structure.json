@@ -1,6 +1,6 @@
 {
  "part": "bag",
- "tris_part": 1930,
+ "tris_part": 1892,
  "tris_standin": 0,
  "tri_budget": 2000,
  "materials": [
@@ -19,7 +19,7 @@
  "objects": [
   {
    "name": "bag_body",
-   "tris": 556,
+   "tris": 518,
    "parent": null,
    "materials": [
     "bag_mat"

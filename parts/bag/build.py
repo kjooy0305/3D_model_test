@@ -31,11 +31,11 @@ BOT_L, BOT_R = 553.0, 602.0
 # 아랫변: 뒤쪽 모서리는 옆 그림의 높이(sy 534 = fy 553), 앞쪽 모서리는 앞 그림에서 잰 곡선(fx, fy).
 BOT_BACK = 553.0
 BOT_FRONT = [(62, 553), (80, 560), (140, 576), (200, 584), (260, 593), (320, 600), (400, 602), (455, 600), (485, 596)]
-# 바닥면이 앞 모서리에서 뒤로 가며 뒤쪽 높이로 돌아가는 곡선: (깊이 비율 0=앞 1=뒤, 앞 그림 높이를 따르는 몫).
-# 3회차: 얇은 판 자락(두께 6px)을 없애고 바닥 자체가 앞쪽에서 둥글게 처지게 했다(옆에서 가시, 뒤에서 따로 달린 판으로 보였다).
-BOT_SAG = [(0.0, 1.0), (0.15, 0.2), (0.30, 0.0), (1.0, 0.0)]
-BOT_FLAT_FROM = 0.30     # 이 깊이 비율부터 뒤는 평평한 바닥(옆 그림의 아랫변 높이)
-SIDE_DZ = (-0.7,)        # 고리 옆 변의 중간 점(깊이 비율 0.15 = BOT_SAG 의 꺾이는 자리)
+# 바닥면: 앞 모서리는 앞 그림의 아랫변 높이, 뒤 모서리는 옆 그림의 아랫변 높이. 그 사이를 잇는 곡선
+# (깊이 비율 0=앞 1=뒤, 앞 그림 높이를 따르는 몫). 3회차: 얇은 판 자락(두께 6px)을 없애고 바닥면 전체를 앞으로 처지게 했다
+# (자락은 옆에서 가시, 뒤에서 따로 달린 판으로 보였다. 도구 점수는 0.7점 낮지만 어느 각도에서나 한 덩어리로 보인다).
+BOT_SAG = [(0.0, 1.0), (0.5, 0.15), (1.0, 0.0)]
+SIDE_DZ = (0.0,)         # 고리 옆 변의 중간 점(깊이 비율 0.5 = BOT_SAG 의 꺾이는 자리)
 # t(0=윗변, 1=아랫변) 별 앞 그림 좌우 끝 fx
 BODY_X = [(0.00, 115, 478), (0.03, 86, 500), (0.08, 70, 508), (0.20, 62, 513), (0.40, 57, 512),
           (0.60, 49, 508), (0.80, 43, 507), (0.93, 43, 507), (0.98, 50, 500), (1.00, 62, 485)]
@@ -164,7 +164,8 @@ CHAIN_R_MARKS = [((485, 493, 494, 528), (195, 183, 181)), ((489, 536, 492, 575),
 CHARM_L = dict(pivot=(40, 425), rows=(562, 697), win=(0, 64),
                ys=[562, 570, 578, 582, 587, 593, 600, 605, 609, 612, 618, 630, 645, 660, 675, 688, 697])   # 폭을 재는 높이(머리의 네 잎이 살도록 촘촘히)
 CHARM_R = dict(pivot=(496, 468), chain_to=(490, 577), chain_w=9.0, rows=(590, 692), win=(468, 508),
-               side_rows=(541, 658), side_win=(138, 184), model=(575, 684))
+               side_rows=(541, 658), side_win=(138, 184), model=(575, 684),
+               side_ys=[541, 546, 553, 560, 565, 571, 577, 584, 592, 604, 620, 636, 650, 658])   # 옆 그림에서 폭을 재는 높이(날개가 살도록)
 CHARM_LEVELS = 14
 CHARM_L_HALF = 2.5      # 왼쪽 참의 앞뒤 반 두께(px). 납작한 쇠 장식이라 얇게(2회차는 폭의 18% 라 옆에서 육각 덩어리로 보였다)
 
@@ -294,12 +295,12 @@ SIDE_CHAIN_LINKS = [(161, 506, 5.0, 6.5), (161, 521, 5.0, 6.5), (161, 536, 5.0, 
 CHAIN_R_DEPTH = [(468, 3.0), (515, 3.0), (520, 7.0), (562, 7.0), (567, 3.0), (577, 3.0)]
 # 옆에서 본 참(옆 그림 좌표. 그릴 때 모형 높이로 옮긴다): 날개 2개, 가운데 심, 날의 좌우 면, 위 고리
 SIDE_CHARM_ART = dict(
-    wings=[[(155, 546), (157, 549), (153, 556), (156, 562), (146, 563), (145, 560), (149, 552)],
-           [(169, 546), (173, 549), (176, 555), (178, 562), (169, 563), (171, 556), (168, 550)]],
-    core=(161.5, 576, 3.5, 15.0),
-    blade=[[(157, 601), (160, 604), (162, 612), (162, 636), (161, 648), (159, 640), (157.5, 620)],
-           [(166, 604), (169, 601), (169.5, 612), (167.5, 632), (165, 648), (165, 612)]],
-    ring=(163, 538, 5.0, 5.0), ring_hole=(163, 538, 2.5, 2.5))
+    shrink=3.5,                                           # 은색 면 = 바깥 윤곽에서 이만큼 줄인 것(먹선 굵기)
+    ink_lines=[([(163.5, 598), (163.5, 650)], 2.5),       # 날 가운데 능선
+               ([(146, 567), (157, 571)], 5.0), ([(180, 567), (168, 571)], 5.0),     # 날개 아랫변의 굵은 먹
+               ([(157, 547), (158, 574)], 3.0), ([(167, 547), (166, 574)], 3.0),     # 날개와 가운데 심 사이
+               ([(155, 584), (163, 598), (171, 584)], 3.0)],                         # 날 어깨
+    ring_hole=(163, 538, 2.5, 2.5))
 # 옆면 바탕의 세로 그라데이션, 덮개 앞 끝의 굵은 먹 띠 (sx, sy, 굵기)
 SIDE_BASE_GRAD = [(100, (104, 94, 98)), (300, (93, 83, 87)), (345, (99, 89, 92)), (480, (99, 88, 92)), (530, (85, 76, 80))]
 SIDE_BAND_L = [(60, 108, 12), (40, 125, 14), (33, 150, 14), (26, 200, 12), (17, 250, 9), (10, 300, 13), (8, 322, 4)]
@@ -505,9 +506,13 @@ def charm_profiles(spec):
     dy = partlib.get_view(spec, "front")["origin_px"][1] - partlib.get_view(spec, "side")["origin_px"][1]
     cl = row_extent(spec, "front", CHARM_L["rows"], CHARM_L["win"], n, CHARM_L["ys"])
     cl_y = [(y, CHARM_SX - CHARM_L_HALF, CHARM_SX + CHARM_L_HALF) for y, l, r in cl]
-    cr_f = row_extent(spec, "front", CHARM_R["rows"], CHARM_R["win"], n)
-    cr_s = row_extent(spec, "side", CHARM_R["side_rows"], CHARM_R["side_win"], n)
-    my = np.linspace(CHARM_R["model"][0], CHARM_R["model"][1], n)
+    sys_ = np.asarray(CHARM_R["side_ys"], float)
+    fr = (sys_ - CHARM_R["side_rows"][0]) / (CHARM_R["side_rows"][1] - CHARM_R["side_rows"][0])   # 높이 비율(앞·옆·모형 공통)
+    n = len(sys_)
+    cr_f = row_extent(spec, "front", CHARM_R["rows"], CHARM_R["win"], n,
+                      CHARM_R["rows"][0] + fr * (CHARM_R["rows"][1] - CHARM_R["rows"][0]))
+    cr_s = row_extent(spec, "side", CHARM_R["side_rows"], CHARM_R["side_win"], n, sys_)
+    my = CHARM_R["model"][0] + fr * (CHARM_R["model"][1] - CHARM_R["model"][0])
     cr = [(my[k], cr_f[k][1], cr_f[k][2]) for k in range(n)]
     cr_y = [(my[k], cr_s[k][1], cr_s[k][2]) for k in range(n)]
     cr_side = [(my[k] - dy, cr_s[k][1], cr_s[k][2]) for k in range(n)]
@@ -754,12 +759,11 @@ def paint_side(spec, prof):
     (a0, a1), (b0, b1) = CHARM_R["side_rows"], (CHARM_R["model"][0] - dy, CHARM_R["model"][1] - dy)
     mv = lambda y: b0 + (y - a0) * (b1 - b0) / (a1 - a0)            # 옆 그림 높이 -> 모형 높이
     art = SIDE_CHARM_ART
-    for pts in art["wings"] + art["blade"]:
-        cv.poly([(x, mv(y)) for x, y in pts], C_SIDE_WING)
-    cx, cy, rx, ry = art["core"]
-    cv.ellipse(cx, mv(cy), rx, ry, C_SIDE_WING)
-    cx, cy, rx, ry = art["ring"]
-    cv.ellipse(cx, mv(cy), rx, ry, C_SIDE_WING)
+    inner = profile_poly(prof["cr_side"], art["shrink"])
+    if len(inner) >= 3:
+        cv.poly(inner, C_SIDE_WING)
+    for pts, lw in art["ink_lines"]:
+        cv.line([(x, mv(y)) for x, y in pts], C_CHARM_INK, lw)
     cx, cy, rx, ry = art["ring_hole"]
     cv.ellipse(cx, mv(cy), rx, ry, C_CHARM_INK)
     return cv.array()
@@ -893,7 +897,7 @@ class Mesh:
         self.f.append((e, e + 2, e + 3, e + 1))
 
 
-def ring(geo, fy_l, fy_r, xl, xr, y0, y1, t=None, puff=0.0, flat=False):
+def ring(geo, fy_l, fy_r, xl, xr, y0, y1, t=None, puff=0.0):
     """모서리를 깎은 네모 고리 하나. t 를 주면(몸통) 아랫변을 앞쪽만 낮춘 높이로 계산한다.
     앞뒤 위치는 점마다 자기 높이에서 옆 그림 표(side_bounds)를 읽어 다시 맞춘다."""
     cx, hw = (xl + xr) / 2, (xr - xl) / 2
@@ -913,12 +917,8 @@ def ring(geo, fy_l, fy_r, xl, xr, y0, y1, t=None, puff=0.0, flat=False):
             depth = float(np.clip((sx - y0) / (y1 - y0), 0, 1))
             bot = BOT_BACK + (bot_front(fx) - BOT_BACK) * float(np.interp(depth, [p[0] for p in BOT_SAG], [p[1] for p in BOT_SAG]))
             fy = top + t * (bot - top)
-            if flat:                      # 처진 앞 모서리 안쪽의 평평한 바닥(옆 그림의 아랫변 높이)
-                fy = top + t * (BOT_BACK - top)
         a, b = side_bounds(fy - geo.dy, puff)
         sx = a + (sx - y0) / (y1 - y0) * (b - a)
-        if flat:
-            sx = max(sx, a + BOT_FLAT_FROM * (b - a))
         out.append(geo.w(fx, fy, sx))
     return out
 
@@ -949,8 +949,13 @@ def body_ring(geo, t, puff=0.0):
 
 def build_body(geo):
     rings = [ring(geo, *body_ring(geo, t), t=t) for t in BODY_T]
-    rings.append(ring(geo, *body_ring(geo, 1.0), t=1.0, flat=True))
-    return ring_stack(rings)
+    m = ring_stack(rings, cap_bottom=False)
+    o = (len(rings) - 1) * RING_N          # 바닥: 꺾이는 선(양 옆 변의 중간 점) 한가운데에 점을 두고 부채꼴로 막는다
+    side_idx = [i for i in range(RING_N) if i % (RING_N // 2) == RING_N // 2 - 1]
+    m.v.append(tuple(np.mean(np.asarray([rings[-1][i] for i in side_idx]), 0)))
+    c = len(m.v) - 1
+    m.f += [(o + (i + 1) % RING_N, o + i, c) for i in range(RING_N)]
+    return m
 
 
 def build_flap(geo):

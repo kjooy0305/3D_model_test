@@ -1,6 +1,6 @@
 {
  "part": "boot",
- "tris_part": 1488,
+ "tris_part": 1562,
  "tris_standin": 0,
  "tri_budget": 1700,
  "materials": [
@@ -12,7 +12,7 @@
    "name": "boot_atlas",
    "size": [
     2048,
-    1024
+    2048
    ],
    "file": "parts/boot/tex/boot_atlas.png"
   }
@@ -53,7 +53,7 @@
   },
   {
    "name": "boot_sole",
-   "tris": 162,
+   "tris": 234,
    "parent": "boot_body",
    "materials": [
     "boot_mat"
@@ -64,7 +64,7 @@
   },
   {
    "name": "boot_straps",
-   "tris": 122,
+   "tris": 124,
    "parent": "boot_body",
    "materials": [
     "boot_mat"

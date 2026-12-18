@@ -4,7 +4,7 @@
   "title": "장신구 모음 (십자 참, 마름모 귀걸이, 리본, 메달, 체인 태그, 단검)",
   "state": "running",
   "kind": "rigid",
-  "auto": 61.09,
+  "auto": 61.75,
   "round": 2,
   "total": 84.89
  },
@@ -13,7 +13,7 @@
   "title": "팔: 붕대 쪽 (붕대 감은 아래팔 + 버클 띠 + 장갑 손)",
   "state": "running",
   "kind": "deform",
-  "auto": 59.63,
+  "auto": 60.1,
   "round": 4,
   "total": 88.15
  },
@@ -31,7 +31,7 @@
   "title": "크로스백 (덮개 + 버클 띠 + 손잡이 + 달린 참)",
   "state": "running",
   "kind": "rigid",
-  "auto": 56.05,
+  "auto": 56.51,
   "round": 3,
   "total": 85.28
  },
@@ -40,7 +40,7 @@
   "title": "부츠 1짝 (버클 띠 + 빨간 리본, 반대쪽은 좌우 반전)",
   "state": "running",
   "kind": "rigid",
-  "auto": 38.84,
+  "auto": 38.2,
   "round": 4,
   "total": 65.34
  },
@@ -60,14 +60,14 @@
   "kind": "deform",
   "auto": 24.88,
   "round": 3,
-  "total": 58.25
+  "total": 49.38
  },
  {
   "part": "outfit",
   "title": "의상 (이너 상의 + 주름 스커트 + 흰 로브 + 케이프·후드 + 하네스)",
   "state": "running",
   "kind": "deform",
-  "auto": 54.22,
+  "auto": 56.24,
   "round": 4,
   "total": 83.16
  },
