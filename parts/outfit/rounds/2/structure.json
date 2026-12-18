@@ -1,0 +1,120 @@
+{
+ "part": "outfit",
+ "tris_part": 9968,
+ "tris_standin": 0,
+ "tri_budget": 11500,
+ "materials": [
+  "outfit_mat"
+ ],
+ "images": [
+  {
+   "name": "outfit_atlas",
+   "size": [
+    2048,
+    2048
+   ],
+   "file": "parts/outfit/tex/outfit_atlas.png"
+  }
+ ],
+ "objects": [
+  {
+   "name": "outfit_cape",
+   "tris": 932,
+   "parent": null,
+   "materials": [
+    "outfit_mat"
+   ],
+   "shape_keys": [],
+   "depth_min_m": -0.1069,
+   "depth_max_m": 0.14182
+  },
+  {
+   "name": "outfit_harness",
+   "tris": 862,
+   "parent": null,
+   "materials": [
+    "outfit_mat"
+   ],
+   "shape_keys": [],
+   "depth_min_m": -0.10848,
+   "depth_max_m": 0.13349
+  },
+  {
+   "name": "outfit_hem",
+   "tris": 1726,
+   "parent": null,
+   "materials": [
+    "outfit_mat"
+   ],
+   "shape_keys": [],
+   "depth_min_m": -0.10499,
+   "depth_max_m": 0.10498
+  },
+  {
+   "name": "outfit_inner",
+   "tris": 700,
+   "parent": null,
+   "materials": [
+    "outfit_mat"
+   ],
+   "shape_keys": [],
+   "depth_min_m": -0.09199,
+   "depth_max_m": 0.09199
+  },
+  {
+   "name": "outfit_robe",
+   "tris": 2082,
+   "parent": null,
+   "materials": [
+    "outfit_mat"
+   ],
+   "shape_keys": [],
+   "depth_min_m": -0.1049,
+   "depth_max_m": 0.13724
+  },
+  {
+   "name": "outfit_skirt",
+   "tris": 730,
+   "parent": null,
+   "materials": [
+    "outfit_mat"
+   ],
+   "shape_keys": [],
+   "depth_min_m": -0.09199,
+   "depth_max_m": 0.0916
+  },
+  {
+   "name": "outfit_sleeve_l",
+   "tris": 594,
+   "parent": null,
+   "materials": [
+    "outfit_mat"
+   ],
+   "shape_keys": [],
+   "depth_min_m": -0.05498,
+   "depth_max_m": 0.05498
+  },
+  {
+   "name": "outfit_sleeve_r",
+   "tris": 668,
+   "parent": null,
+   "materials": [
+    "outfit_mat"
+   ],
+   "shape_keys": [],
+   "depth_min_m": -0.05498,
+   "depth_max_m": 0.05553
+  },
+  {
+   "name": "outfit_straps",
+   "tris": 1674,
+   "parent": null,
+   "materials": [
+    "outfit_mat"
+   ],
+   "shape_keys": [],
+   "depth_min_m": -0.1077,
+   "depth_max_m": 0.10999
+  }
+ ]
+}

@@ -1,6 +1,6 @@
 {
  "part": "bag",
- "tris_part": 1422,
+ "tris_part": 1638,
  "tris_standin": 0,
  "tri_budget": 2000,
  "materials": [
@@ -29,8 +29,8 @@
    "depth_max_m": 0.04073
   },
   {
-   "name": "bag_charms_l",
-   "tris": 120,
+   "name": "bag_charms",
+   "tris": 192,
    "parent": "bag_body",
    "materials": [
     "bag_mat"
@@ -40,7 +40,7 @@
    "depth_max_m": 0.03225
   },
   {
-   "name": "bag_charms_r",
+   "name": "bag_charms_2",
    "tris": 120,
    "parent": "bag_body",
    "materials": [
@@ -58,29 +58,40 @@
     "bag_mat"
    ],
    "shape_keys": [],
-   "depth_min_m": -0.04253,
-   "depth_max_m": 0.03051
+   "depth_min_m": -0.04238,
+   "depth_max_m": 0.03026
   },
   {
    "name": "bag_handle",
-   "tris": 396,
+   "tris": 492,
    "parent": "bag_body",
    "materials": [
     "bag_mat"
    ],
    "shape_keys": [],
    "depth_min_m": -0.05236,
-   "depth_max_m": 0.01997
+   "depth_max_m": 0.02024
   },
   {
-   "name": "bag_straps",
-   "tris": 168,
+   "name": "bag_ornament",
+   "tris": 24,
    "parent": "bag_body",
    "materials": [
     "bag_mat"
    ],
    "shape_keys": [],
-   "depth_min_m": -0.04769,
+   "depth_min_m": -0.04795,
+   "depth_max_m": -0.04163
+  },
+  {
+   "name": "bag_straps",
+   "tris": 192,
+   "parent": "bag_body",
+   "materials": [
+    "bag_mat"
+   ],
+   "shape_keys": [],
+   "depth_min_m": -0.04775,
    "depth_max_m": -0.02543
   }
  ]

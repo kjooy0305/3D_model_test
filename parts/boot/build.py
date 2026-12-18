@@ -22,9 +22,10 @@ N_RING = 20            # 단면 한 바퀴의 점 수(4의 배수)
 SUPER_N = 2.4          # 단면 둥근 네모의 지수(2 = 타원, 클수록 네모) - 뒤꿈치 쪽 절반
 SUPER_N_TOE = 2.0      # 발끝 쪽 절반은 타원(둥근 앞코)
 ROW_EPS_PX = 1.3       # 높이 단을 고를 때 허용하는 외곽 오차
-MAX_ROWS = 25
+MAX_ROWS = 28
+PANEL_FAR_DEG = 54     # 옆 카메라에서 안 보이는 -X 쪽은 이 각도까지 앞/뒤 판을 쓴다(앞·뒤 그림의 내용이 보이도록)
 X_BLEND_FRONT = 1.0    # 좌우 폭: 앞 그림 비율(나머지는 뒤 그림). 뒤 그림은 비스듬히 그려져 폭이 1.8배라 앞 그림만 쓴다
-PANEL_HALF_DEG = 45    # 면 법선의 수평 방향이 앞(-Y)·뒤(+Y)에서 이 각도 안쪽이면 앞/뒤 판, 아니면 옆 판
+PANEL_NEAR_DEG = 0     # 옆 카메라가 보는 +X 쪽: 단면 각도가 앞(270도)·뒤(90도)에서 이 안쪽인 면만 앞/뒤 판(나머지 옆 판)
 
 SIDE_RIM_PY = 39       # 발목 입구 테두리 높이(옆 그림)
 SIDE_BOTTOM_PY = 412   # 몸통을 쌓는 맨 아래 줄(이 아래는 앞 밑창·굽 두 덩어리)
@@ -53,13 +54,13 @@ LOOP_HALF_W = 0.012            # 뒤 고리 반폭
 LOOP_SIDE_PY = (10, 40)        # 옆 그림에서 고리가 보이는 줄
 LOOP_MIN_Y_MM = 60.0
 LACE_X_MM = 7.0                # 앞 가운데 끈 띠의 중심(앞 그림에서 잰 값)
-LACE_W = 0.013
+LACE_W = 0.018
 LACE_Z = (0.078, 0.004)
 RIBBON_CELL_PX = 12
 RIBBON_OFF = 0.0018
 RIBBON_KNOT_PX = (305, 175)    # 리본 매듭(옆 그림) = 리본 물체 원점
 # 리본을 몸통에서 띄우는 혹: (옆 그림 중심 px, 반지름 px, 띄움 m)
-RIBBON_LIFTS = [((372, 186), 42, 0.007), ((324, 250), 40, 0.0035), ((308, 178), 14, 0.004)]
+RIBBON_LIFTS = [((372, 186), 42, 0.0045), ((324, 250), 40, 0.0015), ((308, 178), 14, 0.0025)]
 
 # ---- 색 (기준 그림의 해당 자리에서 잰 대표색)
 INK = (11, 8, 10)
@@ -72,6 +73,7 @@ C_HI = (208, 205, 209)         # 광택(밝음)
 C_GREY = (166, 153, 157)       # 광택(중간), 안감
 C_VAMP = (100, 89, 93)         # 옆: 발등 밝은 가죽
 C_VAMP_HI = (150, 137, 141)    # 옆: 발등 번들거림
+C_STRAP_HI = (136, 128, 133)   # 옆: 발등 띠 윗면의 밝은 곳
 C_SOLE = (72, 66, 73)          # 밑창
 C_ARCH = (46, 42, 48)          # 굽 앞면 그늘
 C_STRIP = (104, 93, 97)        # 뒤축 덧댐 띠
@@ -112,9 +114,12 @@ DRAW = {
         ("poly", [(247, 398), (287, 396), (290, 426), (250, 422)], C_ARCH),
         # 발목 통의 그늘 골, 안감
         ("line", [(300, 98), (308, 160)], 15, C_SHADOW),
-        ("line", [(232, 216), (300, 244)], 14, C_SHADOW),
+        ("line", [(236, 214), (298, 240)], 10, C_SHADOW),
         ("line", [(319, 42), (317, 58)], 32, C_WHITE),
         ("line", [(316, 58), (316, 94)], 10, C_GREY),
+        ("line", [(297, 40), (300, 54)], 9, C_GREY),
+        ("line", [(343, 40), (339, 64)], 11, C_VAMP_HI),
+        ("line", [(190, 250), (226, 242)], 11, C_STRAP_HI),
         # 먹선: 깃, 주름
         ("line", [(183, 83), (205, 85), (258, 90)], 4, INK),
         ("line", [(246, 53), (262, 46), (300, 41)], 4, INK),
@@ -128,25 +133,29 @@ DRAW = {
         ("line", [(388, 222), (356, 258), (340, 300), (322, 354)], 4, INK),
         ("line", [(346, 268), (335, 352)], 3, INK),
         ("line", [(46, 328), (100, 339), (140, 344), (162, 356), (174, 378), (178, 398)], 4, INK),
-        ("line", [(140, 331), (180, 318), (240, 297), (300, 283)], 3, INK),
+        ("line", [(140, 331), (180, 318), (240, 297)], 3, INK),
         ("line", [(230, 386), (290, 369), (330, 358)], 2, INK),
         ("line", [(8, 404), (60, 413), (150, 419), (236, 415)], 2, INK),
+        # 먹선: 밑창 바닥과 굽 앞 파임
+        ("line", [(14, 427), (40, 433), (238, 433)], 5, INK),
+        ("line", [(238, 433), (250, 419), (264, 419), (290, 430), (372, 433), (410, 426)], 5, INK),
         # 광택
-        ("ell", (258, 321), 30, 8, -15, C_VAMP_HI),
+        ("ell", (236, 330), 50, 9, -24, C_VAMP_HI),
         ("line", [(196, 360), (232, 346), (268, 331)], 3, C_HI),
         ("line", [(186, 350), (215, 344)], 3, C_GREY),
         ("line", [(23, 382), (22, 360), (28, 342), (42, 331)], 6, C_HI),
         ("line", [(52, 326), (88, 322)], 3, C_HI),
         ("line", [(13, 391), (32, 392)], 3, C_GREY),
-        ("line", [(397, 262), (404, 292), (408, 322), (408, 338)], 3, C_GREY),
+        ("line", [(400, 240), (404, 302)], 3, C_GREY),
+        ("line", [(408, 278), (412, 340)], 3, C_GREY),
         ("line", [(413, 347), (414, 418)], 3, C_HI),
-        ("line", [(246, 212), (252, 226)], 7, C_WHITE),
-        ("line", [(283, 216), (300, 228)], 12, C_WHITE),
+        ("line", [(248, 211), (256, 227)], 6, C_GREY),
+        ("line", [(280, 218), (300, 230)], 11, C_HI),
         # 버클: 발목 띠의 은색 고리, 발등 띠의 작은 고리 둘
         ("line", [(300, 166), (262, 166), (257, 171), (257, 197), (262, 202), (300, 201)], 7, INK),
         ("line", [(300, 166), (262, 166), (257, 171), (257, 197), (262, 202), (300, 201)], 4, C_HI),
         ("line", [(297, 167), (296, 200)], 5, C_HI),
-        ("ring", (212, 291), 9, 13, -30, 3, C_HI),
+        ("ring", (209, 292), 10, 14, -30, 4, C_GREY),
         ("ring", (248, 268), 9, 7, -30, 3, C_HI),
     ],
     "front": [
@@ -404,16 +413,15 @@ class MeshBuf:
 PANELS = {}   # name -> (view name, atlas x0)
 
 
-def _panel_of(n):
-    """면 법선의 수평 방향으로 판을 고른다."""
-    h = math.hypot(n[0], n[1])
-    if h < 1e-9:
-        return "side"
-    c = math.cos(math.radians(PANEL_HALF_DEG))
-    if -n[1] / h >= c:
-        return "front"
-    if n[1] / h >= c:
-        return "back"
+def _panel_of(sh, c):
+    """면 중심이 단면의 어느 각도에 있는지로 판을 고른다(0=+X, 90=뒤, 180=-X, 270=앞)."""
+    cx, cy, ax, ay = sh.at(c[2])
+    d = math.degrees(math.atan2((c[1] - cy) / ay, (c[0] - cx) / ax)) % 360
+    for mid, name in ((270, "front"), (90, "back")):
+        off = d - mid
+        near = off >= 0 if name == "front" else off <= 0     # +X 쪽인가
+        if abs(off) <= (PANEL_NEAR_DEG if near else PANEL_FAR_DEG):
+            return name
     return "side"
 
 
@@ -433,7 +441,7 @@ def _make_object(sh, buf, material, origin, swatches):
     me.update()
     layer = me.uv_layers.new(name="UVMap")
     for poly, f, tag in zip(me.polygons, buf.faces, buf.tags):
-        panel = _panel_of(buf.normal(f)) if tag == "auto" else tag
+        panel = _panel_of(sh, np.mean(np.array([buf.verts[i] for i in f]), 0)) if tag == "auto" else tag
         for li, vi in zip(poly.loop_indices, f):
             sw = swatches.get(panel)
             layer.data[li].uv = _uv(sh, buf.verts[vi], panel, sw)
@@ -712,7 +720,7 @@ def paint_atlas(spec, sh, elem_polys, rb):
             a = [sh.panel_px((x, 0, z), name) for x, z in zip(sh.x0, zs)]
             b = [sh.panel_px((x, 0, z), name) for x, z in zip(sh.x1, zs)]
         ow = int(OUTLINE_W * TS * 2)    # 선의 절반은 형태 밖이라 두 배로 긋는다
-        for ln in (a, b, [a[0], b[0]], [a[-1], b[-1]]):
+        for ln in (a, b, [a[-1], b[-1]]) + (() if name == "side" else ([a[0], b[0]],)):
             d.line([T(p) for p in ln], fill=INK + (255,), width=ow, joint="curve")
 
     # 리본 판

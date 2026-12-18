@@ -36,8 +36,8 @@
     "arm_bandage_mat"
    ],
    "shape_keys": [],
-   "depth_min_m": -0.01914,
-   "depth_max_m": 0.0109
+   "depth_min_m": -0.01984,
+   "depth_max_m": 0.01105
   },
   {
    "name": "arm_bandage_hand",

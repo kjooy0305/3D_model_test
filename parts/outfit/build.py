@@ -107,7 +107,7 @@ FOLDS_BACK = [
     (437, 85, 428, 92, 416, 99, 1.5, 0.57),
 ]
 # 버클(띠 위의 네모 고리): (중심 x, y, 너비, 높이, 기울기°)
-BUCKLES_FRONT = [(345, 262, 24, 28, -25), (388, 322, 24, 30, -35)]
+BUCKLES_FRONT = [(345, 262, 24, 28, -25), (388, 322, 24, 30, -35), (455, 415, 14, 14, -35)]
 COL_BUCKLE = (0.62, 0.60, 0.60)
 # 어두운 옷감의 대표색: 영역별 (위쪽 색, 아래쪽 색) 세로 그라데이션. 기준 그림의 어두운 픽셀 중앙값
 COL_DARK = {"front": (0.196, 0.161, 0.176), "back": (0.255, 0.231, 0.255)}
@@ -135,6 +135,67 @@ COL_WINE = (0.431, 0.222, 0.280)
 COL_LIGHT = (0.898, 0.884, 0.884)
 COL_CLOTH = (0.859, 0.839, 0.839)
 
+# ---- 2회차에 보탠 상수 ----
+# 먹 얼룩(작은 것): (중심 x, y, 긴 반지름, 짧은 반지름, 각도°). 천 조각 윤곽의 작은 구멍 대신 타원으로 다시 그린다
+# 회색 번짐: 위와 같고 뒤에 색(r, g, b). 스커트의 흰 긁힌 자국(SCRATCH_BACK)도 같은 형식
+STAINS_FRONT = [ (187, 826, 11.4, 6.6, 141), (442, 225, 16.4, 3.1, 84), (462, 113, 15.7, 10.0, 134), (424, 132, 10.2, 6.6, -177), (354, 138, 10.8, 6.0, -138), (483, 131, 10.2, 6.8, 122), (644, 648, 8.4, 6.7, 97), (609, 863, 8.1, 5.5, -155), (317, 373, 8.9, 6.3, 120), (729, 480, 16.9, 3.2, 123), (386, 130, 8.1, 5.1, 85), (522, 700, 7.2, 5.7, 169), (568, 176, 11.6, 3.3, 65), (474, 902, 10.1, 4.9, 65), (368, 255, 7.5, 5.1, -164), (125, 304, 10.4, 7.5, 74), (574, 434, 13.7, 8.0, 113), (265, 203, 14.9, 2.8, 96), (296, 449, 16.6, 3.4, 95), (599, 684, 8.1, 5.0, 77), (82, 387, 8.0, 5.6, 109), (463, 128, 13.8, 4.4, 78), (511, 947, 21.9, 4.7, 89), (534, 102, 15.1, 3.5, -166), (445, 491, 10.1, 3.2, 50), (449, 177, 11.0, 4.5, 124), (517, 56, 14.3, 4.3, -147), (338, 276, 5.6, 5.0, -144), (429, 602, 9.3, 5.3, 138), (470, 276, 6.6, 4.9, 75), (296, 211, 11.4, 3.0, 89), (337, 346, 9.6, 3.3, 89), (484, 927, 16.8, 3.4, 91), (603, 491, 6.8, 4.7, -138), (660, 310, 11.6, 2.2, 58), (568, 942, 6.2, 4.4, 62), (588, 217, 5.5, 4.3, 91), (550, 289, 7.3, 5.1, 129), (176, 235, 9.5, 2.5, 129), (665, 868, 15.1, 3.6, 166), (193, 238, 10.1, 2.0, 95), (755, 445, 6.9, 3.4, 75), (308, 898, 7.5, 2.8, 98), (523, 412, 8.9, 3.9, 71), (575, 767, 8.6, 3.5, 92) ]
+SMUDGES_FRONT = [ (142, 882, 60.0, 17.9, -166, 0.7, 0.67, 0.69), (413, 725, 45.4, 19.3, 86, 0.71, 0.68, 0.69), (321, 868, 58.5, 20.4, -157, 0.73, 0.7, 0.71), (431, 908, 25.4, 13.0, 179, 0.68, 0.65, 0.66), (327, 724, 22.3, 8.9, 150, 0.73, 0.71, 0.71), (363, 698, 14.6, 9.7, 97, 0.73, 0.7, 0.71), (384, 818, 17.1, 6.7, 172, 0.69, 0.63, 0.64), (257, 683, 17.4, 5.4, 91, 0.74, 0.66, 0.67), (189, 351, 13.9, 4.5, 102, 0.71, 0.68, 0.69), (612, 642, 7.9, 3.2, 82, 0.64, 0.6, 0.62) ]
+STAINS_BACK = [ (447, 434, 9.2, 5.6, 52), (82, 659, 17.6, 9.3, 171), (48, 491, 15.8, 7.4, 63), (458, 87, 16.3, 7.2, 104), (256, 136, 8.8, 7.1, -138), (233, 114, 9.2, 4.7, 72), (632, 922, 9.7, 4.3, 85), (330, 202, 9.4, 6.6, -167), (315, 164, 6.6, 5.8, 132), (158, 149, 19.9, 3.5, 108), (577, 645, 13.9, 3.6, 83), (53, 650, 15.0, 4.0, 60), (412, 756, 12.0, 4.9, 109), (254, 188, 7.9, 4.6, 55), (252, 373, 22.2, 4.6, 63), (418, 222, 6.8, 4.6, 85), (264, 723, 12.3, 2.6, 90), (519, 281, 13.1, 3.9, 98), (504, 544, 9.5, 4.8, 142), (410, 722, 12.6, 5.9, 79), (388, 123, 19.3, 4.5, 106), (251, 828, 11.3, 3.2, 106), (264, 173, 9.2, 2.8, 46), (276, 374, 10.3, 3.2, 129), (477, 846, 18.0, 3.2, 89), (424, 980, 6.7, 4.4, 102), (436, 360, 7.0, 3.7, 75), (138, 271, 11.8, 6.2, 108), (340, 248, 8.3, 3.4, 105), (296, 620, 12.9, 3.6, 77), (334, 375, 11.5, 2.8, 89), (308, 363, 8.8, 3.9, 139), (413, 367, 8.0, 3.2, 117), (297, 583, 13.1, 2.8, 91), (305, 530, 12.9, 2.7, 95), (525, 500, 8.9, 3.6, -163), (188, 375, 8.1, 4.0, 108), (413, 343, 6.5, 3.4, 114), (97, 638, 8.6, 3.2, 62), (112, 589, 10.0, 2.2, 106), (535, 212, 6.4, 5.9, 144), (418, 201, 5.8, 3.3, 101), (301, 564, 9.2, 2.8, 90), (333, 667, 9.6, 2.8, 83), (471, 617, 10.7, 3.3, 91) ]
+SMUDGES_BACK = [ (462, 903, 30.7, 17.8, -179, 0.7, 0.67, 0.67), (424, 924, 30.8, 13.1, 85, 0.69, 0.62, 0.63), (553, 879, 21.3, 12.1, 171, 0.7, 0.67, 0.68), (78, 638, 21.0, 12.3, 113, 0.66, 0.6, 0.62), (546, 816, 16.3, 12.7, 99, 0.56, 0.5, 0.51), (420, 119, 22.3, 9.2, 143, 0.62, 0.58, 0.6), (274, 396, 16.1, 13.4, -138, 0.64, 0.6, 0.61), (53, 424, 28.5, 6.5, 76, 0.72, 0.69, 0.7), (180, 360, 20.2, 5.5, 100, 0.69, 0.64, 0.65), (593, 400, 11.4, 5.6, 83, 0.55, 0.51, 0.54), (567, 445, 8.9, 6.3, 94, 0.56, 0.51, 0.53), (493, 845, 14.0, 3.8, 58, 0.62, 0.57, 0.58), (578, 388, 6.7, 5.0, 163, 0.58, 0.54, 0.56), (206, 615, 7.3, 4.2, -173, 0.55, 0.49, 0.49), (561, 408, 8.0, 3.6, 80, 0.54, 0.5, 0.51) ]
+SCRATCH_BACK = [ (259, 794, 66.4, 9.7, 96, 0.85, 0.84, 0.83), (86, 690, 52.6, 4.1, 106, 0.98, 0.98, 0.98), (295, 685, 27.0, 5.5, 93, 0.82, 0.8, 0.8), (276, 656, 13.9, 6.7, -176, 0.84, 0.81, 0.82), (277, 887, 13.1, 4.6, 95, 0.78, 0.74, 0.74), (223, 653, 11.6, 4.1, -177, 0.91, 0.9, 0.9), (101, 717, 10.5, 4.6, 110, 0.75, 0.73, 0.73), (294, 835, 18.1, 2.6, 97, 0.75, 0.7, 0.7), (67, 654, 10.5, 3.7, -166, 0.98, 0.98, 0.97), (214, 691, 5.8, 4.5, -162, 0.82, 0.78, 0.78), (203, 652, 10.0, 2.8, -175, 0.86, 0.84, 0.84), (103, 747, 7.2, 3.8, 108, 0.74, 0.71, 0.72), (102, 734, 7.0, 3.6, 113, 0.73, 0.71, 0.71), (232, 701, 8.6, 3.7, 164, 0.83, 0.8, 0.79), (198, 776, 7.9, 2.8, -154, 0.87, 0.87, 0.86), (183, 651, 9.0, 2.0, -175, 0.88, 0.87, 0.86), (182, 890, 11.4, 1.2, 90, 0.89, 0.87, 0.87), (78, 651, 6.2, 1.9, 180, 0.66, 0.6, 0.61), (210, 782, 3.4, 2.4, -169, 0.79, 0.78, 0.78), (295, 655, 4.5, 1.7, -176, 0.87, 0.84, 0.84), (108, 772, 4.2, 1.5, 97, 0.67, 0.65, 0.67), (108, 782, 3.2, 1.6, 71, 0.68, 0.65, 0.66) ]
+COL_INK = (0.07, 0.06, 0.07)
+COL_METAL = (0.80, 0.78, 0.78)
+COL_STUD = (0.70, 0.68, 0.68)
+COL_WINE_DARK = (0.30, 0.16, 0.20)
+COL_PLEAT_HI = (0.33, 0.31, 0.33)
+COL_BUCKLE_IN = (0.33, 0.31, 0.32)
+COL_BAG_FOLD = (0.62, 0.60, 0.61)
+# 세부 무늬: ("ell", cx, cy, 긴 반지름, 짧은 반지름, 각도, 색) / ("rect", cx, cy, 너비, 높이, 각도, 색) / ("line", x0, y0, x1, y1, 굵기, 색)
+DETAILS_FRONT = [
+    ("line", 372, 104, 372, 240, 2.0, COL_INK), ("line", 391, 104, 391, 240, 2.0, COL_INK),      # 이너 앞 여밈 줄
+    ("ell", 383, 110, 7, 5, 90, COL_METAL),                                                        # 깃 장식
+    ("ell", 383, 138, 3, 3, 0, COL_STUD), ("ell", 383, 146, 3, 3, 0, COL_INK), ("ell", 383, 156, 4, 4, 0, COL_INK),
+    ("ell", 383, 168, 4, 4, 0, COL_INK), ("ell", 383, 186, 5, 4, 0, COL_INK),                     # 단추 줄
+    ("line", 377, 196, 389, 204, 1.5, COL_INK), ("line", 389, 196, 377, 204, 1.5, COL_INK),       # 여밈 끈(X 자)
+    ("line", 377, 212, 389, 220, 1.5, COL_INK), ("line", 389, 212, 377, 220, 1.5, COL_INK),
+    ("rect", 412, 247, 5, 9, 0, COL_METAL), ("rect", 378, 253, 7, 7, 45, COL_STUD),                # 가슴띠 구멍·징
+    ("rect", 383, 392, 40, 30, 0, COL_WINE), ("rect", 328, 406, 34, 24, 0, COL_WINE),              # 허리띠 와인색 장식
+    ("line", 370, 378, 370, 406, 1.5, COL_INK), ("line", 378, 378, 378, 406, 1.5, COL_INK),
+    ("line", 386, 378, 386, 406, 1.5, COL_INK), ("line", 394, 378, 394, 406, 1.5, COL_INK),
+    ("line", 363, 377, 403, 377, 1.5, COL_INK), ("line", 363, 407, 403, 407, 1.5, COL_INK),
+    ("rect", 341, 302, 18, 22, 0, COL_WINE),                                                       # 왼쪽 작은 술
+    ("ell", 297, 730, 70, 10, 90, COL_WINE_DARK), ("line", 297, 664, 297, 790, 1.5, COL_INK),      # 매달린 긴 술
+    # 스커트 세로 주름(먹선 + 옆의 밝은 줄)과 밑단 선
+    ("line", 285, 552, 281, 676, 1.6, COL_INK), ("line", 289, 556, 285, 672, 3.0, COL_PLEAT_HI),
+    ("line", 309, 552, 306, 678, 1.6, COL_INK), ("line", 313, 556, 310, 674, 3.0, COL_PLEAT_HI),
+    ("line", 333, 552, 331, 680, 1.6, COL_INK), ("line", 337, 556, 335, 676, 3.0, COL_PLEAT_HI),
+    ("line", 357, 552, 357, 682, 1.6, COL_INK), ("line", 361, 556, 361, 678, 3.0, COL_PLEAT_HI),
+    ("line", 381, 552, 383, 682, 1.6, COL_INK), ("line", 385, 556, 387, 678, 3.0, COL_PLEAT_HI),
+    ("line", 404, 552, 408, 680, 1.6, COL_INK), ("line", 408, 556, 412, 676, 3.0, COL_PLEAT_HI),
+    ("line", 268, 646, 424, 650, 1.6, COL_INK),
+    # 가방 뒤 자리의 천 주름(가방이 덮는 곳)
+    ("line", 440, 440, 470, 590, 2.5, COL_BAG_FOLD), ("line", 500, 430, 540, 585, 2.5, COL_BAG_FOLD),
+    ("line", 560, 450, 600, 590, 2.5, COL_BAG_FOLD), ("line", 540, 640, 565, 750, 2.5, COL_BAG_FOLD),
+]
+# 징 줄: (x, 시작 y, 끝 y, 간격, 반지름, 색)
+STUD_ROWS_FRONT = [(339, 326, 376, 10, 2.5, COL_STUD), (322, 436, 530, 12, 3.0, COL_STUD),
+                   (298, 556, 650, 10, 2.5, COL_STUD), (473, 195, 235, 13, 2.5, COL_STUD)]
+DETAILS_BACK = [
+    ("rect", 327, 743, 42, 124, 0, (0.46, 0.24, 0.30)), ("line", 330, 700, 331, 770, 5.0, (0.16, 0.08, 0.11)),   # 가운데 와인색 띠
+    ("line", 306, 682, 303, 806, 2.0, COL_INK), ("line", 348, 682, 348, 806, 2.0, COL_INK),
+    ("line", 392, 318, 420, 352, 2.5, COL_METAL), ("line", 420, 318, 392, 352, 2.5, COL_METAL),                  # 등 문양(X)
+    ("rect", 458, 598, 20, 20, 45, COL_INK), ("rect", 458, 598, 9, 9, 45, COL_WINE_DARK),                        # 마름모 장식
+    ("ell", 207, 663, 7, 7, 0, COL_METAL), ("ell", 207, 663, 3, 3, 0, COL_INK),                                  # 스커트 단추
+    # 스커트 세로 주름
+    ("line", 88, 668, 70, 880, 1.6, COL_INK), ("line", 92, 672, 75, 876, 3.0, COL_PLEAT_HI),
+    ("line", 124, 668, 112, 884, 1.6, COL_INK), ("line", 128, 672, 117, 880, 3.0, COL_PLEAT_HI),
+    ("line", 160, 668, 154, 888, 1.6, COL_INK), ("line", 164, 672, 159, 884, 3.0, COL_PLEAT_HI),
+    ("line", 196, 668, 196, 890, 1.6, COL_INK), ("line", 200, 672, 201, 886, 3.0, COL_PLEAT_HI),
+    ("line", 232, 668, 238, 892, 1.6, COL_INK), ("line", 236, 672, 243, 888, 3.0, COL_PLEAT_HI),
+    ("line", 62, 846, 296, 858, 1.6, COL_INK),
+]
+STUD_ROWS_BACK = [(426, 420, 500, 13, 2.0, COL_STUD), (404, 190, 250, 14, 3.0, COL_STUD)]
+
 # ------------------------------------------------------------------ 부위 영역 (손으로 잰 다각형, 픽셀)
 REGION_FRONT = {
     "sleeve_r": [[(0, 250), (140, 240), (215, 290), (248, 330), (240, 440), (200, 475), (150, 560), (118, 645),
@@ -146,6 +207,7 @@ REGION_FRONT = {
     "inner": [[(340, 95), (430, 95), (445, 170), (440, 260), (410, 280), (410, 425), (310, 425), (318, 280),
                (300, 180)]],
     "skirt": [[(310, 425), (410, 425), (425, 690), (280, 690), (285, 540)]],
+    "lining": [[(283, 690), (425, 690), (452, 905), (275, 905)]],           # 열린 앞자락 사이로 보이는 로브 뒤판 안쪽
     "harness": [[(232, 112), (262, 98), (478, 395), (452, 432)],            # 가슴을 가로지르는 띠
                 [(335, 238), (500, 238), (500, 268), (335, 268)],            # 가슴 가로 띠
                 [(185, 445), (300, 408), (300, 445), (190, 492)],            # 왼쪽 허리띠
@@ -161,6 +223,7 @@ REGION_BACK = {
     "cape": [[(175, 60), (280, 5), (390, 5), (490, 70), (540, 140), (565, 235), (480, 310), (450, 150), (410, 180),
               (330, 245), (250, 180), (215, 140), (225, 310), (140, 300), (105, 240), (140, 130)]],
     "inner": [],
+    "lining": [],
     "skirt": [[(40, 650), (300, 662), (310, 905), (40, 905)]],
     "harness": [[(398, 180), (432, 180), (432, 345), (398, 345)]],          # 등 쪽 세로 띠와 장식
     "straps": [[(285, 660), (355, 660), (365, 1008), (270, 1008)],          # 가운데로 내려오는 와인색·검은 띠
@@ -171,11 +234,18 @@ REGION_BACK = {
 TILE_W, TILE_H = 1024, 2048        # 아틀라스 2048x2048 의 왼쪽 절반 = 정면, 오른쪽 절반 = 뒷면
 STEP_CLOTH = 18                    # 천 격자 간격(px)
 STEP_GEAR = 9                      # 하네스·끈 격자 간격(px)
-T_BODY, R_BODY = 0.105, 115        # 몸판 두께(반쪽, m)와 가장자리 둥글기 폭(px)
-T_SLEEVE, R_SLEEVE = 0.050, 55     # 소매
-UNDER_SCALE, UNDER_BACK = 0.80, 0.004   # 이너·스커트는 몸판 안쪽으로 물러난다
+T_BODY = 0.105                     # 몸판 통의 앞뒤 반지름(m)
+T_SLEEVE = 0.055                   # 소매 통의 앞뒤 반지름(m)
+RIM_PX, RIM_DEPTH = 20, 0.12       # 통 가장자리(외곽 먹선이 놓이는 띠)의 폭(px)과 그 안에서 오르는 깊이 비율
+SLEEVE_TAPER_PX, SLEEVE_TAPER_MIN = 45, 0.2   # 소매가 몸판에 붙는 쪽에서 얇아지는 거리와 최소 비율
+GAP_INNER = 0.013                  # 이너·스커트가 로브 앞자락보다 뒤로 물러난 거리(m)
+PLEAT_AMP = 0.005                  # 스커트 주름 깊이(m). 격자 한 칸마다 앞뒤로 번갈아 접힌다
+LINING_BACK = 0.7                  # 앞자락 사이로 보이는 안감 판의 위치(뒤판 깊이의 비율)
+HEM_Y = 650                        # 이 줄(px, 정면·뒷면 같은 높이) 아래의 로브는 outfit_hem(자락)으로 뗀다
+HOOD_BUMP = (335, 150, 125, 100, 0.035)   # 뒷면 후드의 볼록함: 뒷면 픽셀 중심 x, y, 반지름 x, y, 높이(m)
 OFF_CAPE, OFF_HARNESS, OFF_STRAPS = 0.002, 0.0035, 0.005   # 몸판 위로 띄우는 거리(m)
-PANEL_HOLE_MIN = 12                # 천 조각 안의 구멍(얼룩)으로 치는 최소 넓이(px)
+PANEL_HOLE_MIN = 150               # 천 조각 윤곽에 남기는 구멍의 최소 넓이(px). 더 작은 얼룩은 STAINS 타원으로 그린다
+FIG_OPEN_R = 3                     # 실루엣에서 이 반지름보다 가는 잡티(핀 자국 등)는 뺀다
 
 
 # ------------------------------------------------------------------ 재기
@@ -214,6 +284,17 @@ def _fill_contours(contours, sx, sy):
     return acc
 
 
+def _clean_fig(fig):
+    """실루엣에서 가는 잡티(핀 자국, 떨어진 점)를 뺀다: 열기 연산 뒤 가장 큰 덩어리만 남기고 원래 굵기로 되돌린다."""
+    from scipy import ndimage as ndi
+    core = ndi.binary_opening(fig, _disk(FIG_OPEN_R))
+    lab, n = ndi.label(core)
+    if n > 1:
+        sizes = ndi.sum(core, lab, range(1, n + 1))
+        core = lab == (1 + int(np.argmax(sizes)))
+    return ndi.binary_dilation(core, _disk(FIG_OPEN_R + 1)) & fig
+
+
 def measure(spec, name):
     """기준 그림에서 윤곽·대표색을 잰다."""
     from scipy import ndimage as ndi
@@ -223,7 +304,7 @@ def measure(spec, name):
     h, w = ref.shape[:2]
     lum = partlib.luminance(ref)
     ink = lum < partlib.INK_MAX
-    fig = partlib.figure_mask(ref)
+    fig = _clean_fig(partlib.figure_mask(ref))
     cloth = fig & ~ndi.binary_dilation(ink, _disk(1))
     wine = ndi.binary_opening((ref[..., 0] > ref[..., 1] * 1.7) & (ref[..., 0] > 0.25) & (lum < 0.5), _disk(1))
     panels = []
@@ -245,14 +326,67 @@ def measure(spec, name):
 
 
 # ------------------------------------------------------------------ 텍스처 그리기
+def _rgb255(c):
+    return tuple(int(round(255 * x)) for x in c)
+
+
+def _ell_pts(cx, cy, a, b, ang, n=28):
+    t = np.radians(ang)
+    k = np.linspace(0, 2 * np.pi, n, endpoint=False)
+    u, v = a * np.cos(k), b * np.sin(k)
+    return [(cx + uu * np.cos(t) - vv * np.sin(t), cy + uu * np.sin(t) + vv * np.cos(t)) for uu, vv in zip(u, v)]
+
+
+def _rect_pts(cx, cy, bw, bh, ang):
+    t = np.radians(ang)
+    return [(cx + u * np.cos(t) - vv * np.sin(t), cy + u * np.sin(t) + vv * np.cos(t))
+            for u, vv in ((-bw / 2, -bh / 2), (bw / 2, -bh / 2), (bw / 2, bh / 2), (-bw / 2, bh / 2))]
+
+
+def _line_pts(x0, y0, x1, y1, wd):
+    dx, dy = x1 - x0, y1 - y0
+    n = max(np.hypot(dx, dy), 1e-6)
+    nx, ny = -dy / n * wd / 2, dx / n * wd / 2
+    return [(x0 + nx, y0 + ny), (x1 + nx, y1 + ny), (x1 - nx, y1 - ny), (x0 - nx, y0 - ny)]
+
+
+def _draw_details(d, items, studs, sx, sy):
+    """세부 무늬 상수를 기준 그림 픽셀 좌표의 다각형으로 바꿔 타일에 칠한다."""
+    def poly(pts, col):
+        d.polygon([(x * sx, y * sy) for x, y in pts], fill=_rgb255(col))
+    for it in items:
+        if it[0] == "ell":
+            poly(_ell_pts(*it[1:6]), it[6])
+        elif it[0] == "rect":
+            poly(_rect_pts(*it[1:6]), it[6])
+        else:
+            poly(_line_pts(*it[1:6]), it[6])
+    for x, y0, y1, gap, r, col in studs:
+        for y in np.arange(y0, y1 + 0.1, gap):
+            poly(_ell_pts(x, y, r, r, 0, 12), col)
+
+
+def _ell_mask(xx, yy, sx, sy, cx, cy, a, b, ang):
+    t = np.radians(ang)
+    dx, dy = xx / sx - cx, yy / sy - cy
+    u, vv = dx * np.cos(t) + dy * np.sin(t), -dx * np.sin(t) + dy * np.cos(t)
+    return (u / max(a, 0.8)) ** 2 + (vv / max(b, 0.8)) ** 2 <= 1
+
+
 def paint(spec, name, ms):
     """타일(TILE_H x TILE_W x 4, uint8)을 새로 그린다."""
+    from PIL import Image, ImageDraw
+    from scipy import ndimage as ndi
+    front = name == "front"
     w, h = ms["w"], ms["h"]
     sx, sy = TILE_W / w, TILE_H / h
     alpha = _fill_contours(ms["fig_contours"], sx, sy)
     img = np.zeros((TILE_H, TILE_W, 3))
     img[:] = COL_DARK[name]
-    regions = REGION_FRONT if name == "front" else REGION_BACK
+    regions = REGION_FRONT if front else REGION_BACK
+    # 가방 자리(채점 제외 구역, 가방은 bag 부위): 천 색으로 두고, 띠는 그 위로 이어 그린다
+    if front:
+        img[_poly_mask(BAG_PATCH, TILE_W, TILE_H, sx, sy)] = COL_CLOTH
     ty = np.arange(TILE_H)[:, None] / sy
     for key, c0, c1 in DARK_ZONES[name]:
         m = _poly_mask(regions[key], TILE_W, TILE_H, sx, sy)
@@ -260,48 +394,47 @@ def paint(spec, name, ms):
         k = np.clip((ty - min(ys)) / max(max(ys) - min(ys), 1), 0, 1)[..., None]
         grad = np.broadcast_to(np.array(c0) * (1 - k) + np.array(c1) * k, img.shape)
         img[m] = grad[m]
-    if name == "front":
-        from PIL import Image, ImageDraw
+    if front:
         pim = Image.fromarray((img * 255).astype(np.uint8))
         d = ImageDraw.Draw(pim)
-        edge = tuple(int(c * 255) for c in COL_STRAP_EDGE)
+        edge = _rgb255(COL_STRAP_EDGE)
         for p in regions["harness"]:
             q = [(x * sx, y * sy) for x, y in p]
             d.line(q + q[:1], fill=edge, width=4)
         for cx, cy, bw, bh, ang in BUCKLES_FRONT:
-            t = np.radians(ang)
-            q = [((cx + u * np.cos(t) - vv * np.sin(t)) * sx, (cy + u * np.sin(t) + vv * np.cos(t)) * sy)
-                 for u, vv in ((-bw / 2, -bh / 2), (bw / 2, -bh / 2), (bw / 2, bh / 2), (-bw / 2, bh / 2))]
-            d.line(q + q[:1], fill=tuple(int(c * 255) for c in COL_BUCKLE), width=5)
+            q = [(x * sx, y * sy) for x, y in _rect_pts(cx, cy, bw, bh, ang)]
+            d.polygon(q, fill=_rgb255(COL_BUCKLE_IN))
+            d.line(q + q[:1], fill=_rgb255(COL_BUCKLE), width=5)
         img = np.asarray(pim).astype(float) / 255
     for _, cs in ms["wines"]:
         img[_fill_contours(cs[:1], sx, sy)] = COL_WINE
-    # 가방 자리(채점 제외 구역, 가방은 bag 부위): 천 색으로 비워 둔다
-    if name == "front":
-        img[_poly_mask(BAG_PATCH, TILE_W, TILE_H, sx, sy)] = COL_CLOTH
     cloth = np.zeros((TILE_H, TILE_W), bool)
     for _, cs, col in ms["panels"]:
         m = _fill_contours(cs, sx, sy)
         img[m] = col
         cloth |= m
     yy, xx = np.mgrid[0:TILE_H, 0:TILE_W]
-    for cx, cy, a, b, ang in (HIGHLIGHTS_FRONT if name == "front" else HIGHLIGHTS_BACK):
-        t = np.radians(ang)
-        dx, dy = xx / sx - cx, yy / sy - cy
-        u, vv = dx * np.cos(t) + dy * np.sin(t), -dx * np.sin(t) + dy * np.cos(t)
-        img[((u / a) ** 2 + (vv / b) ** 2 <= 1) & cloth] = COL_LIGHT
-    from PIL import Image, ImageDraw
+    for cx, cy, a, b, ang, r, g, bb in (SMUDGES_FRONT if front else SMUDGES_BACK):
+        img[_ell_mask(xx, yy, sx, sy, cx, cy, a, b, ang) & cloth] = (r, g, bb)
+    for cx, cy, a, b, ang in (HIGHLIGHTS_FRONT if front else HIGHLIGHTS_BACK):
+        img[_ell_mask(xx, yy, sx, sy, cx, cy, a, b, ang) & cloth] = COL_LIGHT
+    for cx, cy, a, b, ang in (STAINS_FRONT if front else STAINS_BACK):
+        img[_ell_mask(xx, yy, sx, sy, cx, cy, a, b, ang) & cloth] = COL_INK
+    if not front:
+        dark = ~cloth
+        for cx, cy, a, b, ang, r, g, bb in SCRATCH_BACK:
+            img[_ell_mask(xx, yy, sx, sy, cx, cy, a, b, ang) & dark] = (r, g, bb)
     pim = Image.fromarray(np.clip(img * 255 + 0.5, 0, 255).astype(np.uint8))
     d = ImageDraw.Draw(pim)
-    for x0, y0, x1, y1, x2, y2, wd, g in (FOLDS_FRONT if name == "front" else FOLDS_BACK):
+    for x0, y0, x1, y1, x2, y2, wd, g in (FOLDS_FRONT if front else FOLDS_BACK):
         col = tuple(int(255 * g * c / COL_CLOTH[1]) for c in COL_CLOTH)
         d.line([(x0 * sx, y0 * sy), (x1 * sx, y1 * sy), (x2 * sx, y2 * sy)], fill=col, width=max(2, int(round(wd * 1.5))))
+    _draw_details(d, DETAILS_FRONT if front else DETAILS_BACK, STUD_ROWS_FRONT if front else STUD_ROWS_BACK, sx, sy)
     img = np.asarray(pim).astype(float) / 255
     out = np.zeros((TILE_H, TILE_W, 4), np.uint8)
     out[..., :3] = np.clip(img * 255 + 0.5, 0, 255)
     out[..., 3] = alpha * 255
     # 투명한 곳의 색은 가장 가까운 불투명 색으로(경계에서 흰 테가 섞이지 않게)
-    from scipy import ndimage as ndi
     idx = ndi.distance_transform_edt(~alpha, return_distances=False, return_indices=True)
     out[..., :3] = out[..., :3][idx[0], idx[1]]
     return out
@@ -324,10 +457,52 @@ def cross_trim(spec, tiles):
 
 
 # ------------------------------------------------------------------ 형태
-def _dome(mask, t, r):
+def _tube(mask, t_max, m_per_px):
+    """줄마다 mask 의 왼끝·오른끝을 재서(위아래로 고르게 다듬고) 그 사이를 통의 반쪽 단면으로 세운 깊이(m).
+    단면: 가장자리 RIM_PX 폭은 얕게(외곽 먹선이 옆면에 늘어지지 않게), 그 안쪽은 타원. 위·아래 끝은 열린다."""
     from scipy import ndimage as ndi
-    d = np.minimum(ndi.distance_transform_edt(mask) / r, 1.0)
-    return ndi.gaussian_filter(t * np.sqrt(1 - (1 - d) ** 2), 5.0)
+    h, w = mask.shape
+    rows = np.nonzero(mask.any(1))[0]
+    out = np.zeros((h, w))
+    if len(rows) < 3:
+        return out
+    y0, y1 = rows[0], rows[-1]
+    xl = np.full(h, np.nan)
+    xr = np.full(h, np.nan)
+    for y in rows:
+        xs = np.nonzero(mask[y])[0]
+        xl[y], xr[y] = xs[0], xs[-1]
+    ys = np.arange(y0, y1 + 1)
+    ok = ~np.isnan(xl[ys])
+    xl, xr = np.interp(ys, ys[ok], xl[ys][ok]), np.interp(ys, ys[ok], xr[ys][ok])
+    k = min(31, max(3, (len(ys) // 4) * 2 + 1))
+    xl = ndi.gaussian_filter1d(ndi.median_filter(xl, k, mode="nearest"), 5, mode="nearest")
+    xr = ndi.gaussian_filter1d(ndi.median_filter(xr, k, mode="nearest"), 5, mode="nearest")
+    hw = np.maximum((xr - xl) / 2, 1.0)[:, None]
+    x = np.arange(w)[None, :]
+    e = np.minimum(x - xl[:, None], xr[:, None] - x)
+    rim = np.minimum(RIM_PX, 0.3 * hw)
+    s = np.clip((e - rim) / np.maximum(hw - rim, 1.0), 0, 1)
+    prof = np.where(e <= 0, 0.0, np.where(e < rim, RIM_DEPTH * e / rim,
+                                           RIM_DEPTH + (1 - RIM_DEPTH) * np.sqrt(1 - (1 - s) ** 2)))
+    t = np.minimum(t_max, 0.45 * 2 * hw * m_per_px)
+    out[y0:y1 + 1] = prof * t
+    return out
+
+
+def depth_field(spec, ms):
+    """정면 기준 그림 픽셀 격자 위의 '통 반쪽 깊이'(m). 앞판은 -깊이, 뒤판은 +깊이에 놓인다.
+    몸판은 줄 단위 통(위·아래가 열림), 소매는 칸 단위 통(소매 끝이 열림)이고 몸판에 붙는 쪽으로 얇아진다."""
+    from scipy import ndimage as ndi
+    w, h, fig = ms["w"], ms["h"], ms["fig"]
+    m = ms["view"]["m_per_px"]
+    sl, sr = _poly_mask(REGION_FRONT["sleeve_l"], w, h), _poly_mask(REGION_FRONT["sleeve_r"], w, h)
+    body = fig & ~sl & ~sr
+    d_body = _tube(body, T_BODY, m)
+    taper = np.clip(ndi.distance_transform_edt(~body) / SLEEVE_TAPER_PX, SLEEVE_TAPER_MIN, 1.0)
+    d_sl = _tube((fig & sl).T, T_SLEEVE, m).T * taper
+    d_sr = _tube((fig & sr).T, T_SLEEVE, m).T * taper
+    return ndi.gaussian_filter(np.maximum(d_body, np.maximum(d_sl, d_sr)), 3.0)
 
 
 def _sheet(spec, name, cells, step, depth_fn, u_off, obj_verts, obj_faces, obj_uvs):
@@ -376,44 +551,76 @@ def build(spec):
     img = partlib.image_from_array(spec["part"], "outfit_atlas", atlas)
     mat = partlib.flat_material("outfit_mat", image=img, use_alpha=True)
 
-    names = ["inner", "skirt", "robe", "sleeve_l", "sleeve_r", "cape", "harness", "straps"]
+    field = depth_field(spec, geo["front"])          # 정면 픽셀 격자 위의 통 깊이
+    fh, fw = field.shape
+    vf, vb = partlib.get_view(spec, "front"), partlib.get_view(spec, "back")
+
+    names = ["inner", "skirt", "robe", "hem", "sleeve_l", "sleeve_r", "cape", "harness", "straps"]
     data = {n: ([], [], []) for n in names}
     for name, u_off in (("front", 0.0), ("back", 0.5)):
         ms = geo[name]
         w, h, fig = ms["w"], ms["h"], ms["fig"]
+        front = name == "front"
         reg = {k: _poly_mask(p, w, h) if p else np.zeros((h, w), bool)
-               for k, p in (REGION_FRONT if name == "front" else REGION_BACK).items()}
+               for k, p in (REGION_FRONT if front else REGION_BACK).items()}
         figd = ndi.binary_dilation(fig, _disk(2))
+        if not front:   # 뒷면 판은 정면 실루엣 안쪽만 쓴다(cross_trim 과 같은 범위)
+            a = tiles["back"][..., 3] > 127
+            small = np.asarray(__import__("PIL.Image", fromlist=["Image"]).fromarray(a).resize((w, h)))
+            figd &= ndi.binary_dilation(small, _disk(3))
         sl, sr = reg["sleeve_l"], reg["sleeve_r"]
-        body = fig & ~sl & ~sr
-        d_body = _dome(body, T_BODY, R_BODY)
-        d_sl = _dome(fig & sl, T_SLEEVE, R_SLEEVE)
-        d_sr = _dome(fig & sr, T_SLEEVE, R_SLEEVE)
-        base = np.maximum(d_body, np.maximum(d_sl, d_sr))
 
-        def at(arr):
-            return lambda px, py: float(arr[min(int(py), h - 1), min(int(px), w - 1)])
+        def base(px, py, front=front):
+            """그 각도의 픽셀 -> 같은 월드 자리의 통 깊이. 뒷면은 좌우를 뒤집어 정면 격자에서 읽는다."""
+            if front:
+                fx, fy, bump = px, py, 0.0
+            else:
+                fx = vf["origin_px"][0] - (px - vb["origin_px"][0])
+                fy = vf["origin_px"][1] + (py - vb["origin_px"][1])
+                cx, cy, rx, ry, bh = HOOD_BUMP
+                bump = bh * max(0.0, 1 - ((px - cx) / rx) ** 2 - ((py - cy) / ry) ** 2) ** 0.5
+            return float(field[int(min(max(fy, 0), fh - 1)), int(min(max(fx, 0), fw - 1))]) + bump
 
         s = STEP_CLOTH
         act = _cells(figd, s)
+        nj = act.shape[0]
         c_sl, c_sr = _center_in(sl, s, act.shape), _center_in(sr, s, act.shape)
-        c_under = _center_in(reg["inner"] | reg["skirt"], s, act.shape)
         c_inner = _center_in(reg["inner"], s, act.shape)
+        c_skirt = _center_in(reg["skirt"], s, act.shape)
+        c_lining = _center_in(reg["lining"], s, act.shape)
+        c_under = c_inner | c_skirt
+        c_cape = act & _center_in(reg["cape"], s, act.shape)
         c_body = act & ~c_sl & ~c_sr
-        args = (u_off,)
-        _sheet(spec, name, act & c_sl, s, at(d_sl), u_off, *data["sleeve_l"])
-        _sheet(spec, name, act & c_sr, s, at(d_sr), u_off, *data["sleeve_r"])
-        _sheet(spec, name, c_body & ~c_under, s, at(d_body), u_off, *data["robe"])
-        under = np.maximum(d_body * UNDER_SCALE - UNDER_BACK, 0.0)
+        low = (np.arange(nj)[:, None] * s + s // 2 > HEM_Y) & np.ones_like(act)
+        # 케이프가 완전히 덮는 칸에는 로브를 두지 않는다(케이프 가장자리 한 칸은 겹쳐 둔다)
+        hidden = ndi.binary_erosion(c_cape, np.ones((3, 3), bool))
+        c_robe = c_body & ~c_under & ~c_lining & ~hidden
+        _sheet(spec, name, act & c_sl, s, base, u_off, *data["sleeve_l"])
+        _sheet(spec, name, act & c_sr, s, base, u_off, *data["sleeve_r"])
+        _sheet(spec, name, c_robe & ~low, s, base, u_off, *data["robe"])
+        _sheet(spec, name, c_robe & low, s, base, u_off, *data["hem"])
+        # 열린 앞자락 사이로 보이는 로브 뒤판 안쪽(정면 그림의 안감 자리): 몸 뒤쪽 깊이에 둔다
+        _sheet(spec, name, act & c_lining, s, lambda px, py: -LINING_BACK * base(px, py), u_off, *data["hem"])
+        # 이너·스커트: 로브 앞자락보다 GAP_INNER 물러난 속 통. 로브 밑으로 한 칸 들어가 있다
         grow = ndi.binary_dilation(c_under, np.ones((3, 3), bool)) & c_body
-        gi = grow & (c_inner | (~c_under & (np.arange(act.shape[0])[:, None] * s < 425)))
-        _sheet(spec, name, gi, s, at(under), u_off, *data["inner"])
-        _sheet(spec, name, grow & ~gi, s, at(under), u_off, *data["skirt"])
-        _sheet(spec, name, act & _center_in(reg["cape"], s, act.shape), s, at(base + OFF_CAPE), u_off, *data["cape"])
+        gi = grow & (c_inner | (~c_under & (np.arange(nj)[:, None] * s < 425)))
+
+        def under(px, py):
+            return max(base(px, py) - GAP_INNER, 0.0)
+
+        def pleat(px, py):
+            return max(under(px, py) - PLEAT_AMP + PLEAT_AMP * np.cos(np.pi * px / s), 0.0)
+
+        _sheet(spec, name, gi, s, under, u_off, *data["inner"])
+        if front:   # 이너의 등 쪽 반(로브 뒤판 안에 숨는다)
+            _sheet(spec, name, gi, s, lambda px, py: -under(px, py), u_off, *data["inner"])
+        _sheet(spec, name, grow & ~gi, s, pleat, u_off, *data["skirt"])
+        _sheet(spec, name, c_cape, s, lambda px, py: base(px, py) + OFF_CAPE, u_off, *data["cape"])
         g = STEP_GEAR
         actg = _cells(figd, g)
         for key, off in (("harness", OFF_HARNESS), ("straps", OFF_STRAPS)):
-            _sheet(spec, name, actg & _center_in(reg[key], g, actg.shape), g, at(base + off), u_off, *data[key])
+            _sheet(spec, name, actg & _center_in(reg[key], g, actg.shape), g,
+                   lambda px, py, off=off: base(px, py) + off, u_off, *data[key])
 
     objs = {}
     for n in names:

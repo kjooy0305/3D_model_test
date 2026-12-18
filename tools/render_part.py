@@ -159,7 +159,7 @@ def main():
     # 3) 비스듬한 각도(입체 구조 확인용): 기준 각도에서 +40도, -140도
     for name, dyaw in (("quarter", 40), ("quarter_back", -140)):
         aim(cam, v0, yaw=v0["yaw"] + dyaw, scale=1.3)
-        k = min(1.0, 700 / max(w, h))
+        k = min(2.0, max(min(1.0, 700 / max(w, h)), 420 / min(w, h)))   # 길쭉한 부위도 짧은 변 420px 이상
         render(sc, os.path.join(out, name + ".png"), int(w * k), int(h * k))
 
     # 4) 웹 확인용 GLB
