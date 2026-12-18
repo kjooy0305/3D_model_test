@@ -34,10 +34,14 @@ NEAR_SHAFT_Z = 0.058   # 접힌 깃 높이만(그 아래 흰 안감 줄은 옆 �
 NEAR_TOE_DEG = 18      # 앞코 높이(NEAR_TOE_Z 아래)의 +X 쪽 앞 끝 칸. -1(옆 판)로 하면 옆 +1.3, 앞 -1.6 / 36 이면 옆 -7.8, 앞 +2.6 (4회차에 재 봄)
 NEAR_TOE_Z = -0.050
 BACK_CX_PX = 80        # 뒤 그림에서 발목 통의 가운데(통이 5~150px 에 그려져 있다). 뒤 판은 이 줄을 형태의 x=0 에 맞춘다
-RIM_DROP = 0.012       # 입구 테두리가 안쪽 앞(-X, 앞) 대각선으로 이만큼 낮다(옆·앞 윤곽은 그대로, 비스듬히 보면 통 안이 보인다)
-RIM_DROP_DEG = 215
-RIM_DROP_POW = 4       # 클수록 낮아지는 구간이 좁다(정면 가운데는 1.3mm 만 내려가 옆 그림의 깃 윗선이 안 깎인다)
+RIM_DROP = 0.016       # 입구 테두리가 안쪽 앞(-X, 앞) 대각선으로 이만큼 낮다(옆·앞 윤곽은 그대로, 비스듬히 보면 통 안이 보인다)
+RIM_DROP_DEG = 225
+RIM_DROP_POW = 8       # 클수록 낮아지는 구간이 좁다(정면 가운데는 1.3mm 만 내려가 옆 그림의 깃 윗선이 안 깎인다)
 RIM_DROP_SPAN = 0.040  # 테두리에서 이 높이 아래까지 줄을 나눠 내린다
+# 바깥 옆(+X) 테두리의 파임: 옆 그림에서 깃 자락 사이로 안쪽 흰 안감이 보이는 자리(옆 그림 305~342, 38~60px).
+# (단면 각도, 내리는 깊이 m). 사이는 곧게 잇는다. 파인 자리로 보이는 건너편 안벽은 옆 판 그림을 그대로 받으므로
+# 옆 렌더는 한 픽셀도 안 바뀌고, 비스듬히 보면 통이 뚫려 있는 것이 보인다.
+RIM_NOTCH = ((-36.0, 0.0), (-18.0, 0.004), (0.0, 0.0085), (18.0, 0.0105), (36.0, 0.005), (54.0, 0.0))
 TONGUE_HALF_W = 0.008  # 혀: 입구 안 앞쪽에 선 판
 TONGUE_Z = (-0.030, -0.001)     # 테두리 높이 기준 아래·위 끝
 RIBBON_EDGE_PX = 8     # 리본 가장자리에서 이 거리 안쪽부터 다 부푼다(가장자리는 몸통에 붙어 베개 모양)
@@ -52,7 +56,7 @@ TREAD_RAMP_PX = (238, 251)     # 앞 밑창 바닥이 굽 쪽으로 비스듬히
 # 굽은 뒤 그림에서 네모난 덩어리라 조금만 깎는다
 SOLE_BEVEL = ((0.55, 0.45, 0.05), (1.0, 1.0, 0.15))
 SOLE_BEVEL_MAX_PY = 426        # 앞 그림에서 폭을 읽는 맨 아래 줄
-FRONT_TOP_CLAMP_PY = 70        # 앞 그림: 이 위는 입구가 둥글게 보이는 원근이라 이 줄의 폭을 쓴다
+FRONT_TOP_CLAMP_PY = 46        # 앞 그림: 이 위는 입구가 둥글게 보이는 원근이라 이 줄의 폭을 쓴다(5회차: 70 → 46, 46~70 줄은 그림 폭대로 좁아진다)
 BACK_TOP_CLAMP_PY = 78
 BOTTOM_CLAMP_Z = -0.084        # 이 아래는 폭을 고정(바닥은 평평)
 RIBBON_ROWS_PY = (148, 230)    # 옆 그림에서 리본이 뒤로 튀어나온 줄(몸통 외곽은 위아래를 이어서 쓴다)
@@ -104,7 +108,8 @@ C_VAMP_HI = (150, 137, 141)    # 옆: 발등 번들거림
 C_STRAP_HI = (136, 128, 133)   # 옆: 발등 띠 윗면의 밝은 곳
 C_SOLE = (72, 66, 73)          # 밑창
 C_ARCH = (46, 42, 48)          # 굽 앞면 그늘
-C_STRIP = (118, 104, 108)       # 뒤축 덧댐 띠
+C_STRIP = (82, 75, 81)         # 뒤축 덧댐 띠(뒤 그림 60~76, 110~360 에서 잼. 4회차 값 118,104,108 은 너무 밝았다)
+C_STRIP_SIDE = (118, 104, 108)  # 뒤축 덧댐 띠가 옆 판에 비치는 가장자리(옆 그림 뒤축 끝의 번들거림 쪽 색)
 C_LOOP = (70, 62, 70)          # 뒤 고리
 C_RIB = (104, 54, 70)          # 리본
 C_RIB_SH = (45, 25, 31)        # 리본 주름 그늘
@@ -119,6 +124,7 @@ C_B_BASE = (78, 71, 78)        # 뒤: 바탕
 C_B_SHAFT = (96, 86, 94)       # 뒤: 발목 통
 C_B_BUCKLE = (141, 139, 142)   # 뒤: 버클 은색
 C_B_LINING = (229, 224, 228)   # 뒤: 띠 아래 흰 안감
+C_B_EDGE = (175, 168, 174)     # 뒤: 뒤꿈치 왼쪽 가장자리의 밝은 띠(뒤 그림 18~34, 270~350)
 
 # ---- 옆 그림에서 잰 선(px)
 SOLE_LINE_SIDE = [(2, 386), (30, 392), (60, 397), (150, 402), (230, 400), (280, 388), (300, 372), (320, 356),
@@ -252,11 +258,12 @@ DRAW = {
         # 뒤 고리의 세로 구멍과 가로 살(고리는 형태, 구멍은 그림)
         ("line", [(74, 22), (74, 40)], 13, C_SHADOW),
         ("ring", (74, 31), 7, 10, 0, 2, C_STRIP),
-        ("line", [(67, 60), (81, 60)], 3, INK),
-        ("line", [(67, 72), (81, 72)], 3, INK),
-        ("line", [(67, 84), (81, 84)], 3, INK),
+        ("line", [(65, 48), (83, 48)], 3, INK),
+        ("line", [(65, 66), (83, 66)], 3, INK),
+        ("line", [(66, 84), (82, 84)], 3, INK),
+        ("line", [(67, 102), (81, 102)], 3, INK),
         ("line", [(40, 262), (60, 238), (100, 233), (135, 270), (148, 330), (150, 370)], 4, INK),
-        ("line", [(38, 264), (26, 300), (24, 345), (30, 362)], 4, C_GREY),
+        ("line", [(40, 264), (30, 300), (28, 345), (32, 362)], 8, C_B_EDGE),
         ("line", [(18, 383), (18, 431)], 3, C_HI),
         ("line", [(85, 42), (125, 60), (140, 95), (146, 140)], 4, C_GREY),
         # 발목 띠의 넓은 은색 버클(기준 48~118, 172~206), 그 오른쪽 끝의 흰 번들거림
@@ -402,7 +409,9 @@ class Shape:
         if z <= lo:
             return z
         k = max(0.0, math.cos(math.radians(deg - RIM_DROP_DEG))) ** RIM_DROP_POW
-        return z - RIM_DROP * k * (z - lo) / (self.z_top - lo)
+        d = (deg + 180.0) % 360.0 - 180.0
+        notch = float(np.interp(d, [a for a, _ in RIM_NOTCH], [b for _, b in RIM_NOTCH], left=0.0, right=0.0))
+        return z - (RIM_DROP * k + notch) * (z - lo) / (self.z_top - lo)
 
     def at(self, z):
         z = min(max(z, self.z_bot), self.z_top)
@@ -590,7 +599,11 @@ def build_body_and_sole(spec, sh):
     inner_top = tilt(sh.ring(zt, -RIM_INSET))
     inner_bot = sh.ring(zt - RIM_DEPTH, -RIM_INSET - 0.001)
     body.band(top, inner_top, "rim")
-    body.band(inner_bot, inner_top, "inner")       # 안쪽을 보는 면
+    for i in range(N_RING):                        # 안쪽을 보는 면
+        j = (i + 1) % N_RING
+        mid = 360.0 * (i + 0.5) / N_RING
+        # 건너편(-X 쪽) 안벽은 옆 판 그림을 받는다: 바깥 옆 테두리의 파임(RIM_NOTCH) 너머로 옆 카메라에 보이는 면
+        body.add([inner_bot[i], inner_bot[j], inner_top[j], inner_top[i]], "side" if 90 < mid < 270 else "inner")
     body.fan(inner_bot, True, "inner")
     # 혀: 입구 안 앞쪽에 선 판(끈 띠 뒤). 테두리 위로 조금 올라온다
     tx = LACE_X_MM / 1000
@@ -835,6 +848,8 @@ def paint_atlas(spec, sh, elem_polys, rb):
                     continue
                 proj.append((kind, col, [sh.panel_px(p, name) for p in q]))
             for kind, col, pp in proj:
+                if kind == "strip" and name != "back":
+                    col = C_STRIP_SIDE
                 d.polygon([T(p) for p in pp], fill=tuple(col) + (255,))
             for kind, col, pp in proj:     # 가장자리 선(길이 방향 변만)
                 for a, b in ((pp[0], pp[1]), (pp[3], pp[2])) if kind == "strap" else ((pp[1], pp[2]), (pp[3], pp[0])):

@@ -2,14 +2,15 @@
 
 만드는 방법 (RULES 6번 범위 안에서)
 1. 기준 그림에서 **재는 것**
-   - 옷 전체 실루엣(바깥 윤곽 1개, 흰 배경이 아닌 곳).
-   - 이름 붙인 요소(ELEMENTS_*)마다 바깥 윤곽 1개 + 안쪽 면 4개까지. 요소의 위치는 손으로 고른
-     씨앗 픽셀(seed)로 정하고, 먹선(밝기 0.45) 한 단계로만 가른 천 조각의 윤곽(구멍 포함)을 딴다.
-   - 와인색 요소(WINE_*)도 같은 식(바깥 1 + 면 4 이하).
-   - 요소별 대표색(중앙값) 하나씩, 밝은 얼룩 타원(HIGHLIGHTS_*)의 중심·반지름·각도.
-2. 텍스처는 그 수치로 **새로 그린다**: 실루엣을 어두운 색으로 칠하고(= 먹선과 검은 옷감),
-   그 위에 천 조각을 대표색 한 가지로 칠하고, 밝은 얼룩 타원을 얹는다. 기준 그림 픽셀은 붙이지 않는다.
-   밝기를 여러 단으로 나눠 안쪽까지 따는 벡터화는 하지 않는다(요소 안의 명암은 타원 상수뿐).
+   - 옷 전체 실루엣(바깥 윤곽 1개, 흰 배경이 아닌 곳). 요소(옷 판 7개: 소매 좌·우, 케이프, 후드 안, 로브 몸판,
+     자락, 안감)의 경계는 손으로 잰 REGION_* 다각형이다.
+   - 요소마다 밝은 천 면의 윤곽을 넓이 큰 순으로 4개까지(FACES_PER_ELEMENT). 면 안의 가는 먹선은 메워 한 면으로
+     보고 구멍도 메운다(measure). 요소 이름을 조각마다 나누지 않는다.
+   - 와인색 면(끈·술)은 straps 요소의 면으로 4개까지(WINE_*).
+   - 면별 대표색(중앙값) 하나씩.
+2. 텍스처는 그 수치로 **새로 그린다**: 실루엣을 어두운 색으로 칠하고(= 바깥 먹선과 검은 옷감),
+   그 위에 천 면을 대표색 한 가지로 칠한다. 면 안의 솔기·접힘 선(SEAMS/FOLDS), 먹 얼룩(STAINS/BLOTS), 회색 번짐(SMUDGES),
+   띠(STRIPS), 버클·주름·장식(DETAILS/WAIST/PLEAT)은 모두 위쪽 상수(선·타원·다각형)로 그린다. 기준 그림 픽셀은 붙이지 않는다.
 3. 형태: 각도(정면·뒷면)마다 격자 판을 만들고, 부위 영역(REGION_* 다각형, 손으로 잰 것)별로
    가장자리에서 0 이 되는 볼록한 두께(dome)를 줘서 앞판·뒤판이 가장자리에서 만나는 통으로 세운다.
    소매·몸판·케이프·이너·스커트·하네스·끈은 서로 다른 물체다.
@@ -24,74 +25,22 @@ import numpy as np
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "tools"))
 import partlib  # noqa: E402
 
-# ------------------------------------------------------------------ 요소 표 (씨앗 픽셀)
-# 천 조각: (바깥 윤곽 씨앗, [안쪽 면 씨앗 4개까지])
-ELEMENTS_FRONT = {
-    "hood_edge_r":        ((289, 91), []),
-    "hood_edge_l":        ((494, 101), []),
-    "hood_edge_l_fold":   ((440, 119), []),
-    "cape_l":             ((543, 214), []),
-    "sleeve_r":           ((191, 330), []),                     # 그림 왼쪽 = 캐릭터 오른팔(어깨 덮개 포함)
-    "sleeve_r_cuff_fold": ((71, 380), []),
-    "hem_edge_r":         ((97, 701), []),                      # 오른 자락의 바깥 가장자리 조각
-    "sleeve_l":           ((607, 376), []),
-    "sleeve_l_inner":     ((532, 342), []),
-    "robe_front_r":       ((175, 687), []),
-    "robe_front_r_inner": ((246, 778), []),
-    "robe_front_r_hem":   ((143, 882), []),
-    "lapel_r_low":        ((292, 380), []),
-    "lapel_r_up":         ((305, 237), []),
-    "robe_front_l":       ((493, 743), []),
-    "robe_front_l_side":  ((626, 762), []),
-    "robe_front_l_hem":   ((646, 880), []),
-    "lapel_l_low":        ((502, 323), []),
-    "lapel_l_up":         ((490, 218), []),
-    "robe_lining_r":      ((328, 794), []),
-    "robe_lining_l":      ((420, 795), []),
-    "robe_lining_mid":    ((385, 799), []),
-    "robe_lining_r_low":  ((316, 910), []),
-    "robe_lining_l_low":  ((431, 908), []),
-    "chest_r":            ((324, 340), []),
-    "waist_r":            ((294, 519), []),
-    "chest_mid":          ((419, 309), []),
-    "chest_l":            ((471, 309), []),
-    "collar_l":           ((454, 206), []),
-}
-ELEMENTS_BACK = {
-    "hood":               ((310, 160), []),
-    "hood_rim":           ((437, 114), []),
-    "cape_back_l":        ((182, 221), []),
-    "cape_back_r":        ((489, 225), []),
-    "cape_back_r_edge":   ((540, 237), []),
-    "sleeve_l":           ((100, 444), []),                     # 뒷면 그림 왼쪽 = 캐릭터 왼팔
-    "sleeve_l_edge":      ((27, 453), []),
-    "sleeve_l_top":       ((178, 341), []),
-    "shorts_edge":        ((87, 685), []),                      # 하의 왼쪽 가장자리의 흰 조각
-    "sleeve_r":           ((549, 372), []),
-    "sleeve_r_low":       ((528, 525), []),
-    "sleeve_r_tail":      ((550, 616), []),
-    "robe_back_l":        ((221, 510), []),
-    "robe_back_mid":      ((297, 684), []),
-    "robe_back_mid_low":  ((280, 800), []),
-    "robe_back_mid_slit": ((261, 793), []),
-    "robe_back_r":        ((482, 714), []),
-    "robe_back_r_up":     ((398, 543), []),
-    "robe_back_r_hem":    ((495, 887), []),
-    "robe_back_r_hem_in": ((424, 927), []),
-    "center_band":        ((336, 496), []),
-}
-# 와인색(안감·끈): (바깥 씨앗, [면 씨앗])
+# ------------------------------------------------------------------ 윤곽을 따는 범위 (RULES 6번)
+# 요소 = 옷 판 7개(element_masks). 요소마다 바깥 윤곽은 옷 전체 실루엣을 REGION_* 다각형으로 가른 것이고,
+# 안쪽 면은 요소당 FACES_PER_ELEMENT 개까지만 딴다(넓이 큰 순). 그 밖의 선·얼룩·그늘은 모두 아래 상수로 그린다.
+FACES_PER_ELEMENT = 4
+FACE_MIN_AREA = 400                # 이보다 작은 조각은 면으로 따지 않는다(px)
+LINE_CLOSE_R = 3                   # 면 안의 먹선(굵기 6px 이하)은 메워서 한 면으로 본다
+FACE_SIMPLIFY_PX = 1.5             # 면 윤곽 단순화(붓 자국 톱니를 옮기지 않게)
+# 와인색 면(안감·술·끈): 어느 요소의 면인지와 씨앗 픽셀. 요소당 4개 이하
 WINE_FRONT = {
-    "hood_lining":   ((371, 40), [(457, 51), (305, 62)]),
-    "chest_tassels": ((456, 320), [(472, 384), (488, 297)]),
-    "belt_bits":     ((304, 485), [(307, 424)]),
+    "straps": [(456, 320), (472, 384), (488, 297), (304, 485)],   # 가슴 술 3 + 허리 아래 끈
 }
 WINE_BACK = {
-    "hood_lining":   ((331, 60), [(412, 83), (259, 89)]),
-    "tie":           ((333, 284), [(302, 266), (366, 325), (380, 317), (367, 293)]),
+    "straps": [(333, 284), (302, 266), (366, 325), (380, 317)],   # 등 가운데 매듭 끈
 }
 # 밝은 얼룩(빛 받은 면) 타원: (중심 x, 중심 y, 긴 반지름, 짧은 반지름, 각도°) — 밝기 0.87 넘는 덩어리를 재서 적은 값
-HIGHLIGHTS_FRONT = [(385, 782, 35, 11, 90), (95, 703, 35, 9, 109), (418, 309, 32, 8, 81), (236, 421, 18, 11, 124), (204, 296, 24, 8, 54)]
+HIGHLIGHTS_FRONT = [(385, 782, 35, 11, 90), (418, 309, 32, 8, 81), (236, 421, 18, 11, 124), (204, 296, 24, 8, 54)]
 HIGHLIGHTS_BACK = [(245, 624, 26, 10, -147), (280, 574, 18, 11, 133), (295, 121, 28, 7, -159), (237, 510, 19, 10, 71), (373, 173, 17, 11, 156)]
 # 천 위의 주름선·솔기선: (시작 x, y, 가운데 x, y, 끝 x, y, 굵기 px, 밝기) — 기준 그림에서 긴 것부터 재서 적은 값
 FOLDS_FRONT = [
@@ -209,12 +158,6 @@ DETAILS_FRONT = [
     ("rect", 341, 302, 18, 22, 0, COL_WINE),                                                       # 왼쪽 작은 술
     ("ell", 297, 730, 70, 10, 90, COL_WINE_DARK), ("line", 297, 664, 297, 790, 1.5, COL_INK),      # 매달린 긴 술
     # 스커트 주름: 기준 그림에서 하나씩 잰 선(길이·기울기가 서로 다르다. 아래로 갈수록 벌어진다) + 옆의 밝은 줄, 단 접힘선
-    ("line", 322, 548, 314, 678, 1.6, COL_INK), ("line", 326, 552, 319, 672, 3.0, COL_PLEAT_HI),
-    ("line", 345, 500, 342, 650, 2.0, COL_INK), ("line", 349, 520, 347, 644, 3.0, COL_PLEAT_HI),
-    ("line", 366, 566, 369, 686, 1.6, COL_INK),
-    ("line", 383, 530, 388, 574, 2.4, COL_INK), ("line", 392, 532, 388, 574, 1.6, COL_INK),
-    ("line", 400, 545, 408, 690, 1.6, COL_INK), ("line", 404, 560, 411, 684, 3.0, COL_PLEAT_HI),
-    ("line", 345, 646, 400, 649, 1.6, COL_INK),
     ("line", 374, 688, 378, 742, 3.0, COL_INK),                                                    # 밑단 아래로 늘어진 실
     # 가방 뒤 자리의 천 주름(가방이 덮는 곳)
     ("line", 440, 440, 470, 590, 2.5, COL_BAG_FOLD), ("line", 500, 430, 540, 585, 2.5, COL_BAG_FOLD),
@@ -243,6 +186,116 @@ DETAILS_BACK = [
 ]
 STUD_ROWS_BACK = [(444, 455, 505, 12, 2.0, COL_STUD)]
 
+# ---- 5회차에 보탠 상수 ----
+# 천 면 안의 솔기·접힘 먹선: (시작 x, y, 가운데 x, y, 끝 x, y, 굵기 px). 면을 한 덩어리로 딴 뒤 빠진 먹선을 긴 것부터 재서 적었다
+# 먹 얼룩(BLOTS): (중심 x, y, 긴 반지름, 짧은 반지름, 각도°)
+SEAMS_FRONT = [
+    (374, 721, 371, 790, 367, 869, 2.4),
+    (596, 244, 556, 281, 523, 303, 3.8),
+    (318, 297, 311, 347, 306, 379, 3.7),
+    (73, 863, 110, 864, 152, 866, 3.4),
+    (84, 781, 72, 819, 62, 853, 1.9),
+    (547, 122, 524, 138, 491, 168, 4.2),
+    (168, 247, 192, 267, 221, 291, 2.7),
+    (554, 130, 568, 155, 585, 187, 4.8),
+    (266, 192, 261, 226, 258, 255, 5.0),
+    (544, 131, 539, 153, 529, 191, 1.6),
+    (532, 300, 536, 325, 542, 361, 1.9),
+    (291, 194, 290, 237, 291, 253, 2.4),
+    (213, 700, 209, 725, 207, 756, 2.4),
+    (449, 862, 453, 892, 457, 917, 2.5),
+    (392, 698, 391, 726, 396, 752, 5.0),
+    (521, 250, 518, 277, 516, 304, 1.7),
+    (582, 809, 587, 834, 593, 862, 1.5),
+    (676, 867, 655, 870, 625, 874, 2.9),
+    (121, 660, 116, 675, 106, 708, 2.4),
+    (289, 496, 283, 521, 280, 545, 4.2),
+    (498, 205, 504, 234, 506, 253, 2.8),
+    (518, 337, 526, 353, 540, 380, 3.5),
+    (206, 164, 197, 184, 178, 203, 1.5),
+    (430, 295, 433, 311, 432, 343, 2.5),
+    (112, 698, 102, 726, 96, 743, 4.5),
+    (513, 320, 514, 343, 520, 366, 5.0),
+    (428, 682, 430, 704, 433, 727, 2.3),
+    (244, 703, 239, 727, 235, 744, 2.0),
+    (283, 333, 281, 349, 278, 374, 1.7),
+    (639, 646, 638, 662, 644, 686, 3.1),
+    (460, 599, 461, 619, 463, 639, 1.5),
+    (257, 826, 255, 844, 254, 865, 1.5),
+    (318, 897, 336, 900, 356, 901, 1.5),
+    (185, 472, 177, 489, 170, 506, 1.5),
+    (219, 116, 210, 132, 204, 146, 2.7),
+    (383, 713, 382, 729, 385, 746, 4.6),
+    (641, 300, 650, 319, 656, 329, 4.2),
+    (204, 516, 196, 530, 188, 544, 3.0),
+    (446, 895, 433, 896, 415, 896, 1.5),
+    (400, 813, 402, 832, 401, 844, 3.0),
+    (228, 284, 237, 298, 248, 307, 4.8),
+]
+BLOTS_FRONT = [(470, 215, 30, 8, 83), (232, 374, 26, 9, 111), (423, 453, 17, 8, 71), (435, 443, 15, 8, 73), (302, 279, 20, 8, 117), (682, 833, 11, 6, 85), (429, 285, 13, 10, 50), (280, 413, 11, 5, 154), (639, 317, 10, 6, -135), (161, 863, 25, 4, -167), (608, 839, 15, 4, 78), (442, 225, 15, 3, 84), (356, 117, 9, 5, -161), (155, 242, 11, 5, -163), (555, 128, 10, 6, -159), (407, 121, 9, 5, 163)]
+SEAMS_BACK = [
+    (327, 407, 331, 558, 327, 663, 5.0),
+    (309, 484, 298, 575, 307, 677, 5.0),
+    (548, 250, 514, 280, 473, 313, 2.7),
+    (312, 374, 312, 428, 308, 470, 3.1),
+    (121, 253, 152, 278, 195, 310, 2.7),
+    (172, 298, 170, 346, 175, 390, 2.3),
+    (403, 105, 407, 149, 414, 179, 5.0),
+    (259, 741, 252, 781, 249, 814, 3.5),
+    (224, 521, 224, 563, 223, 594, 1.5),
+    (130, 528, 121, 557, 110, 596, 4.5),
+    (269, 779, 269, 804, 264, 848, 3.8),
+    (538, 634, 541, 656, 549, 702, 2.0),
+    (229, 411, 234, 426, 227, 469, 4.8),
+    (110, 279, 97, 301, 88, 329, 2.9),
+    (485, 308, 485, 336, 485, 362, 3.3),
+    (150, 470, 141, 500, 134, 520, 3.4),
+    (560, 280, 570, 312, 575, 331, 1.5),
+    (357, 397, 357, 418, 360, 449, 2.8),
+    (469, 231, 466, 258, 464, 282, 1.5),
+    (155, 206, 149, 232, 142, 254, 1.6),
+    (487, 861, 516, 861, 534, 864, 2.2),
+    (409, 563, 411, 585, 413, 605, 1.6),
+    (186, 311, 185, 330, 186, 351, 1.5),
+    (152, 205, 147, 221, 142, 243, 2.0),
+    (170, 156, 162, 181, 158, 194, 3.3),
+    (521, 221, 527, 237, 532, 258, 2.3),
+    (59, 496, 73, 515, 82, 527, 2.6),
+    (254, 818, 250, 840, 253, 856, 5.0),
+    (420, 564, 424, 584, 424, 601, 5.0),
+    (346, 614, 349, 637, 350, 650, 1.9),
+    (413, 735, 414, 750, 418, 770, 2.6),
+    (313, 327, 312, 352, 312, 362, 1.8),
+    (277, 715, 276, 728, 276, 749, 1.6),
+    (109, 598, 100, 612, 90, 624, 3.9),
+    (510, 573, 513, 587, 518, 604, 1.5),
+    (274, 764, 276, 782, 275, 796, 3.8),
+    (519, 609, 536, 625, 542, 630, 5.0),
+    (434, 893, 435, 907, 438, 923, 3.5),
+]
+BLOTS_BACK = [(516, 551, 19, 17, 88), (248, 122, 22, 13, -138), (441, 798, 30, 8, 88), (208, 629, 21, 11, -174), (337, 363, 24, 8, 98), (523, 203, 25, 7, 54), (616, 392, 13, 10, 74), (292, 642, 14, 10, 52), (103, 521, 12, 8, 81), (396, 136, 16, 6, 78), (152, 191, 15, 6, 118), (331, 412, 15, 4, 82), (209, 605, 9, 6, 76), (315, 164, 7, 6, -166), (338, 244, 11, 7, 161), (40, 451, 9, 5, 81)]
+BLOT_MAX_B, BLOT_MIN_RATIO = 7, 2.0   # 둥글고 큰 얼룩은 물방울무늬처럼 보여 그리지 않는다(길쭉한 찢김·먹 자국만)
+# 뒷면 후드 안감(와인색) 다각형과 그 위 문양(세로 줄 + 마름모)
+HOOD_WINE_BACK = [(230, 63), (277, 17), (377, 13), (403, 47), (440, 57), (417, 90), (363, 110), (330, 113), (283, 107), (250, 83)]
+COL_WINE_PALE = (0.72, 0.52, 0.56)
+HOOD_MARK_BACK = [("line", 330, 18, 330, 104, 1.6, COL_WINE_PALE), ("rect", 330, 45, 12, 12, 45, COL_WINE_PALE),
+                  ("rect", 330, 45, 5, 5, 45, COL_WINE)]
+# 스커트 주름: 주름 경계선의 (위 x, 아래 x). 위 y = PLEAT_Y0, 아래 y 는 주름마다 PLEAT_HEM 만큼 들쭉날쭉. 주름 면은 왼쪽이 어둡고 오른쪽이 밝다
+PLEAT_Y0 = 548
+PLEAT_EDGES = [(300, 288), (322, 314), (345, 342), (366, 369), (385, 390), (402, 409), (418, 425)]
+PLEAT_HEM = [686, 694, 688, 696, 689, 693]
+COL_PLEAT_LO = (0.215, 0.195, 0.215)
+COL_PLEAT_HI2 = (0.315, 0.295, 0.32)
+# 허리: 가죽띠(와인색 띠 밑), 골 진 버클 판, 왼 허리띠 끝의 버클 고리
+WAIST_FRONT = [
+    ("rect", 385, 428, 170, 9, 0, COL_LEATHER), ("line", 300, 433, 470, 433, 1.6, COL_INK),
+    ("rect", 392, 411, 44, 20, 0, COL_SHORTS_BRUSH), ("line", 378, 402, 378, 420, 1.5, COL_INK), ("line", 386, 402, 386, 420, 1.5, COL_INK),
+    ("line", 394, 402, 394, 420, 1.5, COL_INK), ("line", 402, 402, 402, 420, 1.5, COL_INK), ("line", 410, 402, 410, 420, 1.5, COL_INK),
+    ("rect", 281, 430, 15, 40, 14, COL_INK), ("rect", 281, 430, 7, 30, 14, COL_METAL),
+    ("ell", 238, 452, 5, 3, -20, COL_INK), ("ell", 215, 460, 5, 3, -20, COL_INK),
+    ("ell", 320, 398, 9, 6, 20, COL_WINE), ("ell", 338, 416, 8, 5, -30, COL_WINE_DARK),
+    ("rect", 427, 400, 9, 12, 0, COL_WINE), ("ell", 355, 452, 6, 4, 0, COL_BUCKLE_IN), ("ell", 428, 420, 5, 6, 0, COL_WINE_PALE),
+]
 # ------------------------------------------------------------------ 부위 영역 (손으로 잰 다각형, 픽셀)
 REGION_FRONT = {
     "sleeve_r": [[(0, 250), (140, 240), (215, 290), (248, 330), (240, 440), (200, 475), (150, 560), (120, 590),
@@ -287,7 +340,7 @@ T_SLEEVE = 0.055                   # 소매 통의 앞뒤 반지름(m)
 RIM_PX, RIM_DEPTH = 20, 0.07       # 통 가장자리(외곽 먹선이 놓이는 띠)의 폭(px)과 그 안에서 오르는 깊이 비율
 SLEEVE_TAPER_PX, SLEEVE_TAPER_MIN = 45, 0.55   # 소매가 몸판에 붙는 쪽에서 얇아지는 거리와 최소 비율
 GAP_INNER = 0.013                  # 이너·스커트가 로브 앞자락보다 뒤로 물러난 거리(m)
-PLEAT_AMP = 0.005                  # 스커트 주름 깊이(m). 격자 한 칸마다 앞뒤로 번갈아 접힌다
+PLEAT_AMP = 0.010                  # 스커트 주름 깊이(m). 격자 한 칸마다 앞뒤로 번갈아 접힌다
 LINING_BACK = 0.7                  # 앞자락 사이로 보이는 안감 판의 위치(뒤판 깊이의 비율)
 HOOD_IN_BACK = 0.5                 # 후드 안감 판의 위치(뒤판 깊이의 비율). 후드 가장자리보다 뒤로 들어가 오목한 주머니가 된다
 HEM_Y = 650                        # 이 줄(px, 정면·뒷면 같은 높이) 아래의 로브는 outfit_hem(자락)으로 뗀다
@@ -297,7 +350,7 @@ PANEL_HOLE_MIN = 150               # 천 조각 윤곽에 남기는 구멍의 �
 BACK_EXT_SKIP, BACK_EXT_INK = 7, 2.5   # 뒤판을 넓힐 때 건너뛰는 외곽 먹선 폭과 새로 긋는 먹선 굵기(px)
 # 팔 들기 시험용 쉐이프키(sleeve_lift): 어깨 솔기 위 끝(정면 픽셀)을 축으로 소매를 든다. 솔기에서 BEND_PX 에 걸쳐 접힌다
 SHOULDER_PIVOT = {"sleeve_r": (215, 290), "sleeve_l": (520, 300)}
-LIFT_DEG, BEND_PX = 25.0, 60
+LIFT_DEG, BEND_PX = 25.0, 90
 TUBE_POW = 0.75                    # 통 단면: sin(pi/2*s)^TUBE_POW. 타원(옆면이 수직)보다 가장자리가 덜 가팔라 정면 그림이 옆면에서 덜 늘어진다
 TIP_SLOPE = 0.5                    # 소매 끝점에서 통이 두꺼워지는 기울기(깊이/거리)
 MIN_HALF_GAP = 0.0004              # 앞판·뒤판이 두께 0 인 곳에서도 이만큼씩은 떨어져 있게(겹침 깜빡임 방지, 합 0.8mm)
@@ -351,8 +404,25 @@ def _clean_fig(fig):
     return ndi.binary_dilation(core, _disk(FIG_OPEN_R + 1)) & fig
 
 
+def element_masks(name, w, h):
+    """요소(= 따로 만드는 옷 판)별 영역. 손으로 잰 REGION_* 다각형으로만 가른다."""
+    front = name == "front"
+    R = REGION_FRONT if front else REGION_BACK
+    reg = {k: _poly_mask(p, w, h) if p else np.zeros((h, w), bool) for k, p in R.items()}
+    none = np.zeros((h, w), bool)
+    hood, lining = reg.get("hood_in", none), reg.get("lining", none)
+    cape = reg["cape"] & ~hood
+    used = reg["sleeve_l"] | reg["sleeve_r"] | cape | hood | lining
+    low = (np.arange(h)[:, None] > HEM_Y) & ~none
+    return {"sleeve_l": reg["sleeve_l"], "sleeve_r": reg["sleeve_r"], "cape": cape, "hood_in": hood,
+            "lining": lining, "robe": ~used & ~low, "hem": ~used & low}
+
+
 def measure(spec, name):
-    """기준 그림에서 윤곽·대표색을 잰다."""
+    """기준 그림에서 윤곽·대표색을 잰다.
+    요소 = 옷 판(소매 좌·우, 케이프, 후드 안, 로브 몸판, 자락, 안감). 요소마다 '밝은 천 면'을 넓이 큰 순으로
+    FACES_PER_ELEMENT(4)개까지만 딴다. 면 안의 가는 먹선(주름선·솔기)은 LINE_CLOSE_R 로 메워 한 면으로 보고,
+    구멍은 모두 메운다. 선·얼룩·그늘은 윤곽이 아니라 아래 상수(FOLDS/STAINS/SMUDGES/DETAILS)로 다시 그린다."""
     from scipy import ndimage as ndi
     front = name == "front"
     v = partlib.get_view(spec, name)
@@ -361,21 +431,28 @@ def measure(spec, name):
     lum = partlib.luminance(ref)
     ink = lum < partlib.INK_MAX
     fig = _clean_fig(partlib.figure_mask(ref))
-    cloth = fig & ~ndi.binary_dilation(ink, _disk(1))
-    wine = ndi.binary_opening((ref[..., 0] > ref[..., 1] * 1.7) & (ref[..., 0] > 0.25) & (lum < 0.5), _disk(1))
+    plain = fig & ~ndi.binary_dilation(ink, _disk(1))          # 색을 잴 때만 쓴다(먹선 번짐 제외)
+    # 실루엣 맨 바깥의 흐린 테(먹선 밖 1~2px)는 천으로 치지 않는다(바깥 먹선이 메워지지 않게)
+    light = ndi.binary_closing(ndi.binary_erosion(fig, _disk(2)) & ~ink, _disk(LINE_CLOSE_R)) & fig
     panels = []
-    for el, (seed, faces) in (ELEMENTS_FRONT if front else ELEMENTS_BACK).items():
-        assert len(faces) <= 4, el
-        for s in [seed] + list(faces):
-            m = _comp_at(cloth, s)
-            col = np.median(ref[m], axis=0)
-            m = ndi.binary_dilation(m, _disk(1))
-            panels.append((el, partlib.contours_of(m, PANEL_HOLE_MIN, 1.0), col))
+    for el, em in element_masks(name, w, h).items():
+        lab, n = ndi.label(light & em)
+        if n == 0:
+            continue
+        sizes = ndi.sum(light & em, lab, range(1, n + 1))
+        for k in np.argsort(sizes)[::-1][:FACES_PER_ELEMENT]:
+            if sizes[k] < FACE_MIN_AREA:
+                break
+            m = ndi.binary_fill_holes(lab == k + 1)
+            m = ndi.binary_dilation(m, _disk(1)) & light       # 이웃 요소의 면과 틈 없이 맞닿게
+            col = np.median(ref[m & plain], axis=0) if (m & plain).any() else np.array(COL_CLOTH)
+            panels.append((el, partlib.contours_of(m, 1e9, FACE_SIMPLIFY_PX)[:1] or partlib.contours_of(m, 0, FACE_SIMPLIFY_PX)[:1], col))
+    wine = ndi.binary_opening((ref[..., 0] > ref[..., 1] * 1.7) & (ref[..., 0] > 0.25) & (lum < 0.5), _disk(1))
     wines = []
-    for el, (seed, faces) in (WINE_FRONT if front else WINE_BACK).items():
-        assert len(faces) <= 4, el
-        for s in [seed] + list(faces):
-            m = ndi.binary_dilation(_comp_at(wine, s), _disk(1))
+    for el, seeds in (WINE_FRONT if front else WINE_BACK).items():
+        assert len(seeds) <= FACES_PER_ELEMENT, el
+        for s_ in seeds:
+            m = ndi.binary_dilation(_comp_at(wine, s_), _disk(1))
             wines.append((el, partlib.contours_of(m, 1e9, 1.0) or partlib.contours_of(m, 0, 1.0)[:1]))
     figc = partlib.contours_of(fig, 30, 0.8)
     return dict(view=v, w=w, h=h, fig=fig, fig_contours=figc, panels=panels, wines=wines)
@@ -453,15 +530,21 @@ def paint(spec, name, ms):
         k = np.clip((ty - min(ys)) / max(max(ys) - min(ys), 1), 0, 1)[..., None]
         grad = np.broadcast_to(np.array(c0) * (1 - k) + np.array(c1) * k, img.shape)
         img[m] = grad[m]
-    for _, cs in ms["wines"]:
-        img[_fill_contours(cs[:1], sx, sy)] = COL_WINE
+    if front:   # 후드 안감(와인색): 손으로 잰 다각형
+        img[_poly_mask(regions["hood_in"], TILE_W, TILE_H, sx, sy)] = COL_WINE
+    if not front:
+        img[_poly_mask([HOOD_WINE_BACK], TILE_W, TILE_H, sx, sy)] = COL_WINE
     cloth = np.zeros((TILE_H, TILE_W), bool)
     for el, cs, col in ms["panels"]:
         m = _fill_contours(cs, sx, sy)
-        if el.startswith("robe_lining"):   # 안감은 흰 바탕과 구분되게 밝은 천 색을 넘지 않게 한다(비스듬히 보면 구멍처럼 보였다)
+        if el == "lining":   # 안감은 흰 바탕과 구분되게 밝은 천 색을 넘지 않게 한다(비스듬히 보면 구멍처럼 보였다)
             col = np.minimum(col, COL_LIGHT)
         img[m] = col
         cloth |= m
+    for _, cs in ms["wines"]:   # 와인색 면은 천 면 위에 칠한다(천 면의 구멍을 메웠으므로)
+        m = _fill_contours(cs[:1], sx, sy)
+        img[m] = COL_WINE
+        cloth &= ~m
     if front:   # 소매 끝단: 다각형 안에서 흰 천이 아닌 곳을 옷감 색으로(둘레 CUFF_INK_PX 는 먹선으로 남는다)
         ink_r = int(round(CUFF_INK_PX * sx))
         for poly in CUFFS_FRONT:
@@ -485,6 +568,20 @@ def paint(spec, name, ms):
             img[_ell_mask(xx, yy, sx, sy, cx, cy, a, b, ang) & dark] = (r, g, bb)
     pim = Image.fromarray(np.clip(img * 255 + 0.5, 0, 255).astype(np.uint8))
     d = ImageDraw.Draw(pim)
+    if front:   # 스커트 주름 면: 주름마다 왼쪽(접힌 안쪽)이 어둡고 오른쪽이 밝은 띠, 밑단은 주름마다 길이가 다르다
+        for (xa0, xa1), (xb0, xb1), yb in zip(PLEAT_EDGES[:-1], PLEAT_EDGES[1:], PLEAT_HEM):
+            n = 6
+            for q in range(n):
+                f0, f1 = q / n, (q + 1) / n
+                col = tuple(lo + (hi - lo) * (q / (n - 1)) ** 1.5 for lo, hi in zip(COL_PLEAT_LO, COL_PLEAT_HI2))
+                quad = [(xa0 + (xb0 - xa0) * f0, PLEAT_Y0), (xa0 + (xb0 - xa0) * f1, PLEAT_Y0),
+                        (xa1 + (xb1 - xa1) * f1, yb), (xa1 + (xb1 - xa1) * f0, yb)]
+                d.polygon([(x * sx, y * sy) for x, y in quad], fill=_rgb255(col))
+            d.polygon([(x * sx, y * sy) for x, y in _line_pts(xa0, PLEAT_Y0, xa1, yb, 2.0)], fill=_rgb255(COL_INK))
+            d.polygon([(x * sx, y * sy) for x, y in _line_pts(xa1, yb, xb1, yb, 2.2)], fill=_rgb255(COL_INK))
+        pass
+    else:
+        _draw_details(d, HOOD_MARK_BACK, [], sx, sy)
     # 한 줄로 이어진 띠·끈(중심선 + 폭 상수): 먹선 색 굵은 띠 위에 안쪽 색 띠를 겹쳐 그린다
     for pts, w0, w1, col, edge in (STRIPS_FRONT if front else STRIPS_BACK):
         pts = np.array(pts, float)
@@ -515,6 +612,19 @@ def paint(spec, name, ms):
     for x0, y0, x1, y1, x2, y2, wd, g in (FOLDS_FRONT if front else FOLDS_BACK):
         col = tuple(int(255 * g * c / COL_CLOTH[1]) for c in COL_CLOTH)
         d.line([(x0 * sx, y0 * sy), (x1 * sx, y1 * sy), (x2 * sx, y2 * sy)], fill=col, width=max(2, int(round(wd * 1.5))))
+    for x0, y0, x1, y1, x2, y2, wd in (SEAMS_FRONT if front else SEAMS_BACK):   # 세 점을 지나는 곡선을 원판 찍기로
+        n = int(np.hypot(x1 - x0, y1 - y0) + np.hypot(x2 - x1, y2 - y1)) + 2
+        for t in np.linspace(0, 1, n):
+            a, b, c = 2 * (t - 0.5) * (t - 1), -4 * t * (t - 1), 2 * t * (t - 0.5)
+            r = wd / 2 * (0.55 + 0.45 * np.sin(np.pi * t))        # 양 끝이 가늘어진다
+            px, py = a * x0 + b * x1 + c * x2, a * y0 + b * y1 + c * y2
+            d.ellipse([(px - r) * sx, (py - r) * sy, (px + r) * sx, (py + r) * sy], fill=_rgb255(COL_INK))
+    for cx, cy, a, b, ang in (BLOTS_FRONT if front else BLOTS_BACK):
+        if b > BLOT_MAX_B or a < BLOT_MIN_RATIO * b:
+            continue
+        d.polygon([(x * sx, y * sy) for x, y in _ell_pts(cx, cy, a, b, ang)], fill=_rgb255(COL_INK))
+    if front:
+        _draw_details(d, WAIST_FRONT, [], sx, sy)
     _draw_details(d, DETAILS_FRONT if front else DETAILS_BACK, STUD_ROWS_FRONT if front else STUD_ROWS_BACK, sx, sy)
     img = np.asarray(pim).astype(float) / 255
     out = np.zeros((TILE_H, TILE_W, 4), np.uint8)
@@ -743,7 +853,9 @@ def build(spec):
     # 팔 들기 시험용 쉐이프키: 몸판과 맞닿은 선(가중치 0)은 붙어 있고, 거기서 BEND_PX 에 걸쳐 접힌다
     gf = geo["front"]
     body = gf["fig"] & ~_poly_mask(REGION_FRONT["sleeve_l"] + REGION_FRONT["sleeve_r"], gf["w"], gf["h"])
-    dist = ndi.distance_transform_edt(~body)
+    # 허리띠(outfit_harness)는 소매와 같이 들리지 않는다. 띠가 걸친 소매 자리도 가중치 0 에서 시작하게 한다
+    belt = ndi.binary_dilation(_poly_mask(REGION_FRONT["harness"], gf["w"], gf["h"]), _disk(6))
+    dist = ndi.distance_transform_edt(~(body | belt))
     for n, (ppx, ppy) in SHOULDER_PIVOT.items():
         ob = objs[n]
         x0, _, z0 = partlib.px_to_world(spec, ppx, ppy, 0.0, "front")

@@ -1,0 +1,77 @@
+{
+ "part": "boot",
+ "tris_part": 1620,
+ "tris_standin": 0,
+ "tri_budget": 1700,
+ "materials": [
+  "boot_mat",
+  "boot_ribbon_mat"
+ ],
+ "images": [
+  {
+   "name": "boot_atlas",
+   "size": [
+    2048,
+    2048
+   ],
+   "file": "parts/boot/tex/boot_atlas.png"
+  }
+ ],
+ "objects": [
+  {
+   "name": "boot_body",
+   "tris": 1042,
+   "parent": null,
+   "materials": [
+    "boot_mat"
+   ],
+   "shape_keys": [],
+   "depth_min_m": -0.09592,
+   "depth_max_m": 0.09196
+  },
+  {
+   "name": "boot_laces",
+   "tris": 32,
+   "parent": "boot_body",
+   "materials": [
+    "boot_mat"
+   ],
+   "shape_keys": [],
+   "depth_min_m": -0.02032,
+   "depth_max_m": 0.01316
+  },
+  {
+   "name": "boot_ribbon",
+   "tris": 192,
+   "parent": "boot_body",
+   "materials": [
+    "boot_ribbon_mat"
+   ],
+   "shape_keys": [],
+   "depth_min_m": 0.0352,
+   "depth_max_m": 0.09328
+  },
+  {
+   "name": "boot_sole",
+   "tris": 230,
+   "parent": "boot_body",
+   "materials": [
+    "boot_mat"
+   ],
+   "shape_keys": [],
+   "depth_min_m": -0.0968,
+   "depth_max_m": 0.0858
+  },
+  {
+   "name": "boot_straps",
+   "tris": 124,
+   "parent": "boot_body",
+   "materials": [
+    "boot_mat"
+   ],
+   "shape_keys": [],
+   "depth_min_m": -0.03762,
+   "depth_max_m": 0.09372
+  }
+ ]
+}

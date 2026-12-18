@@ -6,7 +6,7 @@
  "total": 89.36,
  "tri_budget": 2000,
  "motion_tests": {},
- "kind": "rigid",
+ "kind": "deform",
  "views": [
   "front"
  ],
@@ -56,11 +56,11 @@
   },
   {
    "round": 3,
-   "silhouette": 29.95,
-   "proportion": 19.33,
-   "color": 12.58,
-   "auto": 61.86,
-   "tris": 1812,
+   "silhouette": 29.94,
+   "proportion": 19.2,
+   "color": 12.44,
+   "auto": 61.58,
+   "tris": 1780,
    "audited": false
   }
  ]

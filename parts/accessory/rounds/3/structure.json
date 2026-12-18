@@ -1,6 +1,6 @@
 {
  "part": "accessory",
- "tris_part": 1812,
+ "tris_part": 1780,
  "tris_standin": 0,
  "tri_budget": 2000,
  "materials": [
@@ -11,7 +11,7 @@
    "name": "accessory_tex",
    "size": [
     1865,
-    786
+    1572
    ],
    "file": "parts/accessory/tex/accessory_tex.png"
   }
@@ -19,7 +19,7 @@
  "objects": [
   {
    "name": "accessory_bow",
-   "tris": 204,
+   "tris": 172,
    "parent": null,
    "materials": [
     "accessory_mat"

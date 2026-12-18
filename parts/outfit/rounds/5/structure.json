@@ -1,0 +1,126 @@
+{
+ "part": "outfit",
+ "tris_part": 10336,
+ "tris_standin": 0,
+ "tri_budget": 11500,
+ "materials": [
+  "outfit_mat"
+ ],
+ "images": [
+  {
+   "name": "outfit_atlas",
+   "size": [
+    2048,
+    2048
+   ],
+   "file": "parts/outfit/tex/outfit_atlas.png"
+  }
+ ],
+ "objects": [
+  {
+   "name": "outfit_cape",
+   "tris": 938,
+   "parent": null,
+   "materials": [
+    "outfit_mat"
+   ],
+   "shape_keys": [],
+   "depth_min_m": -0.1014,
+   "depth_max_m": 0.14216
+  },
+  {
+   "name": "outfit_harness",
+   "tris": 862,
+   "parent": null,
+   "materials": [
+    "outfit_mat"
+   ],
+   "shape_keys": [],
+   "depth_min_m": -0.10887,
+   "depth_max_m": 0.13052
+  },
+  {
+   "name": "outfit_hem",
+   "tris": 1940,
+   "parent": null,
+   "materials": [
+    "outfit_mat"
+   ],
+   "shape_keys": [],
+   "depth_min_m": -0.10252,
+   "depth_max_m": 0.10539
+  },
+  {
+   "name": "outfit_inner",
+   "tris": 700,
+   "parent": null,
+   "materials": [
+    "outfit_mat"
+   ],
+   "shape_keys": [],
+   "depth_min_m": -0.09237,
+   "depth_max_m": 0.09237
+  },
+  {
+   "name": "outfit_robe",
+   "tris": 2130,
+   "parent": null,
+   "materials": [
+    "outfit_mat"
+   ],
+   "shape_keys": [],
+   "depth_min_m": -0.10464,
+   "depth_max_m": 0.13726
+  },
+  {
+   "name": "outfit_skirt",
+   "tris": 752,
+   "parent": null,
+   "materials": [
+    "outfit_mat"
+   ],
+   "shape_keys": [],
+   "depth_min_m": -0.09237,
+   "depth_max_m": 0.09161
+  },
+  {
+   "name": "outfit_sleeve_l",
+   "tris": 614,
+   "parent": null,
+   "materials": [
+    "outfit_mat"
+   ],
+   "shape_keys": [
+    "Basis",
+    "sleeve_lift"
+   ],
+   "depth_min_m": -0.05535,
+   "depth_max_m": 0.05499
+  },
+  {
+   "name": "outfit_sleeve_r",
+   "tris": 690,
+   "parent": null,
+   "materials": [
+    "outfit_mat"
+   ],
+   "shape_keys": [
+    "Basis",
+    "sleeve_lift"
+   ],
+   "depth_min_m": -0.05506,
+   "depth_max_m": 0.05532
+  },
+  {
+   "name": "outfit_straps",
+   "tris": 1710,
+   "parent": null,
+   "materials": [
+    "outfit_mat"
+   ],
+   "shape_keys": [],
+   "depth_min_m": -0.10664,
+   "depth_max_m": 0.11039
+  }
+ ]
+}

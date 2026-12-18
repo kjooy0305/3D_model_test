@@ -1,0 +1,68 @@
+{
+ "part": "boot",
+ "round": 5,
+ "silhouette": 24.3,
+ "proportion": 8.98,
+ "color": 5.86,
+ "auto_total": 39.14,
+ "auto_max": 65,
+ "note": "여러 각도는 각도별 점수의 평균",
+ "views": [
+  {
+   "view": "side",
+   "silhouette": 28.14,
+   "proportion": 16.2,
+   "color": 11.28,
+   "total": 55.61,
+   "f1_ink": 0.9918,
+   "f1_mid": 0.7648,
+   "f1_figure": 0.9977,
+   "layout_error": 0.0076,
+   "deltaE_mean": 5.25,
+   "deltaE_feature": 8.68,
+   "tolerance_px": 2.66
+  },
+  {
+   "view": "front",
+   "silhouette": 27.36,
+   "proportion": 10.75,
+   "color": 6.31,
+   "total": 44.42,
+   "f1_ink": 0.8882,
+   "f1_mid": 0.7852,
+   "f1_figure": 0.9872,
+   "layout_error": 0.0185,
+   "deltaE_mean": 10.8,
+   "deltaE_feature": 16.38,
+   "tolerance_px": 2.59
+  },
+  {
+   "view": "back",
+   "silhouette": 17.39,
+   "proportion": 0.0,
+   "color": 0.0,
+   "total": 17.39,
+   "f1_ink": 0.7359,
+   "f1_mid": 0.06,
+   "f1_figure": 0.7612,
+   "layout_error": 0.07222,
+   "deltaE_mean": 27.47,
+   "deltaE_feature": 37.03,
+   "tolerance_px": 2.68
+  }
+ ],
+ "detail": {
+  "view": "side",
+  "silhouette": 28.14,
+  "proportion": 16.2,
+  "color": 11.28,
+  "total": 55.61,
+  "f1_ink": 0.9918,
+  "f1_mid": 0.7648,
+  "f1_figure": 0.9977,
+  "layout_error": 0.0076,
+  "deltaE_mean": 5.25,
+  "deltaE_feature": 8.68,
+  "tolerance_px": 2.66
+ }
+}

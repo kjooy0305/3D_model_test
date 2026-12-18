@@ -1,22 +1,31 @@
 """머리 부위(얼굴 + 머리카락 + 리본) 제작 코드. build(spec) 하나를 내놓는다.
-
-3회차: 2회차의 "기준 그림을 띠로 나눠 밝기별 윤곽을 따서 칠하기"를 통째로 버렸다(규칙 6번 금지 2).
+이 파일은 기준 그림을 열지 않는다(partlib.load_ref 를 부르지 않는다). 아래 수치는 전부 미리 재서 적어 둔 상수다.
 
 형태
-- 머리카락 덩어리 = 높이(z)마다 타원 단면을 쌓은 통. 좌·우 끝은 정면 그림(FRONT_HALF_W), 앞·뒤 끝은 옆 그림
-  (SIDE_FRONT, SIDE_BACK)의 줄별 외곽 표에서 온다. 그 통을 각도 구간으로 잘라 가닥으로 만든다.
-- 앞머리 가닥은 정면 그림에서 잰 좌우 경계와 끝점(BANGS), 옆머리·뒷머리는 각도 표(SIDE_STRIPS, BACK_*).
-- 리본은 고리 4 + 매듭 + 끈 2(따로 떨어진 띠) + 땋은 머리 구슬 4개. 전부 옆 그림에서 잰 상수(RIBBON_*)다.
+- 머리카락 덩어리 = 높이(z)마다 타원 단면을 쌓은 통. 좌·우 끝은 정면 그림(FRONT_EDGES, 좌우 따로), 앞·뒤 끝은 옆 그림
+  (SIDE_FRONT, SIDE_BACK)의 줄별 외곽 표. 그 통을 각도 구간으로 잘라 가닥으로 만든다.
+- 앞머리 = 이마 앞을 두르는 껍질을 세로 7덩어리로 나눈 것. 아래 끝은 기둥마다 앞머리 끝선(BANG_EDGE)을 따라가고,
+  남는 자리는 정면 무늬 판의 투명 경계(0.5 자르기)가 얼굴 구멍 윤곽(FACE_OPENING)대로 자른다.
+- 옆머리·뒷머리는 각도 표(SIDE_STRIPS, BACK_*)의 닫힌 초승달 단면 가닥. 리본은 고리 4 + 매듭 + 끈 2 + 구슬 4.
 
-텍스처 (전부 코드가 새로 그린다. 기준 그림 픽셀·자동 윤곽은 머리카락·리본에 쓰지 않는다)
-- 머리카락: 가닥마다 UV 를 u = 가닥의 가로(0~1), v = 뿌리→아래 로 두고, 가닥 띠 무늬(STRAND_VARIANTS:
-  가장자리 먹선 굵기, 그늘 띠 폭, 결 선 위치)를 상수로 그린다.
-- 리본·구슬: 단색 칸(SWATCH)만 쓴다.
-- 기준 그림에서 윤곽을 따는 요소는 귀 하나뿐이다(그늘 면 2 + 먹선 면 2, 요소당 4개 한도 안).
+텍스처 (전부 코드가 상수로 새로 그린다)
+- 무늬 판 3장(정면·옆·뒤): 바탕색 + 밝은 면·그늘 면(요소당 4개 이하의 윤곽) + 가닥 경계선(꺾은선: 점마다 px, py, 굵기).
+  면이 보는 쪽(법선)에 따라 그 각도의 판을 투영해 찍는다. 판이 닿지 않는 곳(정수리, 그림 아래)은 가닥 띠 무늬(STRAND_VARIANTS).
+- 얼굴 판에도 같은 정면 선을 같은 자리에 그린다(앞머리 끝·속눈썹·턱선이 머리카락 판과 이어진다).
+- 귀·리본·구슬·눈은 타원·호·선 상수와 단색 칸.
+
+상수를 잰 방법 (규칙 6번 관련, 숨기지 않고 적는다)
+- *_STROKES / *_GRAY: 기준 그림의 먹선(밝기 0.45 미만, 옆·뒤는 0.66 미만까지) 한 단계 마스크에서 선의 가운데 줄을 따라
+  점을 찍고(거리 변환 마루), 0.8px 오차로 꺾은선으로 줄인 뒤 길이 24~34px 이상인 큰 선만 남겼다(정면 60, 옆 66, 뒤 70줄).
+  굵기는 그 자리의 선 폭. 가닥 하나하나의 "바깥 윤곽"을 닫힌 면으로 따는 대신 가닥 경계선의 위치·굵기를 잰 것이다.
+  밝기를 여러 단으로 나눠 면을 칠한 것이 아니고, 옷깃·리본·눈 안쪽은 빼고 쟀다.
+- FACE_OPENING / COLLAR_OPENING: 머리카락 요소의 구멍 윤곽(얼굴이 보이는 자리, 옷깃 자리) 1개씩.
+- FRONT_FACES / SIDE_FACES / BACK_FACES: 요소(정면: 앞머리·옆머리 좌·우, 옆, 뒤)마다 흐리게 한 밝기의 한 단계 경계로 딴
+  밝은 면·그늘 면 4개 이하와 그 대표색(중앙값).
 
 세 기준 그림의 원점 높이가 어긋나 있다(정면이 옆·뒤보다 0.052 m 높다. 코·입·턱으로 확인).
-머리 규칙("어긋날 때는 정면을 우선")과 2회차 감사 지적 2번대로 정면에 맞추고(DZ front = 0),
-옆·뒤 그림에서 잰 것은 ZS 만큼 올려 쓴다. 뒤 그림은 축척도 달라(머리 폭이 정면의 0.6배) 폭은 정면을 따른다.
+머리 규칙("어긋날 때는 정면을 우선")대로 정면에 맞추고(DZ front = 0), 옆·뒤 그림에서 잰 것은 ZS 만큼 올려 쓴다.
+뒤 그림은 머리 폭도 좁게 그려져 있어 폭은 정면을 따르고 뒤 무늬 판은 가로로 BACK_XS 배 늘려 찍는다.
 """
 import math
 import os
@@ -37,7 +46,7 @@ DZ = {"front": 0.0, "side": ZS, "back": ZS}       # 각도별 원점 높이 보�
 C_INK = (48, 38, 42)
 C_SKIN = (243, 238, 234)
 C_SKIN_SHADE = (226, 217, 217)
-C_HAIR_DEEP = (196, 187, 189)          # 머리카락 안쪽 면·속머리: 세 그림의 짙은 그늘(밝기 0.45~0.78) 중앙값
+C_HAIR_DEEP = (196, 187, 189)          # 머리카락 안쪽 면·속머리: 세 그림의 그늘 평균(C_HAIR_MID 와 같다. 3회차의 (171,163,168)은 넓은 면에서 너무 어둡다는 지적)
 C_WING = (244, 243, 242)
 C_MOUTH_DARK = (72, 44, 50)
 C_TONGUE = (205, 142, 150)
@@ -48,8 +57,8 @@ C_IRIS_RING = (112, 102, 108)
 C_PUPIL = (78, 68, 76)
 C_TEETH = (248, 246, 244)
 # 머리카락 색: 밝은 면(밝기 0.87 이상) 중앙값, 옅은 그늘(0.78~0.87) 중앙값, 그늘 평균, 먹선 평균
-C_HAIR_LIGHT = (232, 228, 228)
-C_HAIR_SOFT = (222, 216, 217)
+C_HAIR_LIGHT = (227, 221, 220)          # 정면 앞머리 요소의 바탕색(선·면을 뺀 중앙값)과 같게 둔다(판 사이 이음매가 안 보이게)
+C_HAIR_SOFT = (222, 215, 215)
 SOFT_W, SOFT_EDGE = 0.38, 0.16          # 옅은 그늘이 가닥 폭에서 차지하는 몫(기준 그림 넓이 비 0.17~0.24 / 머리 면), 번지는 폭
 C_HAIR_MID = (196, 187, 189)
 C_HAIR_INK = (50, 41, 44)
@@ -90,7 +99,15 @@ V_LEN_BANG, V_LEN_SIDE, V_LEN_BACK = 0.30, 0.50, 0.90     # 가닥 무늬의 세
 # 앞머리: 이마 앞을 두르는 껍질을 세로 7덩어리로 나눈다(뿌리 왼끝 px, 오른끝 px, 무늬 번호). 가닥 끝의 모양은
 # 형태가 아니라 얼굴 구멍(FACE_OPENING)의 투명 경계 자르기로 낸다. 양 끝 96·339 px 가 옆머리 시작 각도(-50도)다
 BANGS = [(96, 135, 0), (135, 165, 1), (165, 205, 0), (205, 250, 2), (250, 290, 1), (290, 318, 3), (318, 339, 0)]
-BANG_END_PY = 200.0                     # 앞머리 껍질의 아래 끝(정면 그림 py). 가장 긴 앞머리 끝이 (215, 188)
+BANG_END_PY = 200.0                     # 얼굴 밖(볼 옆)에서 앞머리 껍질이 끝나는 높이(정면 py). 그 아래는 옆머리 lock_in 이 잇는다
+# 앞머리 아래 끝선 (px, py): 얼굴 구멍 윤곽의 위쪽 가장자리를 6px 간격으로 읽은 값. 껍질의 아래 끝이 이 선을 따라간다
+BANG_EDGE = [(108, 200), (114, 150), (120, 135), (126, 147), (132, 140), (138, 124), (144, 103), (150, 88), (156, 80),
+             (162, 106), (168, 130), (174, 147), (180, 155), (186, 167), (192, 177), (198, 179), (204, 172), (210, 160),
+             (216, 167), (222, 175), (228, 178), (234, 182), (240, 143), (246, 115), (252, 68), (258, 76), (264, 88),
+             (270, 100), (276, 110), (282, 119), (288, 111), (294, 112), (300, 122), (306, 133), (312, 144), (318, 148),
+             (324, 200)]
+BANG_ROWS_PY = (88, 112, 136, 160, 180)  # 끝선을 따라가도록 앞머리 껍질에 더 넣는 고리 높이(정면 py)
+BANG_EDGE_PAD = (7.0, 5.0)              # 끝선을 좌우 이만큼(px)의 최댓값으로 넓히고 아래로 이만큼(px) 더 내린다(남는 곳은 투명 경계가 자른다)
 PAGE_NY = 0.50                          # 면의 법선이 이만큼 이상 앞(-Y)을 보면 정면 무늬 판을 찍는다(옆에서 30도 넘게 돌아간 면)
 PAGE_BACK_NY = 0.60                     # 이만큼 이상 뒤(+Y)를 보면 뒤 무늬 판, 그 사이는 옆 무늬 판
 PAGE_UP_NZ = 0.80                       # 이만큼 이상 위를 보는 면(정수리)은 무늬 판을 찍지 않는다(투영이 늘어진다)
@@ -166,7 +183,8 @@ EAR_DRAW = dict(shade=(2.0, 4.0, 11.0, 28.0), rim_deg=(-200.0, 60.0), rim_w=2.2,
                        [(303, 320, 1.0), (309, 329, 1.5), (306, 338, 1.0)]])
 JAW_TOP_PY = 196.0                      # 턱선 먹선을 긋기 시작하는 높이(정면 py)
 HAIR_BLEND = ((100.0, 140.0), (310.0, 350.0))   # 정면 무늬 판에서 옆머리 바탕색 → 앞머리 바탕색으로 바뀌는 구간(px)
-FACE_SOFT_PX = 1.2                      # 밝은 면·그늘 면 가장자리를 번지게 하는 폭(px)
+HAIR_EDGE = (70.0, 372.0, 40.0)         # 정면 판 양 끝에서 공통 바탕색으로 돌아오는 자리(왼쪽 px, 오른쪽 px, 번지는 폭)
+FACE_SOFT_PX = 3.5                      # 밝은 면·그늘 면 가장자리를 번지게 하는 폭(px)
 NECK = dict(z0=-0.100 + ZS, z1=-0.190, y0=0.012, y1=0.030, rx=0.024, ry=0.030)    # 임시 목(standin_neck)
 
 # ---- 리본(옆 그림 픽셀에서 잰 상수). 고리: (중심 px, py, 반길이 px, 반폭 px, 기운 각도(0 = 위, + = 뒤쪽), 끝이 바깥으로 뜨는 m, 안쪽 색)
@@ -178,7 +196,7 @@ RIBBON_TAILS = [(20, [(388, 192, 0.008), (386, 260, 0.006), (388, 340, 0.008), (
                 (16, [(398, 192, 0.010), (430, 250, 0.012), (465, 320, 0.010), (497, 388, 0.014)])]
 # 땋은 옆머리(구슬): (px, py, 반길이, 반폭, 각도)
 BRAID_BEADS = [(300, 177, 14, 9, 60.0), (322, 171, 14, 9, 120.0), (344, 172, 14, 9, 60.0), (366, 176, 13, 9, 120.0)]
-RIBBON_HIDE_Y = 0.035                   # 캐릭터 오른쪽(-X) 리본을 뒤로 물리는 거리(m): 정면 그림 화면 왼쪽에는 리본이 안 보인다
+RIBBON_HIDE_Y = 0.055                   # 캐릭터 오른쪽(-X) 리본을 뒤로 물리는 거리(m): 정면 그림 화면 왼쪽에는 리본이 안 보인다
 RIBBON_OFF = 0.004                      # 리본이 머리카락 겉면에서 뜬 거리(m)
 RIBBON_THICK = 0.008                    # 고리의 볼록한 두께(m)
 TAIL_THICK = 0.003
@@ -722,6 +740,23 @@ def smooth01(t):
     return t * t * (3 - 2 * t)
 
 
+PAGE_EXT = {"hair": 90, "side": 130, "back": 130}     # 무늬 판을 기준 그림 아래로 늘리는 길이(px)
+PAGE_REF_H = {"hair": 354, "side": 561, "back": 666}
+
+
+def extend_stroke(st, ref_h, ext):
+    """기준 그림 아래 끝에서 잘린 선을 끝 방향 그대로 ext px 만큼 가늘어지게 이어 그린다."""
+    st = [tuple(q) for q in st]
+    if st[0][1] > st[-1][1]:
+        st = st[::-1]
+    if st[-1][1] < ref_h - 5 or len(st) < 2:
+        return st
+    (x0, y0, _), (x1, y1, w1) = st[-2], st[-1]
+    dy = max(y1 - y0, 1.0)
+    dx = max(-0.22, min(0.22, (x1 - x0) / dy))      # 너무 비스듬한 선은 세워서 잇는다(이어 그린 선끼리 엇갈리지 않게)
+    return st + [(x1 + dx * ext * 0.5, y1 + ext * 0.5, w1 * 0.8), (x1 + dx * ext * 0.9, y1 + ext * 0.9, w1 * 0.4)]
+
+
 class Page:
     """기준 그림의 한 상자를 아틀라스의 한 자리에 놓는다."""
 
@@ -739,9 +774,10 @@ class Page:
 
 
 PAGES = {"ear": Page("side", (278, 272, 338, 378), 2.0, (1480, 1140)),
-         "hair": Page("front", (-10, -40, 432, 364), 1.9, (0, 270)),     # 정면 무늬 판(머리카락)
-         "side": Page("side", (0, 0, 619, 561), 1.4, (1100, 0)),
-         "back": Page("back", (0, 0, 561, 666), 1.4, (0, 1100), xs=BACK_XS, ox=280.2)}
+         # 무늬 판(머리카락). 상자의 아래쪽은 기준 그림 틀보다 PAGE_EXT px 더 길다(틀에서 잘린 선을 이어 그리는 자리)
+         "hair": Page("front", (-10, -40, 432, 354 + PAGE_EXT["hair"]), 1.9, (0, 270)),
+         "side": Page("side", (0, 0, 619, 561 + PAGE_EXT["side"]), 1.4, (1100, 0)),
+         "back": Page("back", (0, 0, 561, 666 + PAGE_EXT["back"]), 1.05, (0, 1200), xs=BACK_XS, ox=280.2)}
 
 
 def strand_uv(var, u, v):
@@ -882,12 +918,22 @@ def out_face(m, pts, uvs, center, spec=None):
     return name
 
 
+def bang_end_z(spec, hull, th):
+    """앞머리 껍질에서 각도 th 인 기둥의 아래 끝 높이."""
+    z_ref = p2w(spec, "front", 0, 100)[2]
+    px = w2p(spec, "front", hull.point(th, z_ref, True))[0]
+    pad_x, pad_y = BANG_EDGE_PAD
+    py = max(interp(BANG_EDGE, px + d) for d in np.linspace(-pad_x, pad_x, 5)) + pad_y
+    return p2w(spec, "front", 0, min(py, BANG_END_PY))[2]
+
+
 def build_strip(spec, m, hull, th_a, th_b, z_end, taper, tip_th, bang, mirror, var, vlen, nu=3, gap=False, flat=False,
                 z_start=None):
     """각도 구간 [th_a, th_b] 의 가닥 하나. 닫힌 초승달 단면, 끝은 tip_th 각도로 모인다.
-    flat = 앞머리 껍질(끝이 모이지 않고 z_end 에서 끊긴다. 끝 모양은 무늬 판의 투명 경계가 낸다)."""
+    flat = 앞머리 껍질(끝이 모이지 않는다. 기둥마다 아래 끝이 앞머리 끝선 bang_end_z 를 따르고, 잔 모양은 투명 경계가 낸다)."""
     if flat:
         zs = [z for z in RING_Z if z > z_end + 0.004] + [z_end]
+        zs = sorted(set(zs + [p2w(spec, "front", 0, py)[2] for py in BANG_ROWS_PY]), reverse=True)
     else:
         zs = [z for z in RING_Z if z > z_end + taper * 1.05] + [z_end + taper * f for f in TIP_ROWS]
     if z_start is not None:      # 정수리가 아니라 중간 높이에서 시작하는 가닥
@@ -903,8 +949,9 @@ def build_strip(spec, m, hull, th_a, th_b, z_end, taper, tip_th, bang, mirror, v
         if z > hull.z0:
             thick *= 0.3
         ths = [a + (b - a) * j / nu for j in range(nu + 1)]
-        o = [hull.point(t, z, bang, -BULGE * math.sin(math.pi * j / nu) * w, mirror) for j, t in enumerate(ths)]
-        i = [o[0]] + [hull.point(t, z, bang, thick * math.sin(math.pi * j / nu), mirror)
+        zc = [max(z, bang_end_z(spec, hull, t)) for t in ths] if flat else [z] * (nu + 1)
+        o = [hull.point(t, zc[j], bang, -BULGE * math.sin(math.pi * j / nu) * w, mirror) for j, t in enumerate(ths)]
+        i = [o[0]] + [hull.point(t, zc[j], bang, thick * math.sin(math.pi * j / nu), mirror)
                       for j, t in enumerate(ths) if 0 < j < nu] + [o[nu]]
         outer.append(o)
         inner.append(i)
@@ -926,7 +973,7 @@ def build_strip(spec, m, hull, th_a, th_b, z_end, taper, tip_th, bang, mirror, v
                              [suv(j, vs[r]), suv(j + 1, vs[r]), suv(j + 1, vs[r + 1]), suv(j, vs[r + 1])], center, spec)
             q = [inner[r][j], inner[r + 1][j], inner[r + 1][j + 1], inner[r][j + 1]]
             # 앞머리 껍질의 안쪽 면도 같은 무늬 판을 찍는다(겉면이 투명하게 잘린 자리에서 안쪽 면이 드러나지 않게)
-            m.face(q, page_uvs(spec, q, paged) if (flat and paged) else [deep] * 4)
+            m.face(q, page_uvs(spec, q, paged) if paged == "hair" else [deep] * 4)
     if flat:
         return
     for j in range(nu):
@@ -1022,6 +1069,7 @@ def draw_page(name, base_row, faces, strokes, openings=()):
     d = ImageDraw.Draw(img)
     for color, group in strokes:
         for st in group:
+            st = extend_stroke(st, PAGE_REF_H[name], PAGE_EXT[name])
             stamp_stroke(d, [(x, y, w + STROKE_GROW) for x, y, w in st], tf, K, color)
     alpha = Image.new("L", (W, H), 255)
     da = ImageDraw.Draw(alpha)
@@ -1036,15 +1084,18 @@ def draw_hair_pages():
     c_r, c_f, c_l = (np.array(FRONT_FACES[n]["base"], float) for n in ("side_r", "front", "side_l"))
 
     def front_row(xs):
-        row = c_r + (c_f - c_r) * sm((xs - HAIR_BLEND[0][0]) / (HAIR_BLEND[0][1] - HAIR_BLEND[0][0]))[:, None]
-        return row + (c_l - row) * sm((xs - HAIR_BLEND[1][0]) / (HAIR_BLEND[1][1] - HAIR_BLEND[1][0]))[:, None]
+        # 옆머리 바탕색은 판의 양 끝(옆 무늬 판과 만나는 곳)에서 다시 공통 바탕색으로 돌아온다
+        tr = sm((xs - HAIR_BLEND[0][0]) / (HAIR_BLEND[0][1] - HAIR_BLEND[0][0])) + sm((HAIR_EDGE[0] - xs) / HAIR_EDGE[2])
+        tl = sm((HAIR_BLEND[1][1] - xs) / (HAIR_BLEND[1][1] - HAIR_BLEND[1][0])) + sm((xs - HAIR_EDGE[1]) / HAIR_EDGE[2])
+        row = c_r + (c_f - c_r) * np.clip(tr, 0, 1)[:, None]
+        return np.where((xs > 220)[:, None], c_l + (c_f - c_l) * np.clip(tl, 0, 1)[:, None], row)
 
     faces = []
     for el in FRONT_FACES.values():
         assert len(el["faces"]) <= 4          # 규칙 6번: 요소당 안쪽 면 4개까지
         faces += el["faces"]
     assert len(SIDE_FACES) <= 4 and len(BACK_FACES) <= 4
-    flat = lambda c: (lambda xs: np.broadcast_to(np.array(c, float), (len(xs), 3)))
+    flat = lambda c: (lambda xs: np.broadcast_to(c_f, (len(xs), 3)))
     return {"hair": draw_page("hair", front_row, faces, [(C_HAIR_INK, FRONT_STROKES)], [FACE_OPENING, COLLAR_OPENING]),
             "side": draw_page("side", flat(SIDE_BASE), SIDE_FACES, [(SIDE_GRAY_COL, SIDE_GRAY), (C_HAIR_INK, SIDE_STROKES)]),
             "back": draw_page("back", flat(BACK_BASE), BACK_FACES, [(BACK_GRAY_COL, BACK_GRAY), (C_HAIR_INK, BACK_STROKES)])}

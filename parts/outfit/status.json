@@ -2,7 +2,7 @@
  "part": "outfit",
  "title": "의상 (이너 상의 + 주름 스커트 + 흰 로브 + 케이프·후드 + 하네스)",
  "state": "running",
- "round": 4,
+ "round": 5,
  "total": 82.22,
  "tri_budget": 11500,
  "motion_tests": {},
@@ -98,6 +98,15 @@
     "밝은 타원(HIGHLIGHTS_FRONT 의 (95,703,35,9,109))이 실루엣 밖으로 흰 풍선처럼 붙어 있다. 기준 그림의 그 자리는 가는 검은 끈 고리다.",
     "세로 주름이 가는 선 서너 줄뿐이다. 기준은 폭 12~18px 의 주름 면이 번갈아 있고 밑단이 톱니 모양이다(특징 8 미달)."
    ]
+  },
+  {
+   "round": 5,
+   "silhouette": 29.21,
+   "proportion": 15.32,
+   "color": 10.63,
+   "auto": 55.16,
+   "tris": 10336,
+   "audited": false
   }
  ]
 }

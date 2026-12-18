@@ -81,5 +81,29 @@
   }
  },
  "assembly": "원점 = 머리 중심. 조립 때 head 뼈에 붙인다. 눈 자리는 eye 부위로 바꿔 끼운다.",
- "kind": "deform"
+ "kind": "deform",
+ "layers": {
+  "note": "사용자가 준 분리 레이어(초록 배경 제거됨, RGBA). 정면 전신 그림(1530x2720)의 좌표계에 맞춰져 있다. B* 는 2048x2048 이고 전신 그림의 (462,170)-(1062,770) 영역을 덮는다(전신px = 462 + u*600/2048, 170 + v*600/2048). A* 는 전신 그림과 같은 1530x2720. 정면 기준 그림(head_front)의 px = 전신px - (537,204).",
+  "dir": "reference/layers",
+  "body_rect_of_B": [
+   462,
+   170,
+   1062,
+   770
+  ],
+  "files": {
+   "face_base": "B1_face_base.png",
+   "brows": "B2_brows.png",
+   "nose_mouth": "B3_nose_mouth.png",
+   "bangs": "B4_bangs.png",
+   "side_hair_screen_left": "B5_side_hair_R.png",
+   "side_hair_screen_right": "B6_side_hair_L.png",
+   "ribbon": "B7_ribbon.png",
+   "back_hair": "A1_back_hair.png"
+  },
+  "known_defects": [
+   "옆머리 두 장은 머리 상자 아래(전신 y=770)에서 잘려 있다 — 그 아래는 A1_back_hair 나 기준 그림을 재서 잇는다",
+   "눈은 레이어에 없다 — parts/eye 의 것을 쓴다(자리만 standin)"
+  ]
+ }
 }

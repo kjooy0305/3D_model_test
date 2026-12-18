@@ -1,6 +1,6 @@
 {
  "part": "head",
- "tris_part": 9630,
+ "tris_part": 9938,
  "tris_standin": 188,
  "tri_budget": 10000,
  "materials": [
@@ -44,7 +44,7 @@
   },
   {
    "name": "head_hair_front",
-   "tris": 1388,
+   "tris": 1696,
    "parent": null,
    "materials": [
     "head_mat"
@@ -95,7 +95,7 @@
    ],
    "shape_keys": [],
    "depth_min_m": 0.01234,
-   "depth_max_m": 0.18733
+   "depth_max_m": 0.20733
   },
   {
    "name": "standin_eye_l",
