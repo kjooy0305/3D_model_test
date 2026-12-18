@@ -28,8 +28,8 @@
     "Basis",
     "curl"
    ],
-   "depth_min_m": -0.00922,
-   "depth_max_m": 0.00922
+   "depth_min_m": -0.01065,
+   "depth_max_m": 0.01065
   },
   {
    "name": "arm_glove_hand",
@@ -39,8 +39,8 @@
     "arm_glove_mat"
    ],
    "shape_keys": [],
-   "depth_min_m": -0.0274,
-   "depth_max_m": 0.0274
+   "depth_min_m": -0.02532,
+   "depth_max_m": 0.02532
   },
   {
    "name": "arm_glove_sleeve",
@@ -62,7 +62,7 @@
    ],
    "shape_keys": [],
    "depth_min_m": -0.03812,
-   "depth_max_m": 0.03632
+   "depth_max_m": 0.03355
   }
  ]
 }

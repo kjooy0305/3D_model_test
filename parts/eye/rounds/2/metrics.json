@@ -1,0 +1,40 @@
+{
+ "part": "eye",
+ "round": 2,
+ "silhouette": 29.73,
+ "proportion": 18.73,
+ "color": 14.56,
+ "auto_total": 63.02,
+ "auto_max": 65,
+ "note": "여러 각도는 각도별 점수의 평균",
+ "views": [
+  {
+   "view": "front",
+   "silhouette": 29.73,
+   "proportion": 18.73,
+   "color": 14.56,
+   "total": 63.02,
+   "f1_ink": 0.9923,
+   "f1_mid": 0.9896,
+   "f1_figure": 0.9977,
+   "layout_error": 0.00253,
+   "deltaE_mean": 1.78,
+   "deltaE_feature": 3.4,
+   "tolerance_px": 3.3
+  }
+ ],
+ "detail": {
+  "view": "front",
+  "silhouette": 29.73,
+  "proportion": 18.73,
+  "color": 14.56,
+  "total": 63.02,
+  "f1_ink": 0.9923,
+  "f1_mid": 0.9896,
+  "f1_figure": 0.9977,
+  "layout_error": 0.00253,
+  "deltaE_mean": 1.78,
+  "deltaE_feature": 3.4,
+  "tolerance_px": 3.3
+ }
+}

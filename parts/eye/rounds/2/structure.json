@@ -1,0 +1,108 @@
+{
+ "part": "eye",
+ "tris_part": 332,
+ "tris_standin": 270,
+ "tri_budget": 400,
+ "materials": [
+  "eye_alpha",
+  "eye_opaque"
+ ],
+ "images": [
+  {
+   "name": "eye_atlas",
+   "size": [
+    2048,
+    2048
+   ],
+   "file": "parts/eye/tex/eye_atlas.png"
+  }
+ ],
+ "objects": [
+  {
+   "name": "eye_brow",
+   "tris": 48,
+   "parent": null,
+   "materials": [
+    "eye_alpha"
+   ],
+   "shape_keys": [],
+   "depth_min_m": 0.00068,
+   "depth_max_m": 0.00378
+  },
+  {
+   "name": "eye_highlight",
+   "tris": 12,
+   "parent": "eye_iris",
+   "materials": [
+    "eye_alpha"
+   ],
+   "shape_keys": [],
+   "depth_min_m": 0.0007,
+   "depth_max_m": 0.00115
+  },
+  {
+   "name": "eye_iris",
+   "tris": 40,
+   "parent": null,
+   "materials": [
+    "eye_opaque"
+   ],
+   "shape_keys": [],
+   "depth_min_m": 0.00104,
+   "depth_max_m": 0.00188
+  },
+  {
+   "name": "eye_lash_lower",
+   "tris": 60,
+   "parent": null,
+   "materials": [
+    "eye_alpha"
+   ],
+   "shape_keys": [
+    "Basis",
+    "blink"
+   ],
+   "depth_min_m": 0.00031,
+   "depth_max_m": 0.00163
+  },
+  {
+   "name": "eye_lash_upper",
+   "tris": 116,
+   "parent": null,
+   "materials": [
+    "eye_alpha"
+   ],
+   "shape_keys": [
+    "Basis",
+    "blink"
+   ],
+   "depth_min_m": -0.0008,
+   "depth_max_m": 0.00226
+  },
+  {
+   "name": "eye_sclera",
+   "tris": 56,
+   "parent": null,
+   "materials": [
+    "eye_opaque"
+   ],
+   "shape_keys": [],
+   "depth_min_m": 0.00184,
+   "depth_max_m": 0.00479
+  },
+  {
+   "name": "standin_skin",
+   "tris": 270,
+   "parent": null,
+   "materials": [
+    "eye_opaque"
+   ],
+   "shape_keys": [
+    "Basis",
+    "blink"
+   ],
+   "depth_min_m": 1e-05,
+   "depth_max_m": 0.00641
+  }
+ ]
+}

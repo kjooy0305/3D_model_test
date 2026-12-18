@@ -56,6 +56,7 @@ HOLE_COLS = [100, 113, 120, 128, 140, 160, 180, 200, 240, 280, 320, 350, 380, 39
 LASH_IN = 7.0          # 피부 구멍 윗변을 속눈썹 아랫변보다 이만큼(px) 안쪽에 숨긴다
 
 INK, MID = 0.45, 0.87  # 채점 도구의 먹선/중간톤 경계와 같은 밝기
+OUTLINE_LEVEL = 0.84   # 바깥 윤곽을 따는 밝기(가장자리가 번진 만큼 0.87 보다 조금 안쪽)
 S = 2                  # 텍스처 배율(기준 그림 1px = 2 텍셀)
 SS = 2                 # 그릴 때 한 번 더 키웠다가 줄인다(계단 방지)
 ATLAS = 2048
@@ -66,12 +67,14 @@ D_HL, D_IRIS, D_SCLERA = 0.0007, 0.0010, 0.0018
 
 # ================================================================== 피부(standin_skin) 텍스처 상수
 SKIN_COLOR = (241, 239, 239)
-# 눈밑 그늘: 윤곽 안으로 들어갈수록 진해지고(코어), 윤곽 밖으로는 피부색으로 번진다.
-SHADE_EDGE_COLOR = (223, 211, 213)      # 윤곽 바로 안쪽
-SHADE_CORE_COLOR = (206, 187, 192)      # 윤곽에서 SHADE_CORE_PX 이상 들어간 곳(눈꺼풀 선 근처)
-SHADE_CORE_PX = 22.0
-SHADE_FEATHER_PX = 7.0                  # 윤곽 밖으로 번지는 폭
-SHADE_OPEN_PX = 2.5                     # 윤곽을 따기 전에 이보다 가는 돌기(잔선)를 지운다
+# 눈밑 그늘: 아래 눈꺼풀 선(GUIDE_LID)에서 멀어질수록 옅어지고, 왼쪽으로 갈수록 피부색에 가까워진다.
+SHADE_DIST_STOPS = [(0, (207, 187, 192)), (30, (213, 199, 200)), (46, (222, 210, 211))]   # (선에서의 거리 px, 색)
+SHADE_FADE_X = [(215, 0.62), (250, 0.40), (290, 0.15), (320, 0.0)]                       # (x, 피부색을 섞는 양)
+SHADE_FEATHER_PX = 2.5                  # 윤곽 밖으로 번지는 폭
+SHADE_OPEN_PX = 4.5                     # 윤곽을 따기 전에 이보다 가는 돌기(잔선)를 지운다
+# 눈구석: 흰자 그늘이 눈구멍 밖으로 조금 이어지는 곳
+CORNER_SHADE = [(121, 257), (117, 268), (113, 276), (111.5, 284), (116, 284), (124, 262)]
+CORNER_SHADE_COLOR = (204, 197, 199)
 # 쌍꺼풀 선: 가로 위치에 따라 색이 바뀐다(왼쪽 진하고 눈꼬리 쪽으로 흐려짐)
 CREASE_STOPS = [(75, (200, 190, 192)), (125, (172, 158, 161)), (250, (188, 174, 177)), (375, (182, 170, 174)),
                 (425, (203, 191, 192)), (480, (219, 210, 211))]
@@ -84,10 +87,9 @@ SCLERA_WHITE = (240, 238, 238)
 SCLERA_SHADOW_EDGE = [(60, 280), (120, 279), (136, 276), (146, 270), (182, 270), (380, 274), (400, 278),
                       (416, 281), (440, 284), (490, 286)]
 SCLERA_SHADOW_STOPS = [(236, (188, 181, 184)), (256, (203, 196, 198)), (280, (212, 206, 208))]   # 세로 그라데이션
-# 눈동자 오른쪽 아래의 옅은 그늘(가로 그라데이션)
+# 눈동자 오른쪽 아래의 옅은 그늘: 가운데가 가장 진하고 타원 가장자리로 갈수록 사라진다
 SCLERA_TINT_COLOR = (229, 223, 225)
-SCLERA_TINT_X = (372, 384, 440)         # 이 x 에서 시작, 가장 진함, 사라짐
-SCLERA_TINT_Y = (282, 322, 340)         # 시작 y, 흐려지기 시작, 끝
+SCLERA_TINT = dict(cx=374.0, cy=300.0, rx=44.0, ry=28.0)
 
 # ================================================================== 눈동자(eye_iris) 텍스처 상수
 # 바탕: 아래로 갈수록 밝아지는 분홍빛 회색
@@ -110,7 +112,7 @@ IRIS_WEDGE_COLOR = (172, 153, 159)
 IRIS_RING_LINE = [(238, 255), (238.5, 266), (240, 277), (245, 290), (257, 302), (271, 309.5), (283, 313),
                   (295, 309), (308, 300), (317, 290), (322, 277), (323, 266)]
 IRIS_RING_WIDTH = 3.0
-IRIS_RING_COLOR = (128, 110, 120)
+IRIS_RING_COLOR = (137, 119, 129)
 IRIS_DISC = dict(cx=276.5, cy=264.75, rx=19.5, ry=33.0)
 IRIS_DISC_COLOR_TOP = (96, 87, 95)      # 그림자 안
 IRIS_DISC_COLOR = (118, 100, 110)       # 그림자 밖
@@ -119,18 +121,20 @@ IRIS_DISC_EDGE_PX = 2.0
 PUPIL = dict(cx=279.2, cy=271.5, rx=9.3, ry=19.5)
 PUPIL_COLOR = (26, 23, 28)
 # 테두리: 바깥 타원에서 안쪽으로 이 두께(px)
-IRIS_RIM_WIDTH_STOPS = [(200, 12.0), (290, 12.0), (330, 6.5), (372, 5.0)]
+IRIS_RIM_WIDTH_STOPS = [(200, 12.0), (288, 12.0), (306, 8.0), (330, 5.5), (372, 4.5)]
 IRIS_RIM_STOPS = [(200, (33, 30, 35)), (256, (36, 32, 37)), (266, (74, 64, 72)), (300, (88, 74, 83)),
                   (335, (100, 83, 92))]
 # 오른쪽 테두리의 얼룩 둘과 그 위의 틈
 IRIS_RIM_GAP = dict(cx=370.0, cy=247.0, rx=6.5, ry=4.5)
-IRIS_RIM_BLOBS = [dict(cx=372.5, cy=232.0, rx=9.5, ry=11.5), dict(cx=371.9, cy=257.8, rx=9.0, ry=6.0), dict(cx=370.6, cy=271.0, rx=7.5, ry=6.2)]
+IRIS_RIM_BLOBS = [dict(cx=373.5, cy=232.0, rx=9.0, ry=12.0), dict(cx=371.9, cy=257.8, rx=9.0, ry=6.0), dict(cx=370.6, cy=271.0, rx=7.5, ry=6.2)]
 IRIS_RIM_BLOB_COLOR = (40, 35, 41)
 # 왼쪽 아래의 옅은 반사(두 줄)와 잔 점
 IRIS_REFLECT_COLOR = (226, 214, 218)
 IRIS_REFLECT_STROKE = [(187, 294.5), (200, 289.5), (213, 283.5)]
 IRIS_REFLECT_STROKE_WIDTH = 8.0
 IRIS_REFLECT_ELLIPSE = dict(cx=200.5, cy=301.5, rx=14.0, ry=5.2, deg=-14)
+IRIS_LIGHT_R = [(298, 288), (320, 291), (336, 296), (352, 305), (374, 319), (360, 324), (330, 316), (298, 312)]
+IRIS_LIGHT_R_COLOR = (209, 196, 200)    # 오른쪽 아래의 한 단 밝은 면
 IRIS_DASHES = [((222, 309), (229, 303)), ((323, 301), (327, 308)), ((331, 314), (336, 316))]
 IRIS_DASH_COLOR = (172, 152, 161)
 IRIS_DASH_WIDTH = 2.2
@@ -149,6 +153,8 @@ LASH_MID_COLOR = (180, 168, 172)        # 가장자리·가닥 끝(중간톤)
 LASH_INK_COLOR = (101, 90, 97)          # 먹선 면
 LASH_DARK_COLOR = (60, 49, 56)          # 가장 어두운 결
 LASH_DARK_LEVEL = 0.30
+LASH_PIN_HEAD = dict(cx=277.5, cy=163.5, rx=3.4, ry=4.6)       # 속눈썹 위로 솟은 가닥 끝의 점
+LASH_PIN_STEM = ([(277.5, 166.0), (277.5, 177.0)], 2.2)          # 그 가닥(꺾은선, 굵기)
 BROW_MID_STOPS = [(30, (169, 160, 164)), (150, (171, 161, 167)), (270, (156, 145, 152)), (360, (167, 158, 163)),
                   (450, (176, 168, 170)), (510, (208, 201, 203))]
 BROW_INK_COLOR = (98, 86, 93)
@@ -161,14 +167,15 @@ LOWER_BAND_INNER = [(380, 353), (392, 344), (398, 340), (404, 335), (410, 329), 
 LOWER_BAND_COLOR = (186, 169, 174)
 # 윤곽으로 따지 않은 아래 속눈썹 잔선: (꺾은선, 굵기 px)
 LOWER_STROKES = [
-    ([(131, 352), (150, 356), (172, 356.5), (184, 358.5)], 2.0),     # 눈꺼풀 선의 왼쪽 끝
-    ([(144, 360), (158, 359), (171, 357)], 1.8),                     # 그 밑의 잔선
+    ([(145, 352), (160, 353), (171, 354.5)], 2.4),                   # 눈꺼풀 선 왼쪽의 잔선(위)
+    ([(139, 358.5), (146, 356.5), (158, 356)], 2.0),                 # 잔선(아래)
+    ([(166, 358), (168, 359.5)], 2.0),
 ]
 
 # ================================================================== 깜빡임
 # 감았을 때 위 속눈썹 아랫변이 놓이는 선: 아래로 볼록한 완만한 호(양 끝도 함께 내려온다)
-BLINK_LINE = [(0, 318), (45, 326), (100, 338), (160, 351), (240, 359), (320, 359), (400, 349), (450, 334),
-              (500, 313), (550, 290)]
+BLINK_LINE = [(0, 318), (45, 326), (100, 338), (160, 351), (240, 359), (320, 359), (400, 349), (450, 327),
+              (500, 298), (550, 272)]
 BLINK_THICKNESS = 0.5   # 감았을 때 속눈썹 두께 비율
 
 
@@ -262,11 +269,11 @@ def measure(spec):
                 [(x, y) for x, y in zip(gx[::-1], under_y(gx[::-1]) + 0.5)]
     ink = _trace(lash_f, INK)[:1]
     dark = _trace(lash_f, LASH_DARK_LEVEL)[:3]
-    out["lash_upper"] = dict(outer=outer_with_holes(lash_f, MID), ink=ink, dark=dark, clip=lash_clip)
+    out["lash_upper"] = dict(outer=outer_with_holes(lash_f, OUTLINE_LEVEL), ink=ink, dark=dark, clip=lash_clip)
 
     # ---- 눈썹
     brow_f = np.where(brow_zone, lum, 1.5)
-    out["brow"] = dict(outer=outer_with_holes(brow_f, MID), ink=_trace(brow_f, INK)[:4])
+    out["brow"] = dict(outer=outer_with_holes(brow_f, OUTLINE_LEVEL), ink=_trace(brow_f, INK)[:4])
 
     # ---- 아래 속눈썹: 띠(바깥 1) + 빗·이음매(안쪽 2) + 먹선 면 2
     low_f = np.where(zone_l, lum, 1.5)
@@ -276,7 +283,7 @@ def measure(spec):
     # ---- 피부: 쌍꺼풀 선, 쌍꺼풀 먹선, 눈썹 밑 짧은 선, 눈밑 그늘 (안쪽 면 4개)
     crease_zone = ~brow_zone & (yy < sep - 1.0) & ~ignore
     crease_f = np.where(crease_zone, soft, 1.5)
-    lines = _trace(crease_f, MID, min_area=40.0)
+    lines = _trace(crease_f, OUTLINE_LEVEL, min_area=40.0)
     crease = lines[0]
     short = next(lp for lp in lines[1:] if np.asarray(lp)[:, 0].max() < 150 and np.asarray(lp)[:, 1].max() < 180)
     crease_ink = _trace(np.where(crease_zone, lum, 1.5), INK, min_area=40.0)[:1]
@@ -285,7 +292,7 @@ def measure(spec):
     r = int(np.ceil(SHADE_OPEN_PX))
     disk = (np.mgrid[-r:r + 1, -r:r + 1] ** 2).sum(0) <= SHADE_OPEN_PX ** 2
     shade = ndi.binary_opening(shade, structure=disk)            # 잔선 돌기를 지운다
-    shade_f = 1.0 - ndi.gaussian_filter(shade.astype(float), 1.5)
+    shade_f = 1.0 - ndi.gaussian_filter(shade.astype(float), 2.5)
     out["skin"] = dict(crease=[crease], crease_ink=crease_ink, short=[short],
                        shade=_trace(shade_f, 0.5, min_area=200.0, simplify=0.8)[:1])
     out["zones"] = dict(opening=opening)
@@ -400,16 +407,18 @@ def paint_skin(m, box):
     pad = int(SHADE_FEATHER_PX * c.sc) + 4
     win = (slice(max(ys.min() - pad, 0), ys.max() + pad), slice(max(xs.min() - pad, 0), xs.max() + pad))
     sub = shade[win]
-    inside = ndi.distance_transform_edt(sub).astype(np.float32) / c.sc
     outside = ndi.distance_transform_edt(~sub).astype(np.float32) / c.sc
-    lum_skin, lum_edge = partlib.luminance(rgb(SKIN_COLOR)), partlib.luminance(rgb(SHADE_EDGE_COLOR))
-    t_edge = float((lum_skin - (MID + 0.004)) / (lum_skin - lum_edge))    # 윤곽 바로 밖은 밝은 면 경계 바로 위
-    halo = (t_edge * np.clip(1 - outside / SHADE_FEATHER_PX, 0, 1) ** 1.5).astype(np.float32)
-    core = np.clip(inside / SHADE_CORE_PX, 0, 1)[..., None]
-    col = rgb(SHADE_EDGE_COLOR) + (rgb(SHADE_CORE_COLOR) - rgb(SHADE_EDGE_COLOR)) * core
+    lid = c.stroke(GUIDE_LID, 1.0)[win]
+    d_lid = ndi.distance_transform_edt(~lid).astype(np.float32) / c.sc
+    ds = [st[0] for st in SHADE_DIST_STOPS]
+    col = np.dstack([np.interp(d_lid, ds, [st[1][i] / 255.0 for st in SHADE_DIST_STOPS]) for i in range(3)])
+    fade = np.interp(c.x[win], [f[0] for f in SHADE_FADE_X], [f[1] for f in SHADE_FADE_X])[..., None]
+    col = (col + (rgb(SKIN_COLOR) - col) * fade).astype(np.float32)
     part = c.img[win]
-    part += (rgb(SHADE_EDGE_COLOR) - part) * halo[..., None]
+    halo = (0.5 * np.clip(1 - outside / SHADE_FEATHER_PX, 0, 1) ** 2)[..., None]
+    part += (col - part) * halo
     part[sub] = col[sub]
+    c.fill(c.poly(CORNER_SHADE), CORNER_SHADE_COLOR)
     # 쌍꺼풀 선과 눈썹 밑 짧은 선
     for loops, color in ((k["crease"], c.grad_x(CREASE_STOPS)), (k["short"], SHORT_STROKE_COLOR)):
         c.fill(c.loops(loops), color)
@@ -419,11 +428,9 @@ def paint_skin(m, box):
 
 def paint_sclera(box):
     c = Canvas(box, SCLERA_WHITE)
-    x0, x1, x2 = SCLERA_TINT_X
-    y0, y1, y2 = SCLERA_TINT_Y
-    t = np.clip((c.x - x0) / (x1 - x0), 0, 1) * np.clip((x2 - c.x) / (x2 - x1), 0, 1)
-    t = t * np.clip((c.y - y0) / 4.0, 0, 1) * np.clip((y2 - c.y) / (y2 - y1), 0, 1)
-    c.mix(t.astype(np.float32), SCLERA_TINT_COLOR)
+    t = SCLERA_TINT
+    r = np.sqrt(((c.x - t["cx"]) / t["rx"]) ** 2 + ((c.y - t["cy"]) / t["ry"]) ** 2)
+    c.mix(np.clip(1.0 - r, 0, 1).astype(np.float32) ** 0.7, SCLERA_TINT_COLOR)
     c.fill(c.above(SCLERA_SHADOW_EDGE), c.grad_y(SCLERA_SHADOW_STOPS))
     return c.finish()
 
@@ -434,6 +441,7 @@ def paint_iris(box):
     r = np.sqrt(((c.x - e["cx"]) / e["rx"]) ** 2 + ((c.y - e["cy"]) / e["ry"]) ** 2)
     c.img[:] = c.grad_y(IRIS_BASE_STOPS)
     c.mix(np.clip((r - IRIS_EDGE_START) * IRIS_EDGE_GAIN, 0, 1).astype(np.float32), IRIS_EDGE_SHADE)
+    c.fill(c.poly(IRIS_LIGHT_R), IRIS_LIGHT_R_COLOR)
     c.fill(c.poly(IRIS_WEDGE_R), IRIS_WEDGE_COLOR)
     c.fill(c.poly(IRIS_BAND_L) | c.poly(IRIS_BAND_R), IRIS_BAND_COLOR)
     c.fill(c.stroke(IRIS_RING_LINE, IRIS_RING_WIDTH), IRIS_RING_COLOR)
@@ -448,8 +456,6 @@ def paint_iris(box):
     c.fill(disc & ~c.ellipse(d["cx"], d["cy"], d["rx"], d["ry"], grow=-IRIS_DISC_EDGE_PX) & ~shadow,
            IRIS_DISC_EDGE_COLOR)
     c.fill(c.ellipse(PUPIL["cx"], PUPIL["cy"], PUPIL["rx"], PUPIL["ry"]), PUPIL_COLOR)
-    c.fill(c.stroke(IRIS_REFLECT_STROKE, IRIS_REFLECT_STROKE_WIDTH) | c.ellipse(**IRIS_REFLECT_ELLIPSE),
-           IRIS_REFLECT_COLOR)
     # 테두리(아래로 갈수록 가늘고 옅다)
     th = np.interp(c.y, [s[0] for s in IRIS_RIM_WIDTH_STOPS], [s[1] for s in IRIS_RIM_WIDTH_STOPS])
     rim = ((c.x - e["cx"]) / (e["rx"] - th)) ** 2 + ((c.y - e["cy"]) / (e["ry"] - th)) ** 2 > 1.0
@@ -458,6 +464,8 @@ def paint_iris(box):
     c.fill(rim, c.grad_y(IRIS_RIM_STOPS))
     for b in IRIS_RIM_BLOBS:
         c.fill(c.ellipse(b["cx"], b["cy"], b["rx"], b["ry"]), IRIS_RIM_BLOB_COLOR)
+    c.fill(c.stroke(IRIS_REFLECT_STROKE, IRIS_REFLECT_STROKE_WIDTH) | c.ellipse(**IRIS_REFLECT_ELLIPSE),
+           IRIS_REFLECT_COLOR)
     return c.finish()
 
 
@@ -476,7 +484,9 @@ def paint_lash_upper(m, box):
     k = m["lash_upper"]
     c.fill(c.loops(k["ink"]), LASH_INK_COLOR)
     c.fill(c.loops(k["dark"]), LASH_DARK_COLOR)
-    c.alpha = c.loops(k["outer"]) & c.poly(k["clip"])
+    head = c.ellipse(**LASH_PIN_HEAD)
+    c.fill(head, LASH_INK_COLOR)
+    c.alpha = (c.loops(k["outer"]) & c.poly(k["clip"])) | head | c.stroke(*LASH_PIN_STEM)
     return c.finish()
 
 
@@ -651,8 +661,11 @@ def build(spec):
     for c, t, b in zip(cols, top_e, bot_e):
         sep = min(float(_curve(GUIDE_SEP, min(max(c, 0.0), w))), float(t) - 4.0)   # 속눈썹 윗변(쌍꺼풀 선 아래)
         rows = [-30.0, 110.0, sep, float(t), float(b), float((b + h + 30) / 2), h + 30.0]
-        # 감을 때: 구멍 윗변만 아랫변까지 내려온다. 늘어나는 곳은 속눈썹에 가려 있던 맨살뿐이라 쌍꺼풀 선은 그대로다.
-        close = [0.0, 0.0, 0.0, float(b - t), 0.0, 0.0, 0.0]
+        # 감을 때: 구멍 윗변이 아랫변까지 내려온다. 늘어나는 곳은 속눈썹에 가려 있던 맨살뿐이라 쌍꺼풀 선은 그대로다.
+        # 눈꼬리 쪽은 아랫변이 감은 선(BLINK_LINE)보다 위에 있으므로 위·아래 변을 함께 감은 선까지 내려
+        # 이음매가 완만한 호를 따르고, 눈꼬리 밑 그늘이 감은 속눈썹 위에 떠 있지 않게 한다.
+        seam = max(float(b), float(blink_y(c)) + 3.0) if 425.0 < c <= w else float(b)
+        close = [0.0, 0.0, 0.0, seam - float(t), seam - float(b), 0.0, 0.0]
         for r, dy in zip(rows, close):
             pix.append((c, r))
             moved.append(r + dy)

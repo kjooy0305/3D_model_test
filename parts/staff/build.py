@@ -24,16 +24,19 @@ GRIP_T = 1310.0         # 아래 손잡이 감개 중심(다른 쥐는 자리 �
 HEAD_T = 121.0                      # 구슬·고리 중심의 축 위 위치
 ORB_R = 60.0
 ORB_RIM = (61.0, 1.8)               # 구슬 테두리 고리 (반지름, 굵기 반)
-RING_A = (105.5, 105.5, 8.5, -1.0, 0.0)   # 바깥 고리 (가로 반지름, 세로 반지름, 굵기 반, 중심 가로 밀림, 중심 위로 밀림)
-RING_B = (80.0, 85.0, 9.0, 0.0, 6.0)      # 안쪽 고리(세로로 조금 긴 타원, 위쪽에서 바깥 고리와 닿는다)
-RING_C = (190.0, 89.0, 7.0, 4.0)    # 구슬 아래 가로 고리 (축 위 위치, 반지름, 굵기 반, 앞으로 숙인 각도)
-# 가시: (각도 도(오른쪽 0, 위 90), 시작 반지름, 원통 끝 반지름, 끝점 반지름, 굵기 반)
-SPIKES = [(3, 58, 114, 126, 7.5), (180, 58, 114, 125.5, 7.5),
-          (47, 98, 122, 138, 7.0), (136, 98, 120, 135, 7.0),
-          (225, 98, 110, 121, 6.5), (315, 98, 110, 121, 6.5)]
-CLAW = (196.0, 14.0, 20.0, 158.0, 47.0)   # 구슬 앞뒤 발톱: 밑 t, 밑 반지름, 밑 깊이, 끝 t, 끝 깊이
-# 머리 회전체 윤곽 (축 위 위치 t, 반지름)
-FINIAL = [(-10, 0), (-8, 22), (-2, 43), (5, 40), (10, 26), (14, 22), (24, 18), (36, 15), (43, 14), (48, 11.5), (66, 11.5)]
+RING_A = (105.5, 105.5, 9.0, -1.0, 0.0)   # 바깥 고리 (가로 반지름, 세로 반지름, 굵기 반, 중심 가로 밀림, 중심 위로 밀림)
+RING_B = (85.0, 9.5, 6.0, 20.0)     # 안쪽 고리: 반지름, 굵기 반, 중심 위로 밀림, 세로축으로 돌린 각도(정면 폭 80 = 85*cos20)
+# 가시·살: (각도 도(오른쪽 0, 위 90), 시작 반지름, 원통 끝 반지름, 끝 반지름, 굵기 반, 끝 굵기 반(0 = 뾰족))
+SPIKES = [(3, 58, 114, 125, 8.5, 0.0), (180, 58, 117, 126, 9.5, 5.0),      # 좌우 가로 가시(왼쪽은 굵고 뭉툭)
+          (47, 98, 122, 139, 8.0, 0.0), (137, 98, 118, 131, 8.0, 0.0),     # 위쪽 비스듬한 가시
+          (207, 73, 108, 108, 5.0, 5.0), (302, 70, 107, 107, 5.0, 5.0),    # 안쪽 고리와 바깥 고리를 잇는 살
+          (222, 100, 111, 120, 5.0, 0.0), (233, 100, 111, 121, 5.0, 0.0),  # 왼쪽 아래 짧은 가지
+          (322, 100, 113, 122, 5.5, 0.0)]                                  # 오른쪽 아래 짧은 가지
+# 구슬 앞뒤 발톱(구슬 겉을 따라 휘어 올라온다): (축 위 위치 t, 깊이, 반지름)
+CLAW = [(188.0, 12.0, 8.0), (170.0, 37.0, 6.0), (152.0, 54.0, 4.0), (134.0, 60.5, 0.0)]
+# 머리 회전체 윤곽 (축 위 위치 t, 반지름). 꼭대기는 넓은 갓(그림 y 0~6 에서 폭 80) 아래 둥근 매듭(y 13~27)
+FINIAL = [(-6, 0), (-5, 30), (0, 41), (6, 37), (9, 20), (11, 10), (13, 9), (15, 11), (19, 12.5), (23, 11), (27, 8.5),
+          (31, 10.5), (48, 11.5), (66, 11.5)]
 SOCKET = [(178, 0), (179, 12), (186, 15), (195, 14), (205, 15), (212, 18), (218, 32), (224, 33), (229, 23), (234, 20)]
 # 장식 마디 회전체
 ORNAMENT = [(232, 20), (239, 21.5), (253, 22), (262, 20), (277, 16.5), (290, 17), (297, 19),
@@ -42,15 +45,16 @@ ORNAMENT = [(232, 20), (239, 21.5), (253, 22), (262, 20), (277, 16.5), (290, 17)
 # 장식 고리(마디를 감싼 긴 타원 고리) 중심선: (축에서 가로 거리, 그림 y), 오른쪽 절반. 왼쪽은 대칭
 LOOP_HALF = [(0, 252), (28, 259), (38, 275), (44, 295), (49, 316), (48.5, 337), (47, 358), (40, 374), (27, 386),
              (0, 394)]
-LOOP_R = 7.0
+LOOP_R = 7.5
 LOOP_DX = -2.5          # 고리 중심이 맞춘 축 직선에서 벗어난 가로 거리(잰 값)
 # 자루와 손잡이·끝 마개 회전체
-SHAFT = [(470, 11.5), (1196, 11.5), (1202, 13), (1208, 15.5), (1216, 16), (1221, 20), (1227, 22), (1238, 21.5),
-         (1245, 20), (1251, 17.5), (1257, 16), (1280, 17.5), (1304, 17), (1316, 18.5), (1328, 17),
-         (1358, 15.5), (1370, 14.5), (1384, 15), (1394, 16.5), (1401, 15.5), (1408, 13.5), (1416, 12),
-         (1424, 8), (1430, 0)]
+SHAFT = [(470, 11.5), (830, 11.5), (900, 10.8), (1196, 10.8), (1202, 13), (1208, 15.5), (1216, 16), (1221, 20), (1227, 22.5), (1238, 21.5),
+         (1245, 19.5), (1251, 17.5), (1257, 16), (1280, 17.5), (1304, 17.5), (1312, 17), (1314, 19), (1318, 19), (1320, 18),
+         (1338, 18), (1340, 16.5), (1356, 16.5), (1362, 15), (1368, 14.5), (1384, 15), (1386, 16.5), (1394, 17),
+         (1398, 15.5), (1408, 13.5), (1416, 12.5), (1421, 11), (1425, 9), (1428, 6), (1430, 0)]
 # 끈: 마디 아래를 감은 부분(나선) + 왼쪽으로 내려와 자루 앞을 가로질러 오른쪽으로 늘어진 꼬리
-COIL = (392.0, 486.0, 3.25, 19.0, 14.0, 4.5)   # 시작 t, 끝 t, 바퀴 수, 반지름, 폭 반, 두께 반
+COIL = (392.0, 446.0, 4.0, 20.0, 3.2, 3.2)   # 가는 덩굴: 시작 t, 끝 t, 바퀴 수, 반지름, 폭 반, 두께 반 (오른쪽에서 끝난다)
+COIL_DOWN = (505.0, 200.0, 15.0, 5.0, 5)      # 덩굴이 오른쪽에서 뒤로 돌아 왼쪽 앞으로 내려오는 구간: 끝 t, 돈 각도(도), 끝 반지름, 폭 반, 마디 수
 # (그림 x, 그림 y, 깊이, 폭 반)
 RIBBON_PATH = [(146, 510, -5, 5.5), (144.5, 533, -2, 5.5), (141, 554, 0, 5.5), (138.5, 575, 0, 5.5),
                (140.5, 596, -2, 6), (143, 607, -6, 6.5), (149, 618, -12, 7), (157, 631, -16, 7), (166, 645, -17, 7),
@@ -61,31 +65,58 @@ RIBBON_T = 3.5
 
 # ------------------------------------------------------------------ 잰 색
 C_EDGE = "#19161a"        # 먹선
-C_METAL = "#3a3338"       # 어두운 금속 면
+C_METAL = "#2e292c"       # 어두운 금속 면(마디·손잡이의 어두운 픽셀 평균)
 C_FACET = "#887f84"       # 금속 면의 밝은 조각
-C_RING, C_RING_HI = "#332e32", "#958c8f"
-C_ORB_TOP, C_ORB_BOT, C_CLOUD, C_CLOUD2 = "#f5f6f6", "#eeedf1", "#b9b7be", "#c3c1c6"
+C_RING, C_RING_HI = "#292528", "#958c8f"   # 머리 전체의 어두운 픽셀 평균, 밝은 줄
+# 고리 대롱 가운데 면의 색: 중심에서 본 각도(도) 30도마다 잰 값
+RING_A_GRAD = [(0, "#352f34"), (30, "#4c4447"), (60, "#544b4e"), (90, "#312b2f"), (120, "#50494d"), (150, "#534c50"),
+               (180, "#2b2629"), (210, "#262124"), (240, "#221e21"), (270, "#221f23"), (300, "#282528"), (330, "#2b272b"), (360, "#352f34")]
+RING_B_GRAD = [(0, "#181518"), (30, "#3d373b"), (60, "#292428"), (90, "#161317"), (120, "#322d32"), (150, "#332d33"),
+               (180, "#302a2f"), (210, "#1a161a"), (240, "#1e1a1d"), (270, "#3a3338"), (300, "#252124"), (330, "#242024"), (360, "#181518")]
+RING_A_HI = [(38, 72), (112, 160)]     # 밝은 줄이 있는 각도 구간(도). 나머지는 줄 없음
+RING_B_HI = [(25, 40)]
+C_LOOP = "#4a4448"                     # 장식 고리 가운데 면
+C_CLAW_TIP = "#b6b4bb"                 # 구슬 앞 발톱의 밝은 끝(밑은 C_RING)
+C_ORB_TOP, C_ORB_BOT, C_CLOUD, C_CLOUD2, C_CLOUD_SOFT = "#f5f6f6", "#eeedf1", "#b6b4bb", "#c3c1c6", "#d6d5da"
 C_RIB, C_RIB_EDGE, C_RIB_HI = "#3a2f33", "#1d191c", "#9a9696"
+C_RIB_COIL = "#232022"    # 감긴 부분(그림에서 더 어둡다)
 # 자루 면 색 그라데이션 (t, 색) 과 가운데 빛줄 색 (t, 색)
-SHAFT_GRAD = [(640, "#40393f"), (760, "#4b4147"), (870, "#665b61"), (910, "#7c7176"), (950, "#998d90"),
-              (1100, "#aa9da0"), (1196, "#ab9ea1"), (1204, "#3a3338")]
+SHAFT_GRAD = [(500, "#2c262a"), (640, "#3a3338"), (760, "#4b4147"), (870, "#665b61"), (910, "#7c7176"), (950, "#998d90"),
+              (1100, "#aa9da0"), (1196, "#ab9ea1"), (1204, "#2e292c")]
 SHAFT_LINE = [(640, "#83787d"), (760, "#94898f"), (830, "#b1a5a9"), (910, "#d3c9ca"), (1196, "#d6cdce")]
 SHAFT_LINE_T = (640, 1198)
-RING_HI_HALF = 0.022     # 고리 대롱 둘레(0~1) 중 밝은 띠의 반폭. 0.7 = 정면을 보는 면의 가운데
+RING_HI_HALF = 0.02      # 고리 대롱 둘레(0~1) 중 밝은 줄의 반폭
+RING_CORE = ((0.455, 0.765), (0.035, 0.345))   # 대롱 둘레 중 가운데 면(앞에서 보이는 쪽, 뒤에서 보이는 쪽). 나머지는 먹선
+RING_HI_F = (0.68, 0.12)                      # 밝은 줄의 둘레 위치(앞, 뒤)
 EDGE_SIN = 0.88          # |sin(각)| 이 이보다 크면 먹선 띠(정면에서 양옆 2px 테두리)
 LINE_HALF_RAD = 0.12     # 가운데 빛줄 반폭(라디안)
-# 금속 면의 밝은 조각: (t, 축에서 가로 거리, t 반지름, 가로 반지름, 그 자리 회전체 반지름)
-FACETS = [(239, 0, 4, 5, 21.5), (278, 5, 6, 3, 16.5), (300, 0, 5, 6, 25), (319, -2, 6, 6, 21), (337, -3, 4, 4, 23.5),
-          (337, 9, 4, 3, 23.5), (400, 3, 9, 4, 16), (466, 5, 5, 3, 16), (1223, 1, 3, 3, 20), (1285, 3, 8, 2.5, 17.5),
-          (1378, 3, 4, 3, 15)]
+# 회전체의 단(띠)별 가운데 면 색: (t 시작, t 끝, 색, |sin(각)| 한계 = 띠가 차지하는 가로 폭 비율)
+LATHE_BANDS = [(190, 196, "#554b50", 0.6), (201, 231, "#565055", 0.55),
+               (236, 244, "#8b7f84", 0.6), (261, 267, "#aea7ab", 0.5), (268, 297, "#463f43", 0.6),
+               (299, 315, "#72686d", 0.6), (322, 350, "#6b6366", 0.6), (352, 357, "#514b4c", 0.6),
+               (370, 381, "#5a5357", 0.6), (387, 399, "#736c6f", 0.6), (405, 411, "#7c7377", 0.6),
+               (441, 447, "#676063", 0.6), (459, 477, "#6a6165", 0.6),
+               (1218, 1223, "#8c8488", 0.25), (1226, 1270, "#3c3237", 0.6), (1272, 1288, "#554c50", 0.3),
+               (1308, 1313, "#51464c", 0.6), (1320, 1342, "#42383f", 0.6), (1386, 1396, "#40363c", 0.6)]
+LATHE_INK_T = [234, 246, 258, 298, 318, 351, 360, 384, 402, 450, 486, 1206, 1216, 1316, 1340, 1364, 1382, 1398]   # 단 경계 먹선(t)
+LATHE_INK_HALF = 1.2
+# 면 안의 무늬: (t, 축에서 가로 거리, t 반지름, 가로 반지름, 그 자리 회전체 반지름, 색, 테두리만 그리면 True)
+FACETS = [(307, 0, 7, 9, 25, C_EDGE, True), (336, 0, 10, 10, 23, C_EDGE, True),          # 깎인 두 칸의 안쪽 테
+          (264, -3, 3, 5, 19, "#d6cdce", False),                                          # 윗단의 밝은 점
+          (1374, 2, 6, 6, 15, "#50454a", False), (1373, 1, 2.5, 2.5, 15, "#b9b0b3", False)]  # 리벳과 그 밝은 점
 # 구슬 무늬: (경도 도, 위도 도, 경도 반, 위도 반, 색). 경도 0 = 정면
-CLOUDS = [(5, -50, 70, 20, C_CLOUD), (56, -3, 22, 17, C_CLOUD), (-43, -3, 13, 4.5, C_CLOUD2), (-60, -62, 8, 6, C_ORB_BOT)]
+CLOUDS = [(5, -46, 68, 18, C_CLOUD), (50, -3, 26, 17, C_CLOUD_SOFT), (55, -8, 13, 9, C_CLOUD), (-48, -3, 9, 3, C_CLOUD2),
+          (-60, -62, 8, 6, C_ORB_BOT)]
 
 # ------------------------------------------------------------------ 텍스처 배치 (512 x 2048 한 장)
 TW, TH = 512, 2048
 LATHE_T0, LATHE_T1 = -12.0, 1432.0      # x 0..255 : 회전체 띠(가로 = 각도, 세로 = 축 위 위치)
 ORB_BOX = (256, 0, 512, 256)            # 구슬(가로 = 경도, 세로 = 위도)
-RING_BOX = (256, 300, 512, 364)         # 고리(세로 = 대롱 둘레 각)
+RING_BOX = (256, 300, 512, 364)         # 바깥 고리(가로 = 고리 각도, 세로 = 대롱 둘레 각)
+RINGB_BOX = (256, 560, 512, 624)        # 안쪽 고리
+LOOP_BOX = (256, 660, 512, 724)         # 장식 고리·구슬 테
+SWATCH_UV = (384, 790)                  # 가시·살의 단색(C_RING)
+CLAW_BOX = (256, 840, 512, 860)         # 발톱 그라데이션(가로: 밑 -> 끝)
 RIB_BOX = (256, 400, 512, 464)          # 끈(세로 = 단면 둘레 각). 가로 왼쪽 = 감긴 부분, 오른쪽 = 꼬리
 RIB_HI_FROM, RIB_U_COIL, RIB_U_TAIL = 128, 300, 470
 
@@ -111,11 +142,16 @@ def make_texture():
     T, A = np.meshgrid(t, th, indexing="ij")
     base = np.where((t[:, None] > SHAFT_GRAD[0][0]), _grad(SHAFT_GRAD, t), _rgb(C_METAL))      # (TH,3)
     strip = np.repeat(base[:, None, :], 256, 1)
-    for ft, fdx, fht, fhx, frad in FACETS:
+    for bt0, bt1, bcol, bsin in LATHE_BANDS:
+        strip[(T >= bt0) & (T < bt1) & (np.abs(np.sin(A)) < bsin)] = _rgb(bcol)
+    for it in LATHE_INK_T:
+        strip[np.abs(T - it) <= LATHE_INK_HALF] = _rgb(C_EDGE)
+    for ft, fdx, fht, fhx, frad, fcol, outline in FACETS:
         for back in (0.0, math.pi):
             a0 = math.asin(max(-1, min(1, fdx / frad))) + back
             da = np.angle(np.exp(1j * (A - a0)))
-            strip[((T - ft) / fht) ** 2 + (da / (fhx / frad)) ** 2 <= 1] = _rgb(C_FACET)
+            q = ((T - ft) / fht) ** 2 + (da / (fhx / frad)) ** 2
+            strip[(q <= 1) & ((q >= 0.55) if outline else True)] = _rgb(fcol)
     line = (np.minimum(np.abs(A), math.pi - np.abs(A)) < LINE_HALF_RAD) & (T > SHAFT_LINE_T[0]) & (T < SHAFT_LINE_T[1])
     strip[line] = np.repeat(_grad(SHAFT_LINE, t)[:, None, :], 256, 1)[line]
     strip[np.abs(np.sin(A)) > EDGE_SIN] = _rgb(C_EDGE)
@@ -131,20 +167,37 @@ def make_texture():
             d = (LO - clo - back + 180) % 360 - 180
             orb[(d / hlo) ** 2 + ((LA - cla) / hla) ** 2 <= 1] = _rgb(col)
     img[y0:y1, x0:x1, :3] = orb
-    # --- 고리: 대롱 둘레 한 곳에 밝은 띠
-    x0, y0, x1, y1 = RING_BOX
-    f = (np.arange(y1 - y0) + 0.5) / (y1 - y0)
-    band = np.where((np.abs(f - 0.7) < RING_HI_HALF)[:, None], _rgb(C_RING_HI), _rgb(C_RING))
-    img[y0:y1, x0:x1, :3] = band[:, None, :]
-    img[y0 - 20:y0, x0:x1, :3] = _rgb(C_RING)
-    img[y1:y1 + 20, x0:x1, :3] = _rgb(C_RING)
+    # --- 고리: 가로 = 고리를 도는 각도, 세로 = 대롱 둘레. 가운데 면은 각도별 색, 양옆은 먹선, 밝은 줄은 정한 구간에만
+    def ring_box(box, grad, his):
+        x0, y0, x1, y1 = box
+        f = ((np.arange(y1 - y0) + 0.5) / (y1 - y0))[:, None]
+        deg = ((np.arange(x1 - x0) + 0.5) / (x1 - x0) * 360)[None, :]
+        core = ((f > RING_CORE[0][0]) & (f < RING_CORE[0][1])) | ((f > RING_CORE[1][0]) & (f < RING_CORE[1][1]))
+        hi_f = (np.abs(f - RING_HI_F[0]) < RING_HI_HALF) | (np.abs(f - RING_HI_F[1]) < RING_HI_HALF)
+        hi_a = np.zeros_like(deg, bool)
+        for d0, d1 in his:
+            hi_a |= (deg >= d0) & (deg <= d1)
+        col = np.repeat(_grad(grad, deg[0])[None, :, :], y1 - y0, 0)
+        col = np.where((core & np.ones_like(hi_a))[..., None], col, _rgb(C_EDGE))
+        col = np.where((hi_f & hi_a)[..., None], _rgb(C_RING_HI), col)
+        img[y0:y1, x0:x1, :3] = col
+        img[y0 - 20:y0, x0:x1, :3] = _rgb(C_EDGE)
+        img[y1:y1 + 20, x0:x1, :3] = _rgb(C_EDGE)
+    ring_box(RING_BOX, RING_A_GRAD, RING_A_HI)
+    ring_box(RINGB_BOX, RING_B_GRAD, RING_B_HI)
+    ring_box(LOOP_BOX, [(0, C_LOOP), (360, C_LOOP)], [])
+    img[SWATCH_UV[1] - 20:SWATCH_UV[1] + 20, 256:512, :3] = _rgb(C_RING)
+    x0, y0, x1, y1 = CLAW_BOX
+    img[y0 - 10:y1 + 10, x0:x1, :3] = _grad([(0, C_RING), (0.45, C_RING), (0.7, C_CLAW_TIP), (1, C_CLAW_TIP)],
+                                             (np.arange(x1 - x0) + 0.5) / (x1 - x0))[None, :, :]
     # --- 끈: 양 모서리 먹선, 가운데 면, 앞면에 가는 빛줄
     x0, y0, x1, y1 = RIB_BOX
     f = (np.arange(y1 - y0) + 0.5) / (y1 - y0)          # 0, 0.5, 1 = 모서리 / 0.25, 0.75 = 넓은 면 가운데
     edge = np.minimum(np.abs(f - 0.5), np.minimum(f, 1 - f)) < 0.07
     hi = np.abs(f - 0.75) < 0.02
     hi = hi[:, None] & (np.arange(x1 - x0) >= RIB_HI_FROM)[None, :]      # 빛줄은 늘어진 꼬리 쪽에만
-    img[y0:y1, x0:x1, :3] = np.where(edge[:, None, None], _rgb(C_RIB_EDGE), np.where(hi[..., None], _rgb(C_RIB_HI), _rgb(C_RIB)))
+    img[y0:y1, x0:x1, :3] = np.where(edge[:, None, None], _rgb(C_RIB_EDGE), np.where(hi[..., None], _rgb(C_RIB_HI),
+                                              np.where((np.arange(x1 - x0) >= RIB_HI_FROM)[None, :, None], _rgb(C_RIB), _rgb(C_RIB_COIL))))
     img[y0 - 20:y0, x0:x1, :3] = _rgb(C_RIB_EDGE)
     img[y1:y1 + 20, x0:x1, :3] = _rgb(C_RIB_EDGE)
     return np.clip(img, 0, 255).astype(np.uint8)
@@ -217,9 +270,10 @@ def tube(mesh, pts, wdirs, tdirs, hws, hts, ns, box, closed=False, phase=0.0, us
     mesh.grid(rows, closed_rows=closed)
 
 
-def ring(mesh, center, e1, e2, normal, R, r, nseg, ns):
-    pts, wd = [], []
-    for i in range(nseg):
+def ring(mesh, center, e1, e2, normal, R, r, nseg, ns, box):
+    """고리(대롱). 이음매 정점을 겹쳐 두어 텍스처 가로(고리 각도 0~360)가 한 바퀴 이어진다."""
+    pts, wd, us = [], [], []
+    for i in range(nseg + 1):
         a = 2 * math.pi * i / nseg
         d = math.cos(a) * e1 + math.sin(a) * e2
         if isinstance(R, tuple):                       # 타원 고리: (e1 쪽 반지름, e2 쪽 반지름)
@@ -229,21 +283,21 @@ def ring(mesh, center, e1, e2, normal, R, r, nseg, ns):
         else:
             pts.append(center + R * d)
         wd.append(d)
-    tube(mesh, pts, wd, [normal] * nseg, [r] * nseg, [r] * nseg, ns, RING_BOX, closed=True, phase=math.pi / ns)
+        us.append(box[0] + (box[2] - box[0]) * i / nseg)
+    n = nseg + 1
+    tube(mesh, pts, wd, [normal] * n, [r] * n, [r] * n, ns, box, phase=math.pi / ns, us=us)
 
 
-def cone(mesh, p0, p1, r0, ns, p_mid=None):
-    """p0(반지름 r0) 에서 p1(뾰족한 끝) 로. p_mid 를 주면 p0~p_mid 는 같은 굵기의 원통."""
-    p0, p1 = np.asarray(p0, float), np.asarray(p1, float)
-    ax = (p1 - p0) / np.linalg.norm(p1 - p0)
+def spine(mesh, stations, ns, uvs):
+    """stations: [(점, 반지름)] 을 차례로 잇는 둥근 막대. 반지름 0 이면 뾰족한 끝. uvs: 마디마다의 텍스처 자리."""
+    P = [np.asarray(p, float) for p, _ in stations]
+    ax = (P[-1] - P[0]) / np.linalg.norm(P[-1] - P[0])
     u = np.cross(ax, E_D if abs(ax[2]) < 0.9 else E_R)
     u /= np.linalg.norm(u)
     w = np.cross(ax, u)
-    uv = uvpix(384, RING_BOX[1] + 4)
-    stations = [(p0, r0)] + ([(np.asarray(p_mid, float), r0)] if p_mid is not None else []) + [(p1, 0.0)]
     rows = []
-    for p, r in stations:
-        rows.append([mesh.add(p + r * (math.cos(2 * math.pi * k / ns) * u + math.sin(2 * math.pi * k / ns) * w), uv)
+    for (p, r), uv in zip(stations, uvs):
+        rows.append([mesh.add(np.asarray(p, float) + r * (math.cos(2 * math.pi * k / ns) * u + math.sin(2 * math.pi * k / ns) * w), uv)
                      for k in range(ns + 1)])
     mesh.grid(rows)
 
@@ -279,17 +333,29 @@ def make_head():
     m = Mesh()
     c = axis_pt(HEAD_T)
     ex, ey = np.array([1.0, 0, 0]), np.array([0, -1.0, 0])
-    for (rx, rz, rr, dx, up), nseg in ((RING_A, 22), (RING_B, 20)):
-        ring(m, c + dx * ex + up * ey, ex, ey, E_D, (rx, rz), rr, nseg, 5)
-    ring(m, c, ex, ey, E_D, ORB_RIM[0], ORB_RIM[1], 18, 3)
-    ca, sa = math.cos(math.radians(RING_C[3])), math.sin(math.radians(RING_C[3]))
-    ring(m, axis_pt(RING_C[0]), E_R, ca * E_D - sa * E_AX, ca * E_AX + sa * E_D, RING_C[1], RING_C[2], 20, 4)
-    for deg, r0, rm, r1, rad in SPIKES:
+    rx, rz, rr, dx, up = RING_A
+    ring(m, c + dx * ex + up * ey, ex, ey, E_D, (rx, rz), rr, 20, 5, RING_BOX)
+    rb, rr, up, tilt = RING_B
+    ct, st = math.cos(math.radians(tilt)), math.sin(math.radians(tilt))
+    ring(m, c + up * ey, ct * ex + st * E_D, ey, ct * E_D - st * ex, rb, rr, 18, 5, RINGB_BOX)
+    ring(m, c, ex, ey, E_D, ORB_RIM[0], ORB_RIM[1], 16, 3, (SWATCH_UV[0], LOOP_BOX[1] - 16, SWATCH_UV[0], LOOP_BOX[1] - 8))
+    sw = uvpix(*SWATCH_UV)
+    for deg, r0, rm, r1, rad, tip in SPIKES:
         d = math.cos(math.radians(deg)) * ex + math.sin(math.radians(deg)) * ey
-        cone(m, c + r0 * d, c + r1 * d, rad, 5, p_mid=(c + rm * d) if rm > r0 else None)
-    t0, r0, d0, t1, d1 = CLAW
+        st_ = [(c + r0 * d, rad)]
+        if rm > r0:
+            st_.append((c + rm * d, rad))
+        if tip > 0:
+            st_.append((c + r1 * d, tip))
+            st_.append((c + (r1 + 0.5 * tip) * d, 0.0))
+        else:
+            st_.append((c + r1 * d, 0.0))
+        spine(m, st_, 5, [sw] * len(st_))
     for s in (-1, 1):
-        cone(m, axis_pt(t0) + s * d0 * E_D, axis_pt(t1) + s * d1 * E_D, r0, 6)
+        st_ = [(axis_pt(t) + s * dep * E_D, r) for t, dep, r in CLAW]
+        uvs = [uvpix(CLAW_BOX[0] + (CLAW_BOX[2] - CLAW_BOX[0]) * (0.02 + 0.96 * i / (len(st_) - 1)), (CLAW_BOX[1] + CLAW_BOX[3]) / 2)
+               for i in range(len(st_))]
+        spine(m, st_, 5, uvs)
     lathe(m, FINIAL, 8)
     lathe(m, SOCKET, 8)
     return m
@@ -307,7 +373,7 @@ def make_ornament():
         tg = pts[(i + 1) % n] - pts[i - 1]
         w = np.cross(tg, E_D)
         wd.append(w / np.linalg.norm(w))
-    tube(m, pts, wd, [E_D] * n, [LOOP_R] * n, [LOOP_R] * n, 5, RING_BOX, closed=True, phase=math.pi / 5)
+    tube(m, pts, wd, [E_D] * n, [LOOP_R] * n, [LOOP_R] * n, 5, LOOP_BOX, closed=True, phase=math.pi / 5)
     return m
 
 
@@ -318,13 +384,24 @@ def make_ribbon():
     steps = int(round(turns * 6))
     for i in range(steps + 1):
         f = i / steps
-        a = -math.pi / 2 - 2 * math.pi * turns * (1 - f)       # 왼쪽(-90도)에서 끝난다
+        a = math.pi / 2 - 2 * math.pi * turns * (1 - f)        # 오른쪽(+90도)에서 끝난다
         rad = math.sin(a) * E_R - math.cos(a) * E_D
         pts.append(axis_pt(t0 + (t1 - t0) * f) + R * rad)
         wd.append(E_AX)
         td.append(rad)
-        hws.append(hw if 0 < i else 2.0)
+        hws.append(hw if 0 < i else 1.5)
         hts.append(ht)
+    dt1, ddeg, dR, dhw, dn = COIL_DOWN                           # 오른쪽 -> 뒤 -> 왼쪽 앞으로 돌아 내려와 꼬리로 이어진다
+    for i in range(1, dn + 1):
+        f = i / (dn + 1)
+        a = math.pi / 2 + math.radians(ddeg) * f
+        rad = math.sin(a) * E_R - math.cos(a) * E_D
+        pts.append(axis_pt(t1 + (dt1 - t1) * f) + (R + (dR - R) * f) * rad)
+        wd.append(E_AX)
+        td.append(rad)
+        hws.append(dhw)
+        hts.append(ht)
+    steps += dn
     path = [np.array([x, y, d]) for x, y, d, _ in RIBBON_PATH]
     for i, p in enumerate(path):
         tg = path[min(i + 1, len(path) - 1)] - path[max(i - 1, 0)]

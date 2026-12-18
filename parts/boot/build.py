@@ -28,9 +28,10 @@ DARK_MAX = 0.15        # 이보다 어두운 넓은 면 = 그늘 면
 DARK_OPEN_PX = 3       # 그늘 면을 고를 때 이 반지름보다 가는 먹선은 버린다
 
 SIDE_RIM_PY = 39       # 발목 입구 테두리 높이(옆 그림)
-SIDE_BOTTOM_PY = 426   # 밑창 바닥(톱니 위)
+SIDE_BOTTOM_PY = 428   # 밑창 바닥(톱니 위)
 SIDE_TREAD_PY = 434    # 톱니 바닥
-TREAD_GAP_Y_MM = (7.0, 30.0)   # 앞 밑창과 굽 사이 빈 곳(옆에서 본 앞뒤 위치, mm)
+SIDE_ARCH_PY = 396      # 이 아래 줄은 앞 밑창과 굽 사이가 비어 있어 양 끝을 통째로 쓴다
+TREAD_GAP_Y_MM = (8.4, 29.9)   # 앞 밑창과 굽 사이 빈 곳(옆에서 본 앞뒤 위치, mm)
 FRONT_TOP_CLAMP_PY = 70        # 앞 그림: 이 위는 입구가 둥글게 보이는 원근이라 이 줄의 폭을 쓴다
 BACK_TOP_CLAMP_PY = 78
 BOTTOM_CLAMP_Z = -0.084        # 이 아래는 폭을 고정(바닥은 평평)
@@ -65,7 +66,22 @@ SOLE_LINE_SIDE = [(2, 386), (30, 392), (60, 397), (150, 402), (230, 400), (280, 
                   (350, 352), (418, 343)]
 TOE_SEAM_SIDE = [(127, 342), (150, 352), (168, 372), (177, 398)]
 HEEL_SEAM_SIDE = [(337, 262), (330, 310), (320, 354)]
-TOE_SHINE_SIDE = [(22, 380), (24, 352), (40, 332)]
+# 광택 선: (점들, 굵기 px, 색) 색은 그 자리에서 잰 값
+SHINES = {
+    "side": [([(22, 382), (24, 352), (42, 331)], 7, (214, 212, 216)), ([(401, 246), (403, 334)], 5, (178, 173, 180)),
+             ([(411, 358), (412, 416)], 3, (212, 207, 210))],
+    "front": [],
+    "back": [([(30, 275), (30, 362)], 9, (197, 192, 198)), ([(18, 383), (18, 431)], 4, (191, 184, 191))],
+}
+# 색 구역: 그 판에서 다각형(px) 안의 평균색으로 칠한다
+ZONES = {
+    "side": [[(0, 0), (444, 0), (444, 163), (0, 163)],
+             [(0, 300), (120, 300), (127, 342), (150, 352), (168, 372), (177, 400), (0, 400)],
+             [(337, 240), (337, 262), (330, 310), (320, 354), (444, 345), (444, 240)]],
+    "front": [[(0, 0), (176, 0), (176, 150), (0, 150)], [(0, 215), (176, 215), (176, 335), (0, 335)],
+              [(0, 335), (176, 335), (176, 432), (0, 432)]],
+    "back": [[(0, 0), (222, 0), (222, 172), (0, 172)], [(0, 215), (222, 215), (222, 372), (0, 372)]],
+}
 SOLE_LINE_BACK = [(14, 372), (120, 372), (222, 386)]
 HEEL_SEAM_BACK = [(66, 250), (70, 366)]
 CENTER_SEAM_FRONT = [(80, 252), (72, 330), (70, 430)]
@@ -99,7 +115,7 @@ def _red_mask(rgb):
     return (rgb[..., 0] > rgb[..., 1] * 1.5) & (rgb[..., 0] > 0.25)
 
 
-def _extents(spec, name, exclude=None):
+def _extents(spec, name, exclude=None, span_below=None):
     """그 각도 그림에서 줄마다 가장 긴 구간의 화면 좌표(m). {py: (u0, u1)}"""
     v = P.get_view(spec, name)
     fig = P.figure_mask(P.load_ref(spec, v))
@@ -108,6 +124,9 @@ def _extents(spec, name, exclude=None):
     out = {}
     for py in range(fig.shape[0]):
         iv = _row_interval(fig[py])
+        if iv and span_below is not None and py >= span_below:
+            xs = np.nonzero(fig[py])[0]
+            iv = (float(xs[0]), float(xs[-1] + 1))
         if iv:
             out[py] = ((iv[0] - v["origin_px"][0]) * v["m_per_px"], (iv[1] - v["origin_px"][0]) * v["m_per_px"])
     return out
@@ -130,7 +149,7 @@ class Shape:
         from scipy import ndimage as ndi
         self.spec = spec
         side_rgb = P.load_ref(spec, "side")
-        side = _extents(spec, "side")
+        side = _extents(spec, "side", span_below=SIDE_ARCH_PY)
         front = _extents(spec, "front")
         back = _extents(spec, "back")
         mpp = P.get_view(spec, "side")["m_per_px"]
@@ -415,9 +434,10 @@ def build_straps(spec, sh):
         xa, xb = cx_top + 0.002 - LOOP_HALF_W, cx_top + 0.002 + LOOP_HALF_W
         ring = [(xb, ya, z), (xb, yb, z), (xa, yb, z), (xa, ya, z)]
         if prev:
-            buf.band(prev, ring)
-            for i in range(4):
-                polys.append(("loop", [prev[i], prev[(i + 1) % 4], ring[(i + 1) % 4], ring[i]]))
+            for i, tag in enumerate(("side", "back", "side", "front")):   # 고리는 면이 보는 쪽 판을 쓴다
+                q = [prev[i], prev[(i + 1) % 4], ring[(i + 1) % 4], ring[i]]
+                buf.add(q, tag)
+                polys.append(("loop", q))
         prev = ring
     if prev:
         buf.add(prev[::-1] if False else [prev[0], prev[1], prev[2], prev[3]], "side")
@@ -535,6 +555,12 @@ def paint_atlas(spec, sh, elem_polys, rb):
         fill = (lum >= 0.15) & ink & fig & ~red          # 먹선이 아닌 어두운 가죽 면
         base = _mean_color(rgb, ink & fig & ~red)        # 먹선까지 합친 평균(가는 선은 따로 안 그리므로)
         d.rectangle([x0, 0, x0 + w * TS - 1, ATLAS_H], fill=base + (255,))
+        for zpoly in ZONES[name]:
+            tmp = Image.new("1", (w, h))
+            ImageDraw.Draw(tmp).polygon(zpoly, fill=1)
+            zm = np.asarray(tmp) & ink & fig & ~red
+            if zm.sum() > 50:
+                d.polygon([T(p) for p in zpoly], fill=_mean_color(rgb, zm) + (255,))
         label = np.zeros((h, w), np.uint8)    # 0 body 1 sole 2 strap 3 lace
         lab_img = Image.fromarray(label)
         ld = ImageDraw.Draw(lab_img)
@@ -569,10 +595,11 @@ def paint_atlas(spec, sh, elem_polys, rb):
             ld.polygon(pp, fill=3 if kind == "lace" else 2)
         for kind, m in kinds.items():
             mm = m & fig & ~red
-            src = (mm & ~ink) if (kind == "lace" and (mm & ~ink).sum() > 50) else (mm & fill)
+            light_part = (mm & ~ink).sum() / max(mm.sum(), 1)
+            src = (mm & ~ink) if light_part > (0.25 if kind == "lace" else 0.5) else (mm & ink)
             if src.sum() < 20:
                 src = fill
-            kcol = _median_color(rgb, src)
+            kcol = _mean_color(rgb, src)
             for k2, pp in proj:
                 if k2 == kind:
                     d.polygon([T(p) for p in pp], fill=kcol + (255,))
@@ -619,6 +646,8 @@ def paint_atlas(spec, sh, elem_polys, rb):
             d.line(r + [r[0]], fill=INK + (255,), width=int(TS * 7), joint="curve")
             d.line(r + [r[0]], fill=bcol + (255,), width=int(TS * 3.4), joint="curve")
 
+        for pts, wd, colr in SHINES[name]:
+            d.line([T(p) for p in pts], fill=tuple(colr) + (255,), width=int(wd * TS), joint="curve")
         # 선
         lines = {"side": [SOLE_LINE_SIDE, TOE_SEAM_SIDE, HEEL_SEAM_SIDE],
                  "back": [SOLE_LINE_BACK, HEEL_SEAM_BACK],

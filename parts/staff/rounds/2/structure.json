@@ -1,0 +1,76 @@
+{
+ "part": "staff",
+ "tris_part": 2623,
+ "tris_standin": 0,
+ "tri_budget": 2500,
+ "materials": [
+  "staff_mat"
+ ],
+ "images": [
+  {
+   "name": "staff_atlas",
+   "size": [
+    512,
+    2048
+   ],
+   "file": "parts/staff/tex/staff_atlas.png"
+  }
+ ],
+ "objects": [
+  {
+   "name": "staff_head",
+   "tris": 1007,
+   "parent": "staff_shaft",
+   "materials": [
+    "staff_mat"
+   ],
+   "shape_keys": [],
+   "depth_min_m": -0.06231,
+   "depth_max_m": 0.06231
+  },
+  {
+   "name": "staff_orb",
+   "tris": 196,
+   "parent": "staff_shaft",
+   "materials": [
+    "staff_mat"
+   ],
+   "shape_keys": [],
+   "depth_min_m": -0.0618,
+   "depth_max_m": 0.0618
+  },
+  {
+   "name": "staff_ornament",
+   "tris": 500,
+   "parent": "staff_shaft",
+   "materials": [
+    "staff_mat"
+   ],
+   "shape_keys": [],
+   "depth_min_m": -0.0309,
+   "depth_max_m": 0.0309
+  },
+  {
+   "name": "staff_ribbon",
+   "tris": 400,
+   "parent": "staff_shaft",
+   "materials": [
+    "staff_mat"
+   ],
+   "shape_keys": [],
+   "depth_min_m": -0.02111,
+   "depth_max_m": 0.021
+  },
+  {
+   "name": "staff_shaft",
+   "tris": 520,
+   "parent": null,
+   "materials": [
+    "staff_mat"
+   ],
+   "shape_keys": [],
+   "depth_min_m": -0.02317,
+   "depth_max_m": 0.02317
+  }
+ ]
+}

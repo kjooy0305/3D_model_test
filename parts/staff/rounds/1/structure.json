@@ -1,6 +1,6 @@
 {
  "part": "staff",
- "tris_part": 2462,
+ "tris_part": 2494,
  "tris_standin": 0,
  "tri_budget": 2500,
  "materials": [
@@ -58,12 +58,12 @@
     "staff_mat"
    ],
    "shape_keys": [],
-   "depth_min_m": -0.02413,
-   "depth_max_m": 0.0242
+   "depth_min_m": -0.02618,
+   "depth_max_m": 0.02627
   },
   {
    "name": "staff_shaft",
-   "tris": 360,
+   "tris": 392,
    "parent": null,
    "materials": [
     "staff_mat"

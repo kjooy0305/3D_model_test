@@ -1,6 +1,6 @@
 {
  "part": "head",
- "tris_part": 8999,
+ "tris_part": 9263,
  "tris_standin": 140,
  "tri_budget": 10000,
  "materials": [
@@ -33,13 +33,13 @@
   },
   {
    "name": "head_hair_back",
-   "tris": 2716,
+   "tris": 2212,
    "parent": null,
    "materials": [
     "head_mat"
    ],
    "shape_keys": [],
-   "depth_min_m": -0.01855,
+   "depth_min_m": -0.02281,
    "depth_max_m": 0.28523
   },
   {
@@ -55,24 +55,24 @@
   },
   {
    "name": "head_hair_side_l",
-   "tris": 912,
+   "tris": 1216,
    "parent": null,
    "materials": [
     "head_mat"
    ],
    "shape_keys": [],
-   "depth_min_m": -0.12712,
+   "depth_min_m": -0.08808,
    "depth_max_m": 0.19614
   },
   {
    "name": "head_hair_side_r",
-   "tris": 1072,
+   "tris": 1536,
    "parent": null,
    "materials": [
     "head_mat"
    ],
    "shape_keys": [],
-   "depth_min_m": -0.13115,
+   "depth_min_m": -0.0848,
    "depth_max_m": 0.19614
   },
   {
@@ -94,8 +94,8 @@
     "head_mat"
    ],
    "shape_keys": [],
-   "depth_min_m": 0.00634,
-   "depth_max_m": 0.1359
+   "depth_min_m": 0.00269,
+   "depth_max_m": 0.07936
   },
   {
    "name": "standin_eye_l",

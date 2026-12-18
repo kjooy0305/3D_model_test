@@ -14,11 +14,11 @@
  "history": [
   {
    "round": 1,
-   "silhouette": 29.74,
-   "proportion": 12.74,
-   "color": 11.05,
-   "auto": 53.53,
-   "tris": 1860,
+   "silhouette": 29.95,
+   "proportion": 17.45,
+   "color": 11.57,
+   "auto": 58.97,
+   "tris": 1944,
    "audited": false
   }
  ]

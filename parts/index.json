@@ -4,7 +4,7 @@
   "title": "장신구 모음 (십자 참, 마름모 귀걸이, 리본, 메달, 체인 태그, 단검)",
   "state": "running",
   "kind": "rigid",
-  "auto": 53.53,
+  "auto": 58.97,
   "round": 1,
   "total": null
  },
@@ -13,44 +13,44 @@
   "title": "팔: 붕대 쪽 (붕대 감은 아래팔 + 버클 띠 + 장갑 손)",
   "state": "running",
   "kind": "deform",
-  "auto": 57.76,
-  "round": 1,
-  "total": null
+  "auto": 58.22,
+  "round": 2,
+  "total": 85.05
  },
  {
   "part": "arm_glove",
   "title": "팔: 손가락 없는 장갑 쪽 (검은 소매 + 손목 버클 + 장갑 손)",
-  "state": "running",
+  "state": "pass",
   "kind": "deform",
-  "auto": 59.89,
+  "auto": 62.13,
   "round": 1,
-  "total": null
+  "total": 92.13
  },
  {
   "part": "bag",
   "title": "크로스백 (덮개 + 버클 띠 + 손잡이 + 달린 참)",
   "state": "running",
   "kind": "rigid",
-  "auto": 45.34,
-  "round": 1,
-  "total": null
+  "auto": 48.87,
+  "round": 2,
+  "total": 75.87
  },
  {
   "part": "boot",
   "title": "부츠 1짝 (버클 띠 + 빨간 리본, 반대쪽은 좌우 반전)",
   "state": "running",
   "kind": "rigid",
-  "auto": 30.02,
+  "auto": 37.38,
   "round": 1,
-  "total": null
+  "total": 59.38
  },
  {
   "part": "eye",
   "title": "눈 (캐릭터 기준 왼쪽 눈 1개, 반대쪽은 조립 때 좌우 반전)",
   "state": "running",
   "kind": "deform",
-  "auto": 63.33,
-  "round": 1,
+  "auto": 63.02,
+  "round": 2,
   "total": 90.33
  },
  {
@@ -58,26 +58,26 @@
   "title": "머리 (얼굴 + 머리카락 + 머리장식)",
   "state": "running",
   "kind": "deform",
-  "auto": 26.0,
+  "auto": 25.44,
   "round": 1,
-  "total": null
+  "total": 48.44
  },
  {
   "part": "outfit",
   "title": "의상 (이너 상의 + 주름 스커트 + 흰 로브 + 케이프·후드 + 하네스)",
   "state": "running",
   "kind": "deform",
-  "auto": 50.78,
+  "auto": 52.85,
   "round": 1,
-  "total": null
+  "total": 75.85
  },
  {
   "part": "staff",
   "title": "지팡이 (구슬 든 머리 + 자루 + 늘어진 끈)",
   "state": "running",
   "kind": "rigid",
-  "auto": 55.27,
-  "round": 1,
-  "total": null
+  "auto": 57.01,
+  "round": 2,
+  "total": 87.27
  }
 ]

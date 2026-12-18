@@ -25,8 +25,8 @@
     "outfit_mat"
    ],
    "shape_keys": [],
-   "depth_min_m": -0.1094,
-   "depth_max_m": 0.11
+   "depth_min_m": -0.1064,
+   "depth_max_m": 0.107
   },
   {
    "name": "outfit_harness",
@@ -36,8 +36,8 @@
     "outfit_mat"
    ],
    "shape_keys": [],
-   "depth_min_m": -0.113,
-   "depth_max_m": 0.113
+   "depth_min_m": -0.1085,
+   "depth_max_m": 0.1085
   },
   {
    "name": "outfit_inner",
@@ -102,8 +102,8 @@
     "outfit_mat"
    ],
    "shape_keys": [],
-   "depth_min_m": -0.116,
-   "depth_max_m": 0.116
+   "depth_min_m": -0.11,
+   "depth_max_m": 0.11
   }
  ]
 }

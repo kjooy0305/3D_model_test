@@ -1,0 +1,87 @@
+{
+ "part": "bag",
+ "tris_part": 1422,
+ "tris_standin": 0,
+ "tri_budget": 2000,
+ "materials": [
+  "bag_mat"
+ ],
+ "images": [
+  {
+   "name": "bag_atlas",
+   "size": [
+    2048,
+    1536
+   ],
+   "file": "parts/bag/tex/bag_atlas.png"
+  }
+ ],
+ "objects": [
+  {
+   "name": "bag_body",
+   "tris": 412,
+   "parent": null,
+   "materials": [
+    "bag_mat"
+   ],
+   "shape_keys": [],
+   "depth_min_m": -0.04478,
+   "depth_max_m": 0.04073
+  },
+  {
+   "name": "bag_charms_l",
+   "tris": 120,
+   "parent": "bag_body",
+   "materials": [
+    "bag_mat"
+   ],
+   "shape_keys": [],
+   "depth_min_m": 0.0222,
+   "depth_max_m": 0.03225
+  },
+  {
+   "name": "bag_charms_r",
+   "tris": 120,
+   "parent": "bag_body",
+   "materials": [
+    "bag_mat"
+   ],
+   "shape_keys": [],
+   "depth_min_m": 0.01823,
+   "depth_max_m": 0.03802
+  },
+  {
+   "name": "bag_flap",
+   "tris": 206,
+   "parent": "bag_body",
+   "materials": [
+    "bag_mat"
+   ],
+   "shape_keys": [],
+   "depth_min_m": -0.04253,
+   "depth_max_m": 0.03051
+  },
+  {
+   "name": "bag_handle",
+   "tris": 396,
+   "parent": "bag_body",
+   "materials": [
+    "bag_mat"
+   ],
+   "shape_keys": [],
+   "depth_min_m": -0.05236,
+   "depth_max_m": 0.01997
+  },
+  {
+   "name": "bag_straps",
+   "tris": 168,
+   "parent": "bag_body",
+   "materials": [
+    "bag_mat"
+   ],
+   "shape_keys": [],
+   "depth_min_m": -0.04769,
+   "depth_max_m": -0.02543
+  }
+ ]
+}

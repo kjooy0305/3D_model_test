@@ -79,11 +79,18 @@ FRONT_BANGS = [  # (이름, 톤, 겹 높이 m, 점들)
 SIDE_LOCKS_R = [  # 화면 왼쪽(캐릭터 오른쪽, -X)
     ("side_r_main", "light", 0.004, [(120, -20, 40), (95, 40, 44), (88, 100, 40), (92, 170, 36), (105, 240, 34), (118, 300, 30), (128, 354, 26), (135, 420, 14), (138, 470, 2)]),
     ("side_r_under", "mid", 0.000, [(70, 40, 40), (55, 120, 44), (60, 200, 44), (75, 280, 40), (85, 354, 36), (90, 440, 16), (92, 490, 2)]),
+    ("side_r_far", "mid", 0.002, [(80, -10, 36), (48, 50, 44), (30, 120, 46), (22, 200, 44), (28, 280, 40), (40, 354, 36), (48, 430, 16), (52, 480, 2)]),
+    ("side_r_far2", "mid", 0.000, [(40, 120, 30), (12, 200, 34), (4, 280, 30), (8, 354, 24), (14, 420, 3)]),
 ]
 SIDE_LOCKS_L = [  # 화면 오른쪽(캐릭터 왼쪽, +X)
     ("side_l_main", "light", 0.004, [(300, -20, 40), (335, 40, 40), (345, 100, 36), (345, 170, 34), (338, 240, 34), (328, 300, 32), (322, 354, 28), (318, 420, 14), (316, 470, 2)]),
     ("side_l_under", "mid", 0.000, [(365, 60, 30), (372, 150, 36), (368, 240, 40), (360, 310, 36), (355, 354, 34), (350, 440, 16), (348, 490, 2)]),
+    ("side_l_far", "light", 0.002, [(350, 0, 30), (385, 60, 36), (398, 140, 40), (400, 230, 40), (392, 310, 36), (385, 354, 34), (380, 440, 14), (378, 480, 2)]),
 ]
+# 정면 기준 늘어진 가닥의 깊이 y(m): 옆 그림에서 귀 앞 가닥은 y=-0.06 부근, 나머지는 타원체 규칙(None)
+SIDE_HANG_Y = {"side_r_main": -0.062, "side_l_main": -0.062, "side_r_under": 0.035, "side_l_under": 0.05,
+               "side_r_far": 0.075, "side_r_far2": 0.09, "side_l_far": 0.095}
+FLY_HANG_Y = 0.06
 FLYAWAYS = [  # 삐친 잔가닥(정면 기준, 가는 것)
     ("fly_r1", [(62, 28, 9), (30, 52, 7), (2, 92, 2)]),
     ("fly_r2", [(52, 60, 8), (20, 120, 6), (-4, 182, 2)]),
@@ -95,8 +102,9 @@ FLYAWAYS = [  # 삐친 잔가닥(정면 기준, 가는 것)
 # 옆 그림 기준 가닥(옆통수를 덮는 것). 좌우 대칭으로 양쪽에 만든다. (px, py, 너비px)
 TEMPLE_LOCKS = [
     ("temple_front", "light", 0.003, [(230, 20, 50), (185, 120, 60), (165, 230, 56), (165, 330, 50), (180, 420, 40), (195, 500, 26), (205, 570, 5)]),
+    ("temple_ear", "light", 0.004, [(255, 15, 50), (250, 110, 64), (240, 200, 60), (232, 270, 40), (238, 330, 14), (245, 360, 3)]),
     ("temple_mid", "light", 0.005, [(280, 10, 60), (330, 100, 70), (372, 200, 70), (392, 320, 70), (402, 450, 60), (406, 560, 46), (406, 650, 5)]),
-    ("temple_back", "mid", 0.003, [(300, 5, 50), (420, 60, 70), (480, 170, 80), (510, 300, 80), (530, 430, 70), (545, 560, 56), (550, 660, 6)]),
+    ("temple_back", "light", 0.003, [(300, 5, 50), (420, 60, 70), (480, 170, 80), (510, 300, 80), (530, 430, 70), (545, 560, 56), (550, 660, 6)]),
 ]
 # 뒷머리. 뒤 그림에서 잰 좌우 끝 (py, 왼쪽 px, 오른쪽 px). 666 아래는 전신 뒷모습 비율로 이어 붙인 값.
 BACK_EDGES = [(0, 190, 360), (20, 150, 395), (50, 118, 420), (100, 103, 432), (200, 100, 435), (300, 95, 440),
@@ -104,17 +112,18 @@ BACK_EDGES = [(0, 190, 360), (20, 150, 395), (50, 118, 420), (100, 103, 432), (2
               (1350, 90, 470)]
 BACK_LOCK_COUNT = 9
 BACK_LOCK_END_PY = [1150, 1250, 1300, 1220, 1330, 1260, 1310, 1230, 1140]   # 가닥별 끝(엉덩이 높이 부근)
-BACK_LOCK_TONE = ["mid", "light", "light", "light", "light", "light", "light", "light", "mid"]
+BACK_LOCK_TONE = ["light"] * 9
+BACK_INNER_TONE = "deep"    # 뒷머리 안쪽 면(목 뒤 그늘)
 BACK_OVERLAP = 1.3
 BACK_SWEEP = 0.12          # 아래로 갈수록 뒤로 흐르는 정도(m/m), 전신 옆모습
 # 리본: 매듭 위치(m), 리본 면의 가로축·법선. 조각은 (u mm, v mm, 너비 mm)
-RIBBON_KNOT = np.array([0.146, 0.075, 0.118])
-RIBBON_H = np.array([0.5, 0.866, 0.0])
-RIBBON_N = np.array([0.866, -0.5, 0.0])
+RIBBON_KNOT = np.array([0.160, 0.030, 0.126])
+RIBBON_H = np.array([0.707, 0.707, 0.0])
+RIBBON_N = np.array([0.707, -0.707, 0.0])
 RIBBON_PIECES = [
     ("wing_a", "wing", 0.0, [(0, 0, 8), (-14, -12, 24), (-24, -30, 30), (-28, -46, 5)]),
     ("wing_b", "wing", 0.0, [(0, 0, 8), (22, -8, 22), (40, -22, 28), (50, -34, 5)]),
-    ("tail_a", "ribbon", 0.6, [(0, 0, 12), (0, -50, 14), (-1, -110, 14), (-2, -165, 13), (-2, -172, 9)]),
+    ("tail_a", "ribbon", 0.6, [(0, 0, 12), (0, -55, 14), (-1, -120, 14), (-2, -182, 13), (-2, -190, 9)]),
     ("tail_b", "ribbon", 1.2, [(2, 0, 10), (20, -40, 12), (42, -90, 13), (64, -128, 12), (68, -135, 7)]),
     ("loop_a", "ribbon", 1.8, [(0, 0, 6), (-8, 20, 22), (-14, 40, 26), (-16, 53, 4)]),
     ("loop_b", "ribbon", 1.8, [(0, 0, 6), (10, 18, 22), (20, 38, 26), (24, 51, 4)]),
@@ -124,7 +133,10 @@ RIBBON_PIECES = [
 BRAID_BEADS = [(290, 187), (308, 183), (326, 178), (344, 173), (360, 168)]
 BRAID_BEAD = dict(length=22.0, width=17.0)
 
-EDGE_MM = 1.5              # 가닥 테두리 먹선 굵기(mm)
+MISS_PUSH_MAX = 0.075      # 머리 실루엣 밖으로 나간 가닥이 뒤로 물러나는 최대 거리(m)
+MISS_PUSH_RATE = 2.5
+HANG_BLEND = 0.06          # 늘어진 가닥이 적도 아래 이 거리(m)에 걸쳐 y_hang 으로 옮겨 간다
+EDGE_MM = 2.2              # 가닥 테두리 먹선 굵기(mm)
 EDGE_U = 0.15              # 텍스처에서 테두리 띠가 차지하는 비율
 
 # 아틀라스 배치
@@ -187,7 +199,14 @@ def cap_depth(spec, view, px, py, off=0.0):
     g = f / r
     a, b, c = g @ g, 2 * q @ g, q @ q - 1
     disc = b * b - 4 * a * c
-    return (-b - math.sqrt(disc)) / (2 * a) if disc > 0 else -b / (2 * a)
+    if disc > 0:
+        return (-b - math.sqrt(disc)) / (2 * a)
+    # 타원체 밖(실루엣 바깥): 가운데 면에서 시작해 바깥으로 갈수록 뒤(+Y)로 물러난다
+    tc = -b / (2 * a)
+    qc = q + g * tc
+    out = (math.sqrt(qc @ qc) - 1.0) * float(r[0])
+    push = min(MISS_PUSH_MAX, MISS_PUSH_RATE * out)
+    return tc + push * (-f[1])
 
 
 def to_world(spec, view, px, py, depth):
@@ -197,23 +216,24 @@ def to_world(spec, view, px, py, depth):
     return p
 
 
-def emit_lock(m, rings, tone):
+def emit_lock(m, rings, tone, tone_back=None):
     """rings: [(L, F, R, B, v)] 월드 좌표. 단면 = L-F-R-B 마름모, 각 면의 가장자리 쪽에 먹선 띠."""
     idx = []
     for L, F, R, B, v in rings:
         half = max(np.linalg.norm(R - L) / 2, 1e-6)
         fr = min(0.45, EDGE_MM * 0.001 / half)
-        ring = [(L, 0.0), (L + (F - L) * fr, EDGE_U), (F, 1.0), (R + (F - R) * fr, EDGE_U),
-                (R, 0.0), (R + (B - R) * fr, EDGE_U), (B, 1.0), (L + (B - L) * fr, EDGE_U)]
-        idx.append([m.add(p, tone_uv(tone, u, v)) for p, u in ring])
+        tb_ = tone_back or tone
+        ring = [(L, 0.0, tone), (L + (F - L) * fr, EDGE_U, tone), (F, 1.0, tone), (R + (F - R) * fr, EDGE_U, tone),
+                (R, 0.0, tone), (R, 0.0, tb_), (R + (B - R) * fr, EDGE_U, tb_), (B, 1.0, tb_),
+                (L + (B - L) * fr, EDGE_U, tb_), (L, 0.0, tb_)]
+        idx.append([m.add(p, tone_uv(tn, u, v)) for p, u, tn in ring])
     for a, b in zip(idx[:-1], idx[1:]):
-        for k in range(8):
-            k2 = (k + 1) % 8
-            m.f.append((a[k], a[k2], b[k2], b[k]))
+        for k in (0, 1, 2, 3, 5, 6, 7, 8):
+            m.f.append((a[k], a[k + 1], b[k + 1], b[k]))
 
 
 def view_lock(spec, m, view, pts, tone, off=0.004, tf=0.006, tb=0.005, nseg=8, tube=False, mirror=False,
-              sweep=0.0):
+              sweep=0.0, y_hang=None, tone_back=None):
     """기준 그림 한 각도에서 잰 중심선으로 가닥을 만든다."""
     s, ts = resample(pts, nseg + 1)
     tan = np.gradient(s[:, :2], axis=0)
@@ -223,6 +243,10 @@ def view_lock(spec, m, view, pts, tone, off=0.004, tf=0.006, tb=0.005, nseg=8, t
     for (px, py, w), n, t in zip(s, nor, ts):
         w = max(w, 0.6)
         dc = cap_depth(spec, view, px, py, off)
+        if y_hang is not None:          # 정면 기준 가닥만: 적도 아래에서 정해 둔 깊이로 늘어진다
+            zz = to_world(spec, view, px, py, 0.0)[2]
+            k_h = min(1.0, max(0.0, (CAP_C[2] - zz) / HANG_BLEND))
+            dc = dc + (y_hang - dc) * k_h
         lp, rp = (px - n[0] * w / 2, py - n[1] * w / 2), (px + n[0] * w / 2, py + n[1] * w / 2)
         dl = dc if tube else cap_depth(spec, view, lp[0], lp[1], off)
         dr = dc if tube else cap_depth(spec, view, rp[0], rp[1], off)
@@ -236,7 +260,7 @@ def view_lock(spec, m, view, pts, tone, off=0.004, tf=0.006, tb=0.005, nseg=8, t
             if mirror:
                 p[0] = -p[0]
         rings.append((ring[0], ring[1], ring[2], ring[3], t))
-    emit_lock(m, rings, tone)
+    emit_lock(m, rings, tone, tone_back)
 
 
 def plane_lock(m, origin, h, n, pts_mm, tone, lift_mm, thick_mm=1.2, nseg=6, mirror=False):
@@ -305,7 +329,7 @@ def draw_atlas():
     # 턱선 먹선
     left = [(fx(FACE_CX - interp(FACE_HALF_W, py) + 1.0), fy(py - 0.6)) for py in np.arange(185, CHIN_PY + 0.1, 2)]
     right = [(fx(FACE_CX + interp(FACE_HALF_W, py) - 1.0), fy(py - 0.6)) for py in np.arange(185, CHIN_PY + 0.1, 2)]
-    df.line(left + right[::-1], fill=C_INK + (255,), width=int(round(2.2 * S)), joint="curve")
+    df.line(left + right[::-1], fill=C_INK + (255,), width=int(round(1.8 * S)), joint="curve")
     # 코 점, 코 그늘
     n = NOSE
     df.ellipse([fx(n["px"] - 3.5), fy(n["py"] - 9), fx(n["px"] + 3.5), fy(n["py"] - 3)], fill=C_SKIN_SHADE + (255,))
@@ -537,6 +561,24 @@ def build_cap(m_front, m_back):
             m.f.append(tuple(ids))
 
 
+def build_under_shell(m):
+    """뒤통수 아래(적도~목덜미)를 막는 속머리 통. 옆·뒤 비스듬한 각도에서 얼굴 뒤가 들여다보이지 않게 한다."""
+    r = CAP_R - 0.004
+    zs = [CAP_C[2] - 0.050, CAP_C[2] - 0.130, CAP_C[2] - 0.230, CAP_C[2] - 0.340]   # 목덜미 아래 등까지
+    n = 12
+    rows = []
+    for z in zs:
+        row = []
+        for i in range(n + 1):
+            th = math.pi * (-0.08 + 1.16 * i / n)          # 귀 조금 앞 ~ 뒤 ~ 반대쪽 귀
+            p = (CAP_C[0] + r[0] * math.cos(th), CAP_C[1] + r[1] * math.sin(th), z)
+            row.append(m.add(p, tone_uv("deep", 0.6, 0.5)))
+        rows.append(row)
+    for a, b in zip(rows[:-1], rows[1:]):
+        for i in range(n):
+            m.f.append((a[i], a[i + 1], b[i + 1], b[i]))
+
+
 def build_back_locks(spec, m):
     n = BACK_LOCK_COUNT
     for k in range(n):
@@ -549,7 +591,7 @@ def build_back_locks(spec, m):
             cx = xl + w * (k + 0.5)
             pts.append((cx, py, w * BACK_OVERLAP if py < end - 60 else (w * 0.55 if py < end else 3.0)))
         view_lock(spec, m, "back", pts, BACK_LOCK_TONE[k], off=0.003 + 0.003 * (k % 2), tf=0.008, tb=0.012,
-                  nseg=16, sweep=BACK_SWEEP)
+                  nseg=12, sweep=BACK_SWEEP, tone_back=BACK_INNER_TONE)
 
 
 def finish(name, m, mat):
@@ -577,17 +619,20 @@ def build(spec):
     build_cap(front, back)
     for _, tone, off, pts in FRONT_BANGS:
         view_lock(spec, front, "front", pts, tone, off=off, tf=0.006, tb=0.004, nseg=9)
-    for _, tone, off, pts in SIDE_LOCKS_R:
-        view_lock(spec, side_r, "front", pts, tone, off=off, tf=0.012, tb=0.014, nseg=10, tube=True)
-    for _, tone, off, pts in SIDE_LOCKS_L:
-        view_lock(spec, side_l, "front", pts, tone, off=off, tf=0.012, tb=0.014, nseg=10, tube=True)
+    for nm, tone, off, pts in SIDE_LOCKS_R:
+        view_lock(spec, side_r, "front", pts, tone, off=off, tf=0.012, tb=0.014, nseg=10, tube=True,
+                  y_hang=SIDE_HANG_Y.get(nm))
+    for nm, tone, off, pts in SIDE_LOCKS_L:
+        view_lock(spec, side_l, "front", pts, tone, off=off, tf=0.012, tb=0.014, nseg=10, tube=True,
+                  y_hang=SIDE_HANG_Y.get(nm))
     for name, pts in FLYAWAYS:
         view_lock(spec, side_r if "_r" in name else side_l, "front", pts, "light", off=0.002, tf=0.003, tb=0.003,
-                  nseg=5, tube=True)
+                  nseg=5, tube=True, y_hang=FLY_HANG_Y)
     for _, tone, off, pts in TEMPLE_LOCKS:
         view_lock(spec, side_l, "side", pts, tone, off=off, tf=0.007, tb=0.006, nseg=9)
         view_lock(spec, side_r, "side", pts, tone, off=off, tf=0.007, tb=0.006, nseg=9, mirror=True)
     build_back_locks(spec, back)
+    build_under_shell(back)
 
     for mirror in (False, True):
         for _, tone, lift, pts in RIBBON_PIECES:

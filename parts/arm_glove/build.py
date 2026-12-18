@@ -47,11 +47,11 @@ S_HAND_FLAT = 425.0            # 여기부터 손 두께가 폭의 절반
 
 # 손목 띠 네 귀퉁이, 버클
 STRAP_QUAD = [(127, 363), (236, 320), (248, 372), (131, 407)]
-BUCKLE_QUAD = [(159, 353), (204, 338), (211, 371), (167, 384)]     # 버클 네모 테
-BUCKLE_W = 6.0
+BUCKLE_QUAD = [(159, 354), (203, 339), (210, 371), (167, 384)]     # 버클 네모 테
+BUCKLE_W = 6.5
 BUCKLE_TAB = [(203, 338), (214, 335), (221, 369), (210, 372)]      # 테의 굵은 오른쪽 기둥
 BUCKLE_BAR = [(166, 390), (238, 371), (240, 376), (168, 396)]      # 아래쪽 긴 금속 띠
-BUCKLE_RED = [(216, 345), (232, 342), (239, 366), (221, 370)]
+BUCKLE_RED = [(215, 345), (229, 342), (237, 366), (221, 370)]
 BUCKLE_PIN = [(191, 375), (199, 366), (200, 375)]                  # 버클 안 세모
 BUCKLE_TOP = [(198, 330), (222, 322), (226, 332), (205, 337)]      # 버클 위로 비친 밝은 면
 HILITE_STREAK = [(243, 400), (250, 402), (273, 434), (262, 425)]   # 손목 밝은 면에서 손날 쪽으로 뻗는 줄
@@ -114,9 +114,14 @@ HAND_END_FRAC = 0.5            # 손 통은 폭이 이 비율 아래로 줄어�
 FINGER_ROOT_PX = 12.0          # 손가락 통이 손 안으로 묻히는 길이
 CURL_DEG = 55.0                # curl 쉐이프키에서 마디마다 굽는 각도
 
-SHADE_CLOSE, SHADE_OPEN = 3, 4   # 흰 단 그늘 면을 딸 때 잔 얼룩을 뭉개는 정도(픽셀)
+SHADE_CLOSE, SHADE_OPEN = 2, 4   # 흰 단 그늘 면을 딸 때 잔 얼룩을 뭉개는 정도(픽셀)
 SHADE_SIMPLIFY = 2.0
-CUFF_LINE_W = 3.2               # 흰 단 테두리 먹선 굵기
+STRAP_LINE_W = 4.0              # 띠 위아래 먹선 굵기
+BUCKLE_EDGE_W = 1.5             # 버클 금속 둘레 먹선 굵기
+SHADE_SHRINK = 3                # 그늘 면을 안쪽으로 줄이는 픽셀 수(넓이를 기준 그림에 맞춤)
+CUFF_LINE_W = 2.6               # 흰 단 테두리 먹선 굵기
+EDGE_INSET_PX = 0.7             # 윤곽 마스크는 흐린 가장자리 1픽셀을 포함하므로 그만큼 안으로 들인다
+BACK_UV_INSET_PX = 7.0          # 뒤쪽 면의 옆 끝 정점 UV 를 안으로 들이는 양(먹선 굵기보다 조금 크게)
 
 _cache = {}
 
@@ -158,6 +163,7 @@ def measure(spec):
     M["cuff_c"] = partlib.contours_of(cuff, 200, 0.6)[0] + 0.5
     # 흰 단 안의 그늘 면: 넓은 것 4개까지만
     shade = ndi.binary_opening(ndi.binary_closing(mid & cuff, iterations=SHADE_CLOSE), iterations=SHADE_OPEN)
+    shade = ndi.binary_erosion(shade, iterations=SHADE_SHRINK)
     M["cuff_shade_c"] = [c + 0.5 for c in partlib.contours_of(shade, 120, SHADE_SIMPLIFY)[:4]]
     for key, (px, py) in (("thumb_skin", (95, 560)), ("ring_skin", (311, 668)), ("hilite", (232, 404))):
         m = ndi.binary_fill_holes(ndi.binary_dilation(comp_at(px, py), iterations=1))
@@ -257,7 +263,8 @@ def tubes(spec):
 
     def rings_from(st, o, d, nn, ratio_fn, grow=0.0):
         return [dict(c=(o[0] + d[0] * s + nn[0] * (a + b) / 2, o[1] + d[1] * s + nn[1] * (a + b) / 2),
-                     hw=(b - a) / 2 + grow, dep=ratio_fn(s) * (b - a) / 2 + grow, s=s) for s, a, b in st]
+                     hw=max((b - a) / 2 + grow - EDGE_INSET_PX, 0.3), dep=max(ratio_fn(s) * (b - a) / 2 + grow, 0.3), s=s)
+                for s, a, b in st]
 
     arm_prof = _profile(fig, AXIS_O, AXIS_D, n, s_top, S_STRAP_BOT + 2, pick="long")
     arm_at = lambda s: arm_prof[int(np.argmin(abs(arm_prof[:, 0] - s)))]
@@ -400,11 +407,14 @@ def paint(spec):
 
     # 손목 띠와 버클
     dr.polygon(P(STRAP_QUAD), fill=COL_STRAP)
-    line(STRAP_QUAD + STRAP_QUAD[:1], COL_LINE, INNER_W)
+    line(STRAP_QUAD + STRAP_QUAD[:2], COL_LINE, STRAP_LINE_W)
     for a, b in STRAP_SLITS:
         line([a, b], COL_BUCKLE, 2.0)
     dr.polygon(P(BUCKLE_RED), fill=COL_BUCKLE_RED)
     dr.polygon(P(BUCKLE_TOP), fill=COL_HILITE)
+    for poly in (BUCKLE_TAB, BUCKLE_BAR):
+        line(poly + poly[:2], COL_LINE, BUCKLE_EDGE_W * 2)
+    line(BUCKLE_QUAD + BUCKLE_QUAD[:2], COL_LINE, BUCKLE_W + BUCKLE_EDGE_W * 2)
     dr.polygon(P(BUCKLE_TAB), fill=COL_BUCKLE)
     dr.polygon(P(BUCKLE_BAR), fill=COL_BUCKLE)
     line(BUCKLE_QUAD + BUCKLE_QUAD[:2], COL_BUCKLE, BUCKLE_W)
@@ -450,7 +460,7 @@ def paint(spec):
 
 # ================================================================== 메시
 def _ring_verts(tb, r):
-    """고리의 정점 (px, py, 깊이 px) 목록. 0 번 정점은 화면 왼쪽 끝(-n), 앞쪽(-깊이)으로 돈다."""
+    """고리의 정점 (px, py, 깊이 px) 목록. 0·1 번이 왼쪽 옆면, 1~k/2 가 앞쪽, k/2·k/2+1 이 오른쪽 옆면."""
     n, k = tb["n"], tb["k"]
     out = []
     if tb.get("shell"):
@@ -463,9 +473,11 @@ def _ring_verts(tb, r):
                 dep = max(r["adep"] * math.sqrt(1 - q * q), CUFF_LIFT_PX)
                 out.append((r["c"][0] + n[0] * t, r["c"][1] + n[1] * t, side * dep))
         return out
+    # 양옆 끝에 정점 하나가 아니라 좁은 옆면(정점 둘)을 둔다: 정면 윤곽은 그대로고, 옆면에는 먹선이 안 묻는다
+    hw = r["hw"] / math.cos(math.pi / k)
     for i in range(k):
-        a = math.pi - 2 * math.pi * i / k
-        out.append((r["c"][0] + n[0] * r["hw"] * math.cos(a), r["c"][1] + n[1] * r["hw"] * math.cos(a),
+        a = math.pi + math.pi / k - 2 * math.pi * i / k
+        out.append((r["c"][0] + n[0] * hw * math.cos(a), r["c"][1] + n[1] * hw * math.cos(a),
                     -r["dep"] * math.sin(a)))
     return out
 
@@ -474,17 +486,34 @@ def _tube_mesh(spec, tb):
     M = measure(spec)
     mpp = partlib.get_view(spec)["m_per_px"]
     verts, uvs, faces, ring_of = [], [], [], []
+    alt = {}        # (면 번호, 정점 번호) -> 뒤쪽 면에서만 쓰는 UV
     k = tb["k"]
     skin_uv = (SKIN_UV_PX[0] / M["w"], 1 - SKIN_UV_PX[1] / M["h"])
+    def inset_uv(r, sgn):
+        hw2 = max(r["hw"] - BACK_UV_INSET_PX, r["hw"] * 0.4)
+        return ((r["c"][0] + sgn * tb["n"][0] * hw2) / M["w"], 1 - (r["c"][1] + sgn * tb["n"][1] * hw2) / M["h"])
+
+    shell = bool(tb.get("shell"))
     for j, r in enumerate(tb["rings"]):
-        for px, py, dep in _ring_verts(tb, r):
+        for i, (px, py, dep) in enumerate(_ring_verts(tb, r)):
             verts.append(partlib.px_to_world(spec, px, py, dep * mpp))
-            uvs.append(skin_uv if r.get("skin") else (px / M["w"], 1 - py / M["h"]))
+            if r.get("skin"):
+                uvs.append(skin_uv)
+            elif not shell and i in (0, k // 2 + 1):
+                uvs.append(inset_uv(r, -1.0 if i == 0 else 1.0))     # 옆면의 뒤쪽 정점: 먹선 안쪽 색
+            else:
+                uvs.append((px / M["w"], 1 - py / M["h"]))            # 정면 투영
             ring_of.append(j)
     for j in range(len(tb["rings"]) - 1):
         for i in range(k):
             a, b = j * k + i, j * k + (i + 1) % k
             faces.append((a, b, b + k, a + k))
+            if not shell and i in (0, k // 2):
+                # 옆면: 앞쪽 정점(1, k/2)도 이 면에서만 먹선 안쪽 색을 쓴다
+                for vi in (a, b, b + k, a + k):
+                    r = tb["rings"][vi // k]
+                    if vi % k in (1, k // 2) and not r.get("skin"):
+                        alt[(len(faces) - 1, vi)] = inset_uv(r, -1.0 if vi % k == 1 else 1.0)
     for end, on in ((0, tb.get("cap0")), (len(tb["rings"]) - 1, tb.get("cap1"))):
         if not on:
             continue
@@ -496,7 +525,7 @@ def _tube_mesh(spec, tb):
         for i in range(k):
             a, b = ids[i], ids[(i + 1) % k]
             faces.append((b, a, ci) if end == 0 else (a, b, ci))
-    return verts, uvs, faces, ring_of
+    return verts, uvs, faces, ring_of, alt
 
 
 def _rot(p, o, axis, ang):
@@ -517,10 +546,11 @@ def build(spec):
 
     objs = {}
     for obj, tbs in groups.items():
-        V, U, F, meta = [], [], [], []
+        V, U, F, meta, ALT = [], [], [], [], {}
         for tb in tbs:
-            v, u, f, ring_of = _tube_mesh(spec, tb)
+            v, u, f, ring_of, alt = _tube_mesh(spec, tb)
             off = len(V)
+            ALT.update({(fi + len(F), vi + off): uv for (fi, vi), uv in alt.items()})
             V += v; U += u
             F += [tuple(i + off for i in face) for face in f]
             meta.append((tb, off, ring_of))
@@ -538,8 +568,13 @@ def build(spec):
             for i in range(4):
                 F.append((base + i, base + (i + 1) % 4, base + 4 + (i + 1) % 4, base + 4 + i))
         ob = partlib.new_mesh_object("arm_glove_" + obj, V, F, mat, U)
+        layer = ob.data.uv_layers[0]
         for p in ob.data.polygons:
             p.use_smooth = True
+            for li in p.loop_indices:
+                uv = ALT.get((p.index, ob.data.loops[li].vertex_index))
+                if uv is not None:
+                    layer.data[li].uv = uv
         objs[obj] = ob
 
         if obj == "fingers":
@@ -566,8 +601,8 @@ def build(spec):
                     vg[seg].add([vi], 1.0, "REPLACE")
                     q = p
                     if seg == 2:
-                        q = _rot(q, js[1], axis, -ang)
+                        q = _rot(q, js[1], axis, ang)
                     if seg >= 1:
-                        q = _rot(q, js[0], axis, -ang)
+                        q = _rot(q, js[0], axis, ang)
                     key.data[vi].co = tuple(q)
     return objs

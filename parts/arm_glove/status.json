@@ -1,9 +1,9 @@
 {
  "part": "arm_glove",
  "title": "팔: 손가락 없는 장갑 쪽 (검은 소매 + 손목 버클 + 장갑 손)",
- "state": "running",
+ "state": "pass",
  "round": 1,
- "total": null,
+ "total": 92.13,
  "tri_budget": 900,
  "motion_tests": {},
  "kind": "deform",
@@ -14,12 +14,24 @@
  "history": [
   {
    "round": 1,
-   "silhouette": 29.85,
-   "proportion": 16.77,
-   "color": 13.27,
-   "auto": 59.89,
+   "silhouette": 29.77,
+   "proportion": 18.99,
+   "color": 13.37,
+   "auto": 62.13,
    "tris": 860,
-   "audited": false
+   "audited": true,
+   "required": 22,
+   "impression": 8,
+   "total": 92.13,
+   "pass": true,
+   "violations": [],
+   "findings": [
+    "정면 투영 UV 한 장을 옆면까지 쓰다 보니 버클 붉은 장식, 손목 밝은 면, 흰 단 테두리 먹선이 깊이 방향으로 늘어나 가로 줄무늬가 된다.",
+    "뒤쪽이 손등 그림의 거울상이라 손바닥 쪽에도 버클과 손등 힘줄 선, 손목 밝은 면이 찍혀 있다.",
+    "비스듬히 보면 흰 단이 둥글게 부푼 천이 아니라 각진 상자로 보이고 끝에 검정/흰 막대가 드러난다.",
+    "기준 그림은 부드러운 붓 그늘인데 렌더는 계단 모양으로 각진 회색 조각이다. sheet.png 의 노란 색 차이도 x30~45 y225~270 에 남아 있다.",
+    "sheet.png 색 차이가 띠 위·아래 가장자리(y345~390)에 길게 남는다. 기준은 띠 위쪽에 밝은 반사 면과 아래쪽 어두운 그늘이 있는데 렌더는 단색(91,79,86)이고, 버클 위 밝은 면 모양도 다르다."
+   ]
   }
  ]
 }
