@@ -1,6 +1,6 @@
 {
  "part": "bag",
- "tris_part": 1892,
+ "tris_part": 1972,
  "tris_standin": 0,
  "tri_budget": 2000,
  "materials": [
@@ -30,7 +30,7 @@
   },
   {
    "name": "bag_charms",
-   "tris": 216,
+   "tris": 240,
    "parent": "bag_body",
    "materials": [
     "bag_mat"
@@ -41,13 +41,13 @@
   },
   {
    "name": "bag_charms_2",
-   "tris": 152,
+   "tris": 208,
    "parent": "bag_body",
    "materials": [
     "bag_mat"
    ],
    "shape_keys": [],
-   "depth_min_m": 0.01823,
+   "depth_min_m": 0.01822,
    "depth_max_m": 0.03802
   },
   {

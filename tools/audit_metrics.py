@@ -123,11 +123,12 @@ def main():
     spec = partlib.load_spec(part)
     out = os.path.join(ROOT, "parts", part, "rounds", str(rnd))
     rows = [score_view(spec, v, out, i == 0) for i, v in enumerate(spec["views"])]
-    mean = lambda k: round(float(np.mean([r[k] for r in rows])), 2)
+    wts = np.array([float(v.get("weight", 1.0)) for v in spec["views"]]); wts = wts / wts.sum()
+    mean = lambda k: round(float(np.sum([r[k] * w for r, w in zip(rows, wts)])), 2)
     metrics = {"part": part, "round": int(rnd) if str(rnd).isdigit() else rnd,
                "silhouette": mean("silhouette"), "proportion": mean("proportion"), "color": mean("color"),
                "auto_total": round(mean("silhouette") + mean("proportion") + mean("color"), 2), "auto_max": 65,
-               "note": "여러 각도는 각도별 점수의 평균", "views": rows, "detail": rows[0]}
+               "note": "여러 각도는 각도별 점수의 평균(spec 의 views[].weight 가 있으면 가중 평균)", "view_weights": [round(float(w), 3) for w in wts], "views": rows, "detail": rows[0]}
     with open(os.path.join(out, "metrics.json"), "w", encoding="utf-8") as f:
         json.dump(metrics, f, ensure_ascii=False, indent=1)
     print(json.dumps({k: metrics[k] for k in ("silhouette", "proportion", "color", "auto_total")}, ensure_ascii=False))

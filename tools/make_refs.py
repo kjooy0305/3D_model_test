@@ -65,6 +65,8 @@ def main():
             f = F[V["src"]][1]
             v = {"name": V["name"], "yaw": V["yaw"], "reference": fn, "ref_size": [a.shape[1], a.shape[0]],
                  "m_per_px": V.get("m_per_px", P.get("m_per_px")), "source": F[V["src"]][0], "source_rect": [int(t) for t in src]}
+            if "weight" in V:
+                v["weight"] = V["weight"]
             if "origin" in V:
                 v["origin_px"] = [round(V["origin"][0] * f - src[0], 1), round(V["origin"][1] * f - src[1], 1)]
             if "ignore" in V:
