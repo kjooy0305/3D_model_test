@@ -22,7 +22,8 @@ PART = "accessory"
 
 # ------------------------------------------------------------------ 형태 상수
 FINE_EPS_PX = 0.6         # 텍스처 투명 경계로 쓰는 윤곽의 단순화 오차
-FINE_SMOOTH_PX = 1.2      # 윤곽을 따기 전에 가장자리 잡티를 다듬는 정도(가우스 시그마)
+FINE_EDGE_MAX = 0.93      # 텍스처 윤곽은 이보다 어두운 곳까지만(흐린 가장자리 번짐 1~2px 을 빼려고 figure_mask 보다 조인다)
+FINE_SMOOTH_PX = 1.5      # 윤곽을 따기 전에 가장자리 잡티를 다듬는 정도(가우스 시그마)
 FINE_HOLE_MIN_PX = 30     # 이 넓이 이상의 구멍은 모두 투명으로 뚫는다
 GEO_MARGIN_PX = 2         # 판 다각형은 윤곽보다 이만큼 넓게(투명 경계가 다각형 안에 들어오게)
 OUTER_EPS_PX = 3.4        # 판 다각형 단순화 오차
@@ -68,7 +69,9 @@ LINES = {
     "cross": [],
     "earring": [],
     "bow": [      # 매듭에서 퍼지는 주름
-        (769, 53, 706, 130, 3.0, "ink"), (779, 50, 806, 77, 3.0, "ink"), (731, 130, 727, 353, 3.0, "ink"),
+        (750, 48, 703, 93, 3.0, "ink"), (740, 58, 697, 182, 3.0, "ink"), (733, 72, 730, 162, 4.0, "ink"),
+        (768, 65, 768, 102, 3.0, "ink"), (778, 68, 810, 202, 4.0, "ink"), (783, 52, 803, 75, 3.0, "ink"),
+        (797, 125, 837, 135, 3.0, "ink"), (731, 162, 727, 353, 2.6, "ink"),
     ],
     "ribbon": [],
     "medal": [    # 네 꼭지 별: 꼭지 4개와 허리 4점을 잇는 여덟 변
@@ -97,7 +100,7 @@ LINES = {
 ELLIPSES = {
     "cross": [(217, 243, 13, 13, 0, "ink"), (217, 243, 6, 7, 0, "light")],            # 가운데 보석
     "earring": [],
-    "bow": [],
+    "bow": [(762, 47, 12, 16, 3.0, "ink")],                                            # 매듭
     "ribbon": [(942, 120, 8, 7, 2.0, "ink")],                                          # 매듭
     "medal": [(MEDAL_C[0], MEDAL_C[1], 77, 77, 2.6, "ink"), (MEDAL_C[0], MEDAL_C[1], 70, 70, 1.6, "ink"),
               (MEDAL_STAR[0], MEDAL_STAR[1], 27, 27, 1.4, "shade"),
@@ -141,7 +144,8 @@ def _measure(spec):
             sizes = ndi.sum(m, lab, range(1, n + 1))
             m = lab == (1 + int(np.argmax(sizes)))
         smooth = lambda k: ndi.gaussian_filter(k.astype(float), FINE_SMOOTH_PX) > 0.5
-        fine_outer = partlib.contours_of(smooth(m), 40, FINE_EPS_PX)[0]
+        tight = ndi.binary_fill_holes((ref.min(-1) < FINE_EDGE_MAX) & m)
+        fine_outer = partlib.contours_of(smooth(tight), 40, FINE_EPS_PX)[0]
         geo_outer = partlib.contours_of(ndi.binary_dilation(m, iterations=GEO_MARGIN_PX), 40, OUTER_EPS_PX)[0]
         # 구멍: 전부 투명으로 뚫고, 큰 것만 판에도 뚫는다
         hl, hn = ndi.label(m & ~raw)

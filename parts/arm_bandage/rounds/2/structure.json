@@ -1,6 +1,6 @@
 {
  "part": "arm_bandage",
- "tris_part": 892,
+ "tris_part": 882,
  "tris_standin": 0,
  "tri_budget": 900,
  "materials": [
@@ -19,7 +19,7 @@
  "objects": [
   {
    "name": "arm_bandage_arm",
-   "tris": 310,
+   "tris": 300,
    "parent": null,
    "materials": [
     "arm_bandage_mat"

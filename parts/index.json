@@ -4,7 +4,7 @@
   "title": "장신구 모음 (십자 참, 마름모 귀걸이, 리본, 메달, 체인 태그, 단검)",
   "state": "running",
   "kind": "rigid",
-  "auto": 58.97,
+  "auto": 58.89,
   "round": 1,
   "total": null
  },
@@ -13,7 +13,7 @@
   "title": "팔: 붕대 쪽 (붕대 감은 아래팔 + 버클 띠 + 장갑 손)",
   "state": "running",
   "kind": "deform",
-  "auto": 58.22,
+  "auto": 58.86,
   "round": 2,
   "total": 85.05
  },
@@ -40,18 +40,18 @@
   "title": "부츠 1짝 (버클 띠 + 빨간 리본, 반대쪽은 좌우 반전)",
   "state": "running",
   "kind": "rigid",
-  "auto": 37.38,
-  "round": 1,
+  "auto": 35.27,
+  "round": 2,
   "total": 59.38
  },
  {
   "part": "eye",
   "title": "눈 (캐릭터 기준 왼쪽 눈 1개, 반대쪽은 조립 때 좌우 반전)",
-  "state": "running",
+  "state": "pass",
   "kind": "deform",
   "auto": 63.02,
   "round": 2,
-  "total": 90.33
+  "total": 95.02
  },
  {
   "part": "head",
@@ -76,7 +76,7 @@
   "title": "지팡이 (구슬 든 머리 + 자루 + 늘어진 끈)",
   "state": "running",
   "kind": "rigid",
-  "auto": 57.01,
+  "auto": 59.01,
   "round": 2,
   "total": 87.27
  }

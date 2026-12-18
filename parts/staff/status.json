@@ -35,11 +35,11 @@
   },
   {
    "round": 2,
-   "silhouette": 29.67,
-   "proportion": 16.94,
-   "color": 10.4,
-   "auto": 57.01,
-   "tris": 2623,
+   "silhouette": 29.83,
+   "proportion": 18.33,
+   "color": 10.85,
+   "auto": 59.01,
+   "tris": 2492,
    "audited": false
   }
  ]

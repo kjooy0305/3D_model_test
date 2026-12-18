@@ -46,13 +46,17 @@ C_DOT = (215, 208, 210)      # 소매의 밝은 점
 C_LINE_SOFT = (128, 119, 121)  # 붕대의 옅은 결(먹선보다 흐린 선)
 
 # ------------------------------------------------------------------ 팔·손 통: 고리를 놓는 줄(y)
-ARM_YS = [19, 25, 31, 41, 60, 80, 98, 120, 150, 180, 215, 250, 288, 370, 432, 470]
+ARM_TOP = dict(left=(104, 42), right=(198, 25))   # 커프 윗변은 기울어 있다: 첫 고리를 이 두 점을 잇는 기운 고리로 놓는다
+ARM_YS = [50, 60, 80, 98, 120, 150, 180, 215, 250, 288, 370, 432, 470]
+# 커프 윗면의 둥근 마개(돌기): (중심 x, y, 반지름) 고리 3개. 팔 물체에 같이 들어간다
+KNOB_RINGS = [(185, 50, 20), (185, 25, 20), (185, 19.5, 15)]
+KNOB_SIDES = 6
 HAND_YS = [464, 500, 520, 545, 575, 610, 640, 656]
 HAND_RATIOS = [0.62, 0.56, 0.50, 0.46, 0.42, 0.36, 0.30, 0.22]   # 손 단면: 앞뒤 반지름 / 좌우 반지름(손가락 쪽으로 납작해진다)
 HAND_FIRST_SCALE = 0.96      # 손 통의 첫 고리는 팔 통 안으로 들어가 있다(손목을 굽혀도 벌어지지 않게)
 # 팔의 가장자리를 그림에서 그대로 잴 수 있는 줄 범위(띠에 가린 줄은 위아래에서 이어 붙인다)
-ARM_LEFT_OK = [(19, 288), (358, 432), (504, 658)]
-ARM_RIGHT_OK = [(19, 318), (392, 436), (504, 658)]
+ARM_LEFT_OK = [(45, 288), (358, 432), (504, 658)]
+ARM_RIGHT_OK = [(45, 318), (392, 436), (504, 658)]
 ARM_SIDES, HAND_SIDES, FINGER_SIDES = 10, 8, 6
 ARM_DEPTH_RATIO = 0.82       # 팔 단면: 앞뒤 반지름 / 좌우 반지름
 WRIST_Y = 470                # 손목 분할(팔 통의 끝. 손 통은 HAND_YS[0] 에서 시작해 조금 겹친다)
@@ -103,10 +107,11 @@ CUFF_MARKS = [                                            # 흰 무늬 4개와 �
     ("dot", ([(221, 58), (221.5, 61)], 0.9)),
 ]
 KNOB_LINES = [                                            # 커프 윗면의 둥근 마개(돌기) 테두리
-    ([(159, 30), (172, 35), (190, 43), (205, 52)], 2.6),
-    ([(165, 31), (169, 23), (182, 19), (197, 22), (204, 32), (205, 50)], 2.6),
+    ([(159, 30), (172, 35), (190, 43), (205, 52)], 2.6, C_INK),
+    ([(165, 32), (167, 24), (175, 20), (195, 20), (203, 25), (204, 50)], 2.8, C_INK),
+    ([(149, 33.5), (158, 32.5), (166, 33)], 1.8, (150, 144, 150)),      # 마개 왼쪽 윗변의 회색 반사
 ]
-CUFF_SHINE = dict(line=[(109, 40), (106, 60), (103, 80)], width=1.8, color=(214, 208, 212))   # 커프 왼쪽 모서리 반사광
+CUFF_SHINE = dict(line=[(109, 39), (106, 60), (103, 82)], width=2.4, color=(214, 208, 212))   # 커프 왼쪽 모서리 반사광
 SLEEVE_LINE = [(36, 374), (75, 377), (100, 379), (115, 375), (126, 366), (145, 372)]   # 이 선 아래는 검은 소매
 UNDER_STRAP_GREY = [(40, 352), (73, 352), (73, 376), (38, 374)]            # 띠 밑 붕대의 그늘 조각
 SLEEVE_SLITS = [                                          # 소매의 터진 틈으로 보이는 붕대
@@ -167,7 +172,7 @@ HAND_SHINES = [             # 밝은 반사광 면(가는 줄 3개)
     [(78, 534), (73, 560), (68, 582), (63, 586), (58, 576), (62, 556), (69, 538)],
 ]
 HAND_SHINE_DIM = ([(86, 502), (68, 513), (55, 524), (51, 540), (51, 560), (54, 574)], 3.0)
-HAND_GAP = [(12, 568), (22, 572), (12, 580)]
+HAND_GAP = [(10.5, 565), (23, 572), (11, 583)]
 HAND_LINES = [              # 손목에서 부채꼴로 퍼지는 힘줄·손가락 사이 선(그림의 어두운 자리로 옮겨 다시 잰 값)
     ([(34.3, 500.8), (41.5, 525.7), (42.2, 550.9), (40.6, 577.8), (40.3, 605.3), (41.1, 632.6), (45.8, 658.6), (61.9, 678.0)], 2.0),
     ([(22.4, 568.9), (29.9, 585.2), (29.0, 604.9), (25.8, 625.4), (25.1, 644.8), (28.0, 664.4), (36.5, 680.3)], 2.0),
@@ -182,8 +187,8 @@ HATCH = dict(x0=118, x1=160, y_top=697, y_bot=718, step=6.0, lean=8.0, width=1.2
 FINGERS = [
     dict(name="pinky", pts=[(13, 645, 13), (23, 680, 12), (32, 702, 12.5), (47, 742, 13)], depth=[0, 4, 12, 22]),
     dict(name="ring", pts=[(35, 645, 10), (49, 680, 13), (58, 702, 12.5), (67, 741, 10)], depth=[0, 5, 14, 24]),
-    dict(name="middle", pts=[(60, 645, 16), (76, 680, 13), (88, 714, 14), (130, 738, 12)], depth=[0, 6, 15, 26]),
-    dict(name="index", pts=[(98, 645, 21), (115, 675, 11), (122, 705, 11), (154, 708, 12)], depth=[0, 6, 14, 20]),
+    dict(name="middle", pts=[(62, 645, 17), (78, 680, 13.5), (88, 714, 14), (130, 738, 12)], depth=[0, 6, 15, 26]),
+    dict(name="index", pts=[(97, 645, 21), (114, 675, 12), (122, 705, 11), (154, 708, 12)], depth=[0, 6, 14, 20]),
     dict(name="thumb", pts=[(112, 652, 10), (124, 676, 10), (134, 686, 12), (157, 667, 12)], depth=[14, 18, 22, 26]),
 ]
 FINGER_ROOT_IN = 12.0       # 손가락 뿌리를 손등 통 안으로 묻는 길이(px)
@@ -361,8 +366,8 @@ def paint(spec, ref, L, R):
     cv.poly(cuff, C_CUFF)
     cv.soft_poly(CUFF_DARK["poly"], C_CUFF_DARK, CUFF_DARK["blur"])
     cv.line(CUFF_LINE, C_INK, OUTLINE_BANDAGE)
-    for pts, wd in KNOB_LINES:
-        cv.stroke(pts, C_INK, wd, 0.7)
+    for pts, wd, col in KNOB_LINES:
+        cv.stroke(pts, col, wd, 0.7)
     cv.stroke(CUFF_SHINE["line"], CUFF_SHINE["color"], CUFF_SHINE["width"])
     for kind, v in CUFF_MARKS:
         if kind == "rect":
@@ -398,7 +403,7 @@ def paint(spec, ref, L, R):
     cv.stroke(HAND_SHINE_DIM[0], C_SHINE_DIM, HAND_SHINE_DIM[1])
     for p in HAND_SHINES:
         cv.poly(p, C_SHINE)
-    cv.poly(HAND_GAP, C_GAP, C_INK, 1.4)
+    cv.poly(HAND_GAP, C_GAP)
     for pts, wd in HAND_LINES:
         cv.stroke(pts, C_INK, wd)
 
@@ -414,12 +419,14 @@ def paint(spec, ref, L, R):
     # --- 팔·손 바깥 테두리
     upper = [y for y in ARM_YS if y < OUTLINE_SPLIT_Y] + [OUTLINE_SPLIT_Y]
     lower = [OUTLINE_SPLIT_Y] + [y for y in ARM_YS[:-1] if y > OUTLINE_SPLIT_Y] + list(range(480, 660, 6))
-    for ys, wd in ((upper, OUTLINE_BANDAGE), (lower, OUTLINE_W)):
-        ins = wd / 2 - 0.3
-        cv.line([(L(y) + ins, y) for y in ys], C_INK, wd)
-        cv.line([(R(y) - ins, y) for y in ys], C_INK, wd)
     ins = OUTLINE_BANDAGE / 2 - 0.3
-    cv.line([(L(ARM_YS[0]), ARM_YS[0] + ins), (R(ARM_YS[0]), ARM_YS[0] + ins)], C_INK, OUTLINE_BANDAGE)
+    (tlx, tly), (trx, try_) = ARM_TOP["left"], ARM_TOP["right"]
+    cv.line([(tlx + ins, tly + ins)] + [(L(y) + ins, y) for y in upper], C_INK, OUTLINE_BANDAGE)
+    cv.line([(trx - ins, try_ + ins)] + [(R(y) - ins, y) for y in upper], C_INK, OUTLINE_BANDAGE)
+    cv.line([(tlx + ins, tly + ins), (trx - ins, try_ + ins)], C_INK, OUTLINE_BANDAGE)
+    ins = OUTLINE_W / 2 - 0.3
+    cv.line([(L(y) + ins, y) for y in lower], C_INK, OUTLINE_W)
+    cv.line([(R(y) - ins, y) for y in lower], C_INK, OUTLINE_W)
 
     # --- 띠와 버클
     mid, wrist = STRAPS
@@ -615,10 +622,20 @@ def build(spec):
 
     # --- 아래팔 (손목 쪽 끝은 뚜껑 없이 열려 있고 손 통이 그 안으로 들어온다)
     rings = row_rings(spec, ARM_YS, L, R, [ARM_DEPTH_RATIO] * len(ARM_YS))
+    tl = np.array(partlib.px_to_world(spec, *ARM_TOP["left"], 0.0))
+    tr = np.array(partlib.px_to_world(spec, *ARM_TOP["right"], 0.0))
+    rings.insert(0, ((tl + tr) / 2, (tr - tl) / 2, float(np.linalg.norm(tr - tl)) / 2 * ARM_DEPTH_RATIO))
     v, f, uv = tube(spec, rings, ARM_SIDES, cap_start=True, cap_end=False)
+    m = spec["views"][0]["m_per_px"]
+    krings = [(np.array(partlib.px_to_world(spec, x, y, 0.0)), np.array([r * m, 0, 0]), r * m * ARM_DEPTH_RATIO)
+              for x, y, r in KNOB_RINGS]
+    kv, kf, kuv = tube(spec, krings, KNOB_SIDES, cap_start=False, cap_end=True, inset_px=FINGER_INSET)
+    f += [tuple(i + len(v) for i in face) for face in kf]
+    v += kv
+    uv += kuv
     arm = make_object("arm_bandage_arm", v, f, uv, mat)
     add_groups(arm, {"forearm": range(len(v))})
-    elbow = partlib.px_to_world(spec, (L(41) + R(41)) / 2, 41, 0.0)
+    elbow = partlib.px_to_world(spec, (L(50) + R(50)) / 2, 50, 0.0)
     wrist = partlib.px_to_world(spec, (L(WRIST_Y) + R(WRIST_Y)) / 2, WRIST_Y, 0.0)
     set_origin(arm, elbow)
 

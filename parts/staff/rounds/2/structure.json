@@ -1,6 +1,6 @@
 {
  "part": "staff",
- "tris_part": 2623,
+ "tris_part": 2492,
  "tris_standin": 0,
  "tri_budget": 2500,
  "materials": [
@@ -19,14 +19,14 @@
  "objects": [
   {
    "name": "staff_head",
-   "tris": 1007,
+   "tris": 1036,
    "parent": "staff_shaft",
    "materials": [
     "staff_mat"
    ],
    "shape_keys": [],
-   "depth_min_m": -0.06231,
-   "depth_max_m": 0.06231
+   "depth_min_m": -0.06386,
+   "depth_max_m": 0.06386
   },
   {
    "name": "staff_orb",
@@ -36,12 +36,12 @@
     "staff_mat"
    ],
    "shape_keys": [],
-   "depth_min_m": -0.0618,
-   "depth_max_m": 0.0618
+   "depth_min_m": -0.06335,
+   "depth_max_m": 0.06335
   },
   {
    "name": "staff_ornament",
-   "tris": 500,
+   "tris": 452,
    "parent": "staff_shaft",
    "materials": [
     "staff_mat"
@@ -52,18 +52,18 @@
   },
   {
    "name": "staff_ribbon",
-   "tris": 400,
+   "tris": 368,
    "parent": "staff_shaft",
    "materials": [
     "staff_mat"
    ],
    "shape_keys": [],
-   "depth_min_m": -0.02111,
-   "depth_max_m": 0.021
+   "depth_min_m": -0.02645,
+   "depth_max_m": 0.02645
   },
   {
    "name": "staff_shaft",
-   "tris": 520,
+   "tris": 440,
    "parent": null,
    "materials": [
     "staff_mat"
