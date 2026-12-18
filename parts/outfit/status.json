@@ -1,8 +1,8 @@
 {
  "part": "outfit",
  "title": "의상 (이너 상의 + 주름 스커트 + 흰 로브 + 케이프·후드 + 하네스)",
- "state": "todo",
- "round": 0,
+ "state": "running",
+ "round": 1,
  "total": null,
  "tri_budget": 11500,
  "motion_tests": {},
@@ -11,6 +11,16 @@
   "front",
   "back"
  ],
- "has_glb": false,
- "history": []
+ "has_glb": true,
+ "history": [
+  {
+   "round": 1,
+   "silhouette": 29.05,
+   "proportion": 12.03,
+   "color": 9.7,
+   "auto": 50.78,
+   "tris": 10496,
+   "audited": false
+  }
+ ]
 }

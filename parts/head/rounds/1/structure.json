@@ -1,0 +1,123 @@
+{
+ "part": "head",
+ "tris_part": 8999,
+ "tris_standin": 140,
+ "tri_budget": 10000,
+ "materials": [
+  "head_mat"
+ ],
+ "images": [
+  {
+   "name": "head_atlas",
+   "size": [
+    1024,
+    1024
+   ],
+   "file": "parts/head/tex/head_atlas.png"
+  }
+ ],
+ "objects": [
+  {
+   "name": "head_face",
+   "tris": 1631,
+   "parent": null,
+   "materials": [
+    "head_mat"
+   ],
+   "shape_keys": [
+    "Basis",
+    "aa"
+   ],
+   "depth_min_m": -0.13216,
+   "depth_max_m": 0.04786
+  },
+  {
+   "name": "head_hair_back",
+   "tris": 2716,
+   "parent": null,
+   "materials": [
+    "head_mat"
+   ],
+   "shape_keys": [],
+   "depth_min_m": -0.01855,
+   "depth_max_m": 0.28523
+  },
+  {
+   "name": "head_hair_front",
+   "tris": 908,
+   "parent": null,
+   "materials": [
+    "head_mat"
+   ],
+   "shape_keys": [],
+   "depth_min_m": -0.17099,
+   "depth_max_m": 0.00783
+  },
+  {
+   "name": "head_hair_side_l",
+   "tris": 912,
+   "parent": null,
+   "materials": [
+    "head_mat"
+   ],
+   "shape_keys": [],
+   "depth_min_m": -0.12712,
+   "depth_max_m": 0.19614
+  },
+  {
+   "name": "head_hair_side_r",
+   "tris": 1072,
+   "parent": null,
+   "materials": [
+    "head_mat"
+   ],
+   "shape_keys": [],
+   "depth_min_m": -0.13115,
+   "depth_max_m": 0.19614
+  },
+  {
+   "name": "head_mouth_inner",
+   "tris": 32,
+   "parent": null,
+   "materials": [
+    "head_mat"
+   ],
+   "shape_keys": [],
+   "depth_min_m": -0.10538,
+   "depth_max_m": -0.10267
+  },
+  {
+   "name": "head_ribbon",
+   "tris": 1728,
+   "parent": null,
+   "materials": [
+    "head_mat"
+   ],
+   "shape_keys": [],
+   "depth_min_m": 0.00634,
+   "depth_max_m": 0.1359
+  },
+  {
+   "name": "standin_eye_l",
+   "tris": 70,
+   "parent": null,
+   "materials": [
+    "head_mat"
+   ],
+   "shape_keys": [],
+   "depth_min_m": -0.12198,
+   "depth_max_m": 0.00215
+  },
+  {
+   "name": "standin_eye_r",
+   "tris": 70,
+   "parent": null,
+   "materials": [
+    "head_mat"
+   ],
+   "shape_keys": [],
+   "depth_min_m": -0.1097,
+   "depth_max_m": 0.0255
+  }
+ ]
+}

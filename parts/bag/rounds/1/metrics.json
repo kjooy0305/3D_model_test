@@ -1,0 +1,54 @@
+{
+ "part": "bag",
+ "round": 1,
+ "silhouette": 27.08,
+ "proportion": 10.82,
+ "color": 7.44,
+ "auto_total": 45.34,
+ "auto_max": 65,
+ "note": "여러 각도는 각도별 점수의 평균",
+ "views": [
+  {
+   "view": "front",
+   "silhouette": 28.01,
+   "proportion": 13.67,
+   "color": 8.52,
+   "total": 50.2,
+   "f1_ink": 0.9591,
+   "f1_mid": 0.811,
+   "f1_figure": 0.982,
+   "layout_error": 0.01265,
+   "deltaE_mean": 8.74,
+   "deltaE_feature": 12.53,
+   "tolerance_px": 4.24
+  },
+  {
+   "view": "side",
+   "silhouette": 26.14,
+   "proportion": 7.97,
+   "color": 6.36,
+   "total": 40.47,
+   "f1_ink": 0.9597,
+   "f1_mid": 0.5941,
+   "f1_figure": 0.9657,
+   "layout_error": 0.02406,
+   "deltaE_mean": 10.88,
+   "deltaE_feature": 16.17,
+   "tolerance_px": 4.01
+  }
+ ],
+ "detail": {
+  "view": "front",
+  "silhouette": 28.01,
+  "proportion": 13.67,
+  "color": 8.52,
+  "total": 50.2,
+  "f1_ink": 0.9591,
+  "f1_mid": 0.811,
+  "f1_figure": 0.982,
+  "layout_error": 0.01265,
+  "deltaE_mean": 8.74,
+  "deltaE_feature": 12.53,
+  "tolerance_px": 4.24
+ }
+}

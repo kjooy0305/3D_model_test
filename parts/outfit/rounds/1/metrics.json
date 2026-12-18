@@ -1,0 +1,54 @@
+{
+ "part": "outfit",
+ "round": 1,
+ "silhouette": 29.05,
+ "proportion": 12.03,
+ "color": 9.7,
+ "auto_total": 50.78,
+ "auto_max": 65,
+ "note": "여러 각도는 각도별 점수의 평균",
+ "views": [
+  {
+   "view": "front",
+   "silhouette": 29.4,
+   "proportion": 15.4,
+   "color": 10.84,
+   "total": 55.64,
+   "f1_ink": 0.9733,
+   "f1_mid": 0.9788,
+   "f1_figure": 0.9841,
+   "layout_error": 0.0092,
+   "deltaE_mean": 5.94,
+   "deltaE_feature": 9.16,
+   "tolerance_px": 6.11
+  },
+  {
+   "view": "back",
+   "silhouette": 28.71,
+   "proportion": 8.66,
+   "color": 8.56,
+   "total": 45.93,
+   "f1_ink": 0.948,
+   "f1_mid": 0.9564,
+   "f1_figure": 0.9615,
+   "layout_error": 0.02267,
+   "deltaE_mean": 9.14,
+   "deltaE_feature": 12.03,
+   "tolerance_px": 6.05
+  }
+ ],
+ "detail": {
+  "view": "front",
+  "silhouette": 29.4,
+  "proportion": 15.4,
+  "color": 10.84,
+  "total": 55.64,
+  "f1_ink": 0.9733,
+  "f1_mid": 0.9788,
+  "f1_figure": 0.9841,
+  "layout_error": 0.0092,
+  "deltaE_mean": 5.94,
+  "deltaE_feature": 9.16,
+  "tolerance_px": 6.11
+ }
+}

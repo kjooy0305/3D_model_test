@@ -1,8 +1,8 @@
 {
  "part": "head",
  "title": "머리 (얼굴 + 머리카락 + 머리장식)",
- "state": "todo",
- "round": 0,
+ "state": "running",
+ "round": 1,
  "total": null,
  "tri_budget": 10000,
  "motion_tests": {
@@ -16,6 +16,16 @@
   "side",
   "back"
  ],
- "has_glb": false,
- "history": []
+ "has_glb": true,
+ "history": [
+  {
+   "round": 1,
+   "silhouette": 21.0,
+   "proportion": 0.84,
+   "color": 4.16,
+   "auto": 26.0,
+   "tris": 8999,
+   "audited": false
+  }
+ ]
 }

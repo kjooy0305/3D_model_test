@@ -1,0 +1,40 @@
+{
+ "part": "accessory",
+ "round": 1,
+ "silhouette": 29.74,
+ "proportion": 12.74,
+ "color": 11.05,
+ "auto_total": 53.53,
+ "auto_max": 65,
+ "note": "여러 각도는 각도별 점수의 평균",
+ "views": [
+  {
+   "view": "front",
+   "silhouette": 29.74,
+   "proportion": 12.74,
+   "color": 11.05,
+   "total": 53.52,
+   "f1_ink": 0.9725,
+   "f1_mid": 0.9927,
+   "f1_figure": 0.9998,
+   "layout_error": 0.01453,
+   "deltaE_mean": 2.61,
+   "deltaE_feature": 11.93,
+   "tolerance_px": 11.19
+  }
+ ],
+ "detail": {
+  "view": "front",
+  "silhouette": 29.74,
+  "proportion": 12.74,
+  "color": 11.05,
+  "total": 53.52,
+  "f1_ink": 0.9725,
+  "f1_mid": 0.9927,
+  "f1_figure": 0.9998,
+  "layout_error": 0.01453,
+  "deltaE_mean": 2.61,
+  "deltaE_feature": 11.93,
+  "tolerance_px": 11.19
+ }
+}

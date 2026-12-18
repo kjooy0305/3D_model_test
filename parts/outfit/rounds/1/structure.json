@@ -1,0 +1,109 @@
+{
+ "part": "outfit",
+ "tris_part": 10496,
+ "tris_standin": 0,
+ "tri_budget": 11500,
+ "materials": [
+  "outfit_mat"
+ ],
+ "images": [
+  {
+   "name": "outfit_atlas",
+   "size": [
+    2048,
+    2048
+   ],
+   "file": "parts/outfit/tex/outfit_atlas.png"
+  }
+ ],
+ "objects": [
+  {
+   "name": "outfit_cape",
+   "tris": 936,
+   "parent": null,
+   "materials": [
+    "outfit_mat"
+   ],
+   "shape_keys": [],
+   "depth_min_m": -0.1094,
+   "depth_max_m": 0.11
+  },
+  {
+   "name": "outfit_harness",
+   "tris": 862,
+   "parent": null,
+   "materials": [
+    "outfit_mat"
+   ],
+   "shape_keys": [],
+   "depth_min_m": -0.113,
+   "depth_max_m": 0.113
+  },
+  {
+   "name": "outfit_inner",
+   "tris": 350,
+   "parent": null,
+   "materials": [
+    "outfit_mat"
+   ],
+   "shape_keys": [],
+   "depth_min_m": -0.08,
+   "depth_max_m": -0.05981
+  },
+  {
+   "name": "outfit_robe",
+   "tris": 4418,
+   "parent": null,
+   "materials": [
+    "outfit_mat"
+   ],
+   "shape_keys": [],
+   "depth_min_m": -0.105,
+   "depth_max_m": 0.105
+  },
+  {
+   "name": "outfit_skirt",
+   "tris": 734,
+   "parent": null,
+   "materials": [
+    "outfit_mat"
+   ],
+   "shape_keys": [],
+   "depth_min_m": -0.08,
+   "depth_max_m": 0.08
+  },
+  {
+   "name": "outfit_sleeve_l",
+   "tris": 628,
+   "parent": null,
+   "materials": [
+    "outfit_mat"
+   ],
+   "shape_keys": [],
+   "depth_min_m": -0.05,
+   "depth_max_m": 0.05
+  },
+  {
+   "name": "outfit_sleeve_r",
+   "tris": 692,
+   "parent": null,
+   "materials": [
+    "outfit_mat"
+   ],
+   "shape_keys": [],
+   "depth_min_m": -0.05,
+   "depth_max_m": 0.05
+  },
+  {
+   "name": "outfit_straps",
+   "tris": 1876,
+   "parent": null,
+   "materials": [
+    "outfit_mat"
+   ],
+   "shape_keys": [],
+   "depth_min_m": -0.116,
+   "depth_max_m": 0.116
+  }
+ ]
+}

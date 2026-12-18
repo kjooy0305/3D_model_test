@@ -1,0 +1,40 @@
+{
+ "part": "staff",
+ "round": 1,
+ "silhouette": 29.75,
+ "proportion": 16.48,
+ "color": 9.61,
+ "auto_total": 55.84,
+ "auto_max": 65,
+ "note": "여러 각도는 각도별 점수의 평균",
+ "views": [
+  {
+   "view": "front",
+   "silhouette": 29.75,
+   "proportion": 16.48,
+   "color": 9.61,
+   "total": 55.84,
+   "f1_ink": 0.9992,
+   "f1_mid": 0.9679,
+   "f1_figure": 0.9998,
+   "layout_error": 0.00703,
+   "deltaE_mean": 3.81,
+   "deltaE_feature": 14.57,
+   "tolerance_px": 8.63
+  }
+ ],
+ "detail": {
+  "view": "front",
+  "silhouette": 29.75,
+  "proportion": 16.48,
+  "color": 9.61,
+  "total": 55.84,
+  "f1_ink": 0.9992,
+  "f1_mid": 0.9679,
+  "f1_figure": 0.9998,
+  "layout_error": 0.00703,
+  "deltaE_mean": 3.81,
+  "deltaE_feature": 14.57,
+  "tolerance_px": 8.63
+ }
+}

@@ -1,0 +1,68 @@
+{
+ "part": "arm_glove",
+ "tris_part": 860,
+ "tris_standin": 0,
+ "tri_budget": 900,
+ "materials": [
+  "arm_glove_mat"
+ ],
+ "images": [
+  {
+   "name": "arm_glove_tex",
+   "size": [
+    1061,
+    2016
+   ],
+   "file": "parts/arm_glove/tex/arm_glove_tex.png"
+  }
+ ],
+ "objects": [
+  {
+   "name": "arm_glove_fingers",
+   "tris": 354,
+   "parent": null,
+   "materials": [
+    "arm_glove_mat"
+   ],
+   "shape_keys": [
+    "Basis",
+    "curl"
+   ],
+   "depth_min_m": -0.00922,
+   "depth_max_m": 0.00922
+  },
+  {
+   "name": "arm_glove_hand",
+   "tris": 136,
+   "parent": null,
+   "materials": [
+    "arm_glove_mat"
+   ],
+   "shape_keys": [],
+   "depth_min_m": -0.0274,
+   "depth_max_m": 0.0274
+  },
+  {
+   "name": "arm_glove_sleeve",
+   "tris": 328,
+   "parent": null,
+   "materials": [
+    "arm_glove_mat"
+   ],
+   "shape_keys": [],
+   "depth_min_m": -0.05172,
+   "depth_max_m": 0.05172
+  },
+  {
+   "name": "arm_glove_strap",
+   "tris": 42,
+   "parent": null,
+   "materials": [
+    "arm_glove_mat"
+   ],
+   "shape_keys": [],
+   "depth_min_m": -0.03812,
+   "depth_max_m": 0.03632
+  }
+ ]
+}

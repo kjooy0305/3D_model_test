@@ -2,46 +2,46 @@
  {
   "part": "accessory",
   "title": "장신구 모음 (십자 참, 마름모 귀걸이, 리본, 메달, 체인 태그, 단검)",
-  "state": "todo",
+  "state": "running",
   "kind": "rigid",
-  "auto": null,
-  "round": 0,
+  "auto": 53.53,
+  "round": 1,
   "total": null
  },
  {
   "part": "arm_bandage",
   "title": "팔: 붕대 쪽 (붕대 감은 아래팔 + 버클 띠 + 장갑 손)",
-  "state": "todo",
+  "state": "running",
   "kind": "deform",
-  "auto": null,
-  "round": 0,
+  "auto": 57.76,
+  "round": 1,
   "total": null
  },
  {
   "part": "arm_glove",
   "title": "팔: 손가락 없는 장갑 쪽 (검은 소매 + 손목 버클 + 장갑 손)",
-  "state": "todo",
+  "state": "running",
   "kind": "deform",
-  "auto": null,
-  "round": 0,
+  "auto": 59.89,
+  "round": 1,
   "total": null
  },
  {
   "part": "bag",
   "title": "크로스백 (덮개 + 버클 띠 + 손잡이 + 달린 참)",
-  "state": "todo",
+  "state": "running",
   "kind": "rigid",
-  "auto": null,
-  "round": 0,
+  "auto": 45.34,
+  "round": 1,
   "total": null
  },
  {
   "part": "boot",
   "title": "부츠 1짝 (버클 띠 + 빨간 리본, 반대쪽은 좌우 반전)",
-  "state": "todo",
+  "state": "running",
   "kind": "rigid",
-  "auto": null,
-  "round": 0,
+  "auto": 30.02,
+  "round": 1,
   "total": null
  },
  {
@@ -56,28 +56,28 @@
  {
   "part": "head",
   "title": "머리 (얼굴 + 머리카락 + 머리장식)",
-  "state": "todo",
+  "state": "running",
   "kind": "deform",
-  "auto": null,
-  "round": 0,
+  "auto": 26.0,
+  "round": 1,
   "total": null
  },
  {
   "part": "outfit",
   "title": "의상 (이너 상의 + 주름 스커트 + 흰 로브 + 케이프·후드 + 하네스)",
-  "state": "todo",
+  "state": "running",
   "kind": "deform",
-  "auto": null,
-  "round": 0,
+  "auto": 50.78,
+  "round": 1,
   "total": null
  },
  {
   "part": "staff",
   "title": "지팡이 (구슬 든 머리 + 자루 + 늘어진 끈)",
-  "state": "todo",
+  "state": "running",
   "kind": "rigid",
-  "auto": null,
-  "round": 0,
+  "auto": 55.27,
+  "round": 1,
   "total": null
  }
 ]

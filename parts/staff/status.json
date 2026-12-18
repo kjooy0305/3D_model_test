@@ -1,8 +1,8 @@
 {
  "part": "staff",
  "title": "지팡이 (구슬 든 머리 + 자루 + 늘어진 끈)",
- "state": "todo",
- "round": 0,
+ "state": "running",
+ "round": 1,
  "total": null,
  "tri_budget": 2500,
  "motion_tests": {},
@@ -10,6 +10,16 @@
  "views": [
   "front"
  ],
- "has_glb": false,
- "history": []
+ "has_glb": true,
+ "history": [
+  {
+   "round": 1,
+   "silhouette": 29.78,
+   "proportion": 16.62,
+   "color": 8.87,
+   "auto": 55.27,
+   "tris": 2446,
+   "audited": false
+  }
+ ]
 }

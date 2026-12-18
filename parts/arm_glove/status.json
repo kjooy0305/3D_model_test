@@ -1,8 +1,8 @@
 {
  "part": "arm_glove",
  "title": "팔: 손가락 없는 장갑 쪽 (검은 소매 + 손목 버클 + 장갑 손)",
- "state": "todo",
- "round": 0,
+ "state": "running",
+ "round": 1,
  "total": null,
  "tri_budget": 900,
  "motion_tests": {},
@@ -10,6 +10,16 @@
  "views": [
   "front"
  ],
- "has_glb": false,
- "history": []
+ "has_glb": true,
+ "history": [
+  {
+   "round": 1,
+   "silhouette": 29.85,
+   "proportion": 16.77,
+   "color": 13.27,
+   "auto": 59.89,
+   "tris": 860,
+   "audited": false
+  }
+ ]
 }

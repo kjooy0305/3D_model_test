@@ -1,8 +1,8 @@
 {
  "part": "boot",
  "title": "부츠 1짝 (버클 띠 + 빨간 리본, 반대쪽은 좌우 반전)",
- "state": "todo",
- "round": 0,
+ "state": "running",
+ "round": 1,
  "total": null,
  "tri_budget": 1700,
  "motion_tests": {},
@@ -12,6 +12,16 @@
   "front",
   "back"
  ],
- "has_glb": false,
- "history": []
+ "has_glb": true,
+ "history": [
+  {
+   "round": 1,
+   "silhouette": 24.35,
+   "proportion": 3.44,
+   "color": 2.23,
+   "auto": 30.02,
+   "tris": 1386,
+   "audited": false
+  }
+ ]
 }
