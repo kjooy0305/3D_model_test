@@ -1,0 +1,944 @@
+{
+ "schema": 2,
+ "modelName": "My Character (layer rig)",
+ "version": "0.1.0",
+ "canvasWidth": 864,
+ "canvasHeight": 1536,
+ "headPivot": [
+  426.92,
+  264.28
+ ],
+ "neckPivot": [
+  427.48,
+  289.13
+ ],
+ "eyeLCenter": [
+  459.39,
+  205.55
+ ],
+ "eyeRCenter": [
+  391.34,
+  212.89
+ ],
+ "mouthCenter": [
+  426.35,
+  249.15
+ ],
+ "bust": false,
+ "parts": [
+  {
+   "id": "skirt_robe_back",
+   "name": "Robe back hem",
+   "nameZh": "Robe back hem",
+   "group": "body",
+   "zIndex": 0,
+   "pivot": [
+    423.53,
+    570.35
+   ],
+   "meshCols": 16,
+   "meshRows": 14,
+   "src": "./characters/mychar/parts/skirt_robe_back.png",
+   "bounds": {
+    "x": 140.61,
+    "y": 564.71,
+    "w": 567.53,
+    "h": 673.69
+   },
+   "visible": true,
+   "opacity": 1
+  },
+  {
+   "id": "skirt_longhair_back",
+   "name": "Long back hair (on the back)",
+   "nameZh": "Long back hair (on the back)",
+   "group": "hair",
+   "zIndex": 1,
+   "pivot": [
+    426.92,
+    316.24
+   ],
+   "meshCols": 16,
+   "meshRows": 14,
+   "src": "./characters/mychar/parts/skirt_longhair_back.png",
+   "bounds": {
+    "x": 118.59,
+    "y": 292.52,
+    "w": 619.48,
+    "h": 567.53
+   },
+   "visible": true,
+   "opacity": 1,
+   "physicsScale": 0.6
+  },
+  {
+   "id": "back_hair",
+   "name": "Back hair",
+   "nameZh": "Back hair",
+   "group": "hair",
+   "zIndex": 2,
+   "pivot": [
+    426.92,
+    169.41
+   ],
+   "meshCols": 16,
+   "meshRows": 14,
+   "src": "./characters/mychar/parts/back_hair.png",
+   "bounds": {
+    "x": 249.6,
+    "y": 50.82,
+    "w": 354.64,
+    "h": 346.16
+   },
+   "visible": true,
+   "opacity": 1
+  },
+  {
+   "id": "body_inner",
+   "name": "Body, neck, skirt, legs",
+   "nameZh": "Body, neck, skirt, legs",
+   "group": "body",
+   "zIndex": 3,
+   "pivot": [
+    427.48,
+    289.13
+   ],
+   "meshCols": 16,
+   "meshRows": 36,
+   "src": "./characters/mychar/parts/body_inner.png",
+   "bounds": {
+    "x": 255.25,
+    "y": 251.86,
+    "w": 354.07,
+    "h": 1266.07
+   },
+   "visible": true,
+   "opacity": 1
+  },
+  {
+   "id": "jacket_torso",
+   "name": "Robe front",
+   "nameZh": "Robe front",
+   "group": "body",
+   "zIndex": 4,
+   "pivot": [
+    427.48,
+    451.76
+   ],
+   "meshCols": 14,
+   "meshRows": 12,
+   "src": "./characters/mychar/parts/jacket_torso.png",
+   "bounds": {
+    "x": 140.61,
+    "y": 293.65,
+    "w": 560.75,
+    "h": 793.98
+   },
+   "visible": true,
+   "opacity": 1
+  },
+  {
+   "id": "hip_pouch_bag_L",
+   "name": "Bag",
+   "nameZh": "Bag",
+   "group": "accessory",
+   "zIndex": 5,
+   "pivot": [
+    458.54,
+    546.64
+   ],
+   "meshCols": 10,
+   "meshRows": 16,
+   "src": "./characters/mychar/parts/hip_pouch_bag_L.png",
+   "bounds": {
+    "x": 446.68,
+    "y": 535.34,
+    "w": 201.04,
+    "h": 447.25
+   },
+   "visible": true,
+   "opacity": 1
+  },
+  {
+   "id": "arm_R",
+   "name": "arm_R",
+   "nameZh": "arm_R",
+   "group": "body",
+   "zIndex": 6,
+   "pivot": [
+    345.48,
+    341.65
+   ],
+   "meshCols": 10,
+   "meshRows": 14,
+   "src": "./characters/mychar/parts/arm_R.png",
+   "bounds": {
+    "x": 15.81,
+    "y": 315.11,
+    "w": 370.45,
+    "h": 651.67
+   },
+   "visible": true,
+   "opacity": 1
+  },
+  {
+   "id": "arm_L",
+   "name": "arm_L",
+   "nameZh": "arm_L",
+   "group": "body",
+   "zIndex": 7,
+   "pivot": [
+    525.75,
+    348.42
+   ],
+   "meshCols": 10,
+   "meshRows": 14,
+   "src": "./characters/mychar/parts/arm_L.png",
+   "bounds": {
+    "x": 489.04,
+    "y": 321.88,
+    "w": 355.76,
+    "h": 527.44
+   },
+   "visible": true,
+   "opacity": 1
+  },
+  {
+   "id": "face_base",
+   "name": "Face base (ears attached)",
+   "nameZh": "Face base (ears attached)",
+   "group": "head",
+   "zIndex": 8,
+   "pivot": [
+    426.92,
+    264.28
+   ],
+   "meshCols": 14,
+   "meshRows": 14,
+   "src": "./characters/mychar/parts/face_base.png",
+   "bounds": {
+    "x": 353.51,
+    "y": 128.47,
+    "w": 150.21,
+    "h": 144.56
+   },
+   "visible": true,
+   "opacity": 1
+  },
+  {
+   "id": "hair_side_R",
+   "name": "hair_side_R",
+   "nameZh": "hair_side_R",
+   "group": "hair",
+   "zIndex": 9,
+   "pivot": [
+    361.41,
+    169.41
+   ],
+   "meshCols": 10,
+   "meshRows": 14,
+   "src": "./characters/mychar/parts/hair_side_R.png",
+   "bounds": {
+    "x": 260.89,
+    "y": 96.0,
+    "w": 144.0,
+    "h": 408.28
+   },
+   "visible": true,
+   "opacity": 1
+  },
+  {
+   "id": "hair_side_L",
+   "name": "hair_side_L",
+   "nameZh": "hair_side_L",
+   "group": "hair",
+   "zIndex": 10,
+   "pivot": [
+    496.94,
+    169.41
+   ],
+   "meshCols": 10,
+   "meshRows": 14,
+   "src": "./characters/mychar/parts/hair_side_L.png",
+   "bounds": {
+    "x": 459.39,
+    "y": 145.98,
+    "w": 140.33,
+    "h": 324.99
+   },
+   "visible": true,
+   "opacity": 1
+  },
+  {
+   "id": "nose",
+   "name": "Nose",
+   "nameZh": "Nose",
+   "group": "face",
+   "zIndex": 11,
+   "pivot": [
+    424.85,
+    230.4
+   ],
+   "meshCols": 2,
+   "meshRows": 2,
+   "src": "./characters/mychar/parts/nose.png",
+   "bounds": {
+    "x": 423.53,
+    "y": 228.71,
+    "w": 2.64,
+    "h": 3.39
+   },
+   "visible": true,
+   "opacity": 1
+  },
+  {
+   "id": "eye_R_sclera",
+   "name": "R sclera (mask)",
+   "nameZh": "R sclera (mask)",
+   "group": "face",
+   "zIndex": 12,
+   "pivot": [
+    391.34,
+    212.89
+   ],
+   "meshCols": 8,
+   "meshRows": 4,
+   "src": "./characters/mychar/parts/eye_R_sclera.png",
+   "bounds": {
+    "x": 369.18,
+    "y": 201.74,
+    "w": 37.41,
+    "h": 20.89
+   },
+   "visible": true,
+   "opacity": 1
+  },
+  {
+   "id": "eye_R_iris",
+   "name": "R iris",
+   "nameZh": "R iris",
+   "group": "face",
+   "zIndex": 13,
+   "pivot": [
+    391.34,
+    212.89
+   ],
+   "meshCols": 6,
+   "meshRows": 6,
+   "src": "./characters/mychar/parts/eye_R_iris.png",
+   "bounds": {
+    "x": 379.06,
+    "y": 200.33,
+    "w": 24.56,
+    "h": 25.13
+   },
+   "visible": true,
+   "opacity": 1,
+   "clipBy": "eye_R_sclera"
+  },
+  {
+   "id": "eye_R_highlight_sub",
+   "name": "R sub highlight",
+   "nameZh": "R sub highlight",
+   "group": "face",
+   "zIndex": 14,
+   "pivot": [
+    391.34,
+    212.89
+   ],
+   "meshCols": 4,
+   "meshRows": 4,
+   "src": "./characters/mychar/parts/eye_R_highlight_sub.png",
+   "bounds": {
+    "x": 383.01,
+    "y": 212.89,
+    "w": 5.79,
+    "h": 5.22
+   },
+   "visible": true,
+   "opacity": 1,
+   "clipBy": "eye_R_sclera"
+  },
+  {
+   "id": "eye_R_highlight_main",
+   "name": "R main highlight",
+   "nameZh": "R main highlight",
+   "group": "face",
+   "zIndex": 15,
+   "pivot": [
+    391.34,
+    212.89
+   ],
+   "meshCols": 4,
+   "meshRows": 4,
+   "src": "./characters/mychar/parts/eye_R_highlight_main.png",
+   "bounds": {
+    "x": 390.21,
+    "y": 206.4,
+    "w": 4.8,
+    "h": 4.66
+   },
+   "visible": true,
+   "opacity": 1,
+   "clipBy": "eye_R_sclera"
+  },
+  {
+   "id": "eye_R_rim",
+   "name": "R eye rim",
+   "nameZh": "R eye rim",
+   "group": "face",
+   "zIndex": 16,
+   "pivot": [
+    391.34,
+    212.89
+   ],
+   "meshCols": 4,
+   "meshRows": 4,
+   "src": "./characters/mychar/parts/eye_R_rim.png",
+   "bounds": {
+    "x": 377.36,
+    "y": 205.41,
+    "w": 27.25,
+    "h": 17.22
+   },
+   "visible": true,
+   "opacity": 1,
+   "clipBy": "eye_R_sclera"
+  },
+  {
+   "id": "eye_R_lashes_lower",
+   "name": "R lower lash",
+   "nameZh": "R lower lash",
+   "group": "face",
+   "zIndex": 17,
+   "pivot": [
+    391.34,
+    212.89
+   ],
+   "meshCols": 6,
+   "meshRows": 2,
+   "src": "./characters/mychar/parts/eye_R_lashes_lower.png",
+   "bounds": {
+    "x": 381.32,
+    "y": 216.85,
+    "w": 22.73,
+    "h": 6.64
+   },
+   "visible": true,
+   "opacity": 1
+  },
+  {
+   "id": "eye_R_lashes_upper",
+   "name": "R upper lash",
+   "nameZh": "R upper lash",
+   "group": "face",
+   "zIndex": 18,
+   "pivot": [
+    391.34,
+    212.89
+   ],
+   "meshCols": 8,
+   "meshRows": 4,
+   "src": "./characters/mychar/parts/eye_R_lashes_upper.png",
+   "bounds": {
+    "x": 363.25,
+    "y": 198.92,
+    "w": 45.6,
+    "h": 12.28
+   },
+   "visible": true,
+   "opacity": 1
+  },
+  {
+   "id": "eye_R_crease",
+   "name": "R crease",
+   "nameZh": "R crease",
+   "group": "face",
+   "zIndex": 19,
+   "pivot": [
+    391.34,
+    212.89
+   ],
+   "meshCols": 6,
+   "meshRows": 2,
+   "src": "./characters/mychar/parts/eye_R_crease.png",
+   "bounds": {
+    "x": 378.07,
+    "y": 195.25,
+    "w": 27.95,
+    "h": 5.22
+   },
+   "visible": true,
+   "opacity": 1
+  },
+  {
+   "id": "eye_R_closed",
+   "name": "R closed eye",
+   "nameZh": "R closed eye",
+   "group": "face",
+   "zIndex": 20,
+   "pivot": [
+    391.34,
+    212.89
+   ],
+   "meshCols": 8,
+   "meshRows": 4,
+   "src": "./characters/mychar/parts/eye_R_closed.png",
+   "bounds": {
+    "x": 363.81,
+    "y": 212.61,
+    "w": 44.47,
+    "h": 7.2
+   },
+   "visible": true,
+   "opacity": 1
+  },
+  {
+   "id": "eye_L_sclera",
+   "name": "L sclera (mask)",
+   "nameZh": "L sclera (mask)",
+   "group": "face",
+   "zIndex": 21,
+   "pivot": [
+    459.39,
+    205.55
+   ],
+   "meshCols": 8,
+   "meshRows": 4,
+   "src": "./characters/mychar/parts/eye_L_sclera.png",
+   "bounds": {
+    "x": 445.98,
+    "y": 194.96,
+    "w": 34.87,
+    "h": 20.47
+   },
+   "visible": true,
+   "opacity": 1
+  },
+  {
+   "id": "eye_L_iris",
+   "name": "L iris",
+   "nameZh": "L iris",
+   "group": "face",
+   "zIndex": 22,
+   "pivot": [
+    459.39,
+    205.55
+   ],
+   "meshCols": 6,
+   "meshRows": 6,
+   "src": "./characters/mychar/parts/eye_L_iris.png",
+   "bounds": {
+    "x": 447.11,
+    "y": 192.99,
+    "w": 24.56,
+    "h": 25.13
+   },
+   "visible": true,
+   "opacity": 1,
+   "clipBy": "eye_L_sclera"
+  },
+  {
+   "id": "eye_L_highlight_sub",
+   "name": "L sub highlight",
+   "nameZh": "L sub highlight",
+   "group": "face",
+   "zIndex": 23,
+   "pivot": [
+    459.39,
+    205.55
+   ],
+   "meshCols": 4,
+   "meshRows": 4,
+   "src": "./characters/mychar/parts/eye_L_highlight_sub.png",
+   "bounds": {
+    "x": 450.78,
+    "y": 206.4,
+    "w": 5.79,
+    "h": 5.22
+   },
+   "visible": true,
+   "opacity": 1,
+   "clipBy": "eye_L_sclera"
+  },
+  {
+   "id": "eye_L_highlight_main",
+   "name": "L main highlight",
+   "nameZh": "L main highlight",
+   "group": "face",
+   "zIndex": 24,
+   "pivot": [
+    459.39,
+    205.55
+   ],
+   "meshCols": 4,
+   "meshRows": 4,
+   "src": "./characters/mychar/parts/eye_L_highlight_main.png",
+   "bounds": {
+    "x": 456.85,
+    "y": 198.49,
+    "w": 4.8,
+    "h": 4.66
+   },
+   "visible": true,
+   "opacity": 1,
+   "clipBy": "eye_L_sclera"
+  },
+  {
+   "id": "eye_L_rim",
+   "name": "L eye rim",
+   "nameZh": "L eye rim",
+   "group": "face",
+   "zIndex": 25,
+   "pivot": [
+    459.39,
+    205.55
+   ],
+   "meshCols": 4,
+   "meshRows": 4,
+   "src": "./characters/mychar/parts/eye_L_rim.png",
+   "bounds": {
+    "x": 447.11,
+    "y": 200.19,
+    "w": 6.07,
+    "h": 14.54
+   },
+   "visible": true,
+   "opacity": 1,
+   "clipBy": "eye_L_sclera"
+  },
+  {
+   "id": "eye_L_lashes_lower",
+   "name": "L lower lash",
+   "nameZh": "L lower lash",
+   "group": "face",
+   "zIndex": 26,
+   "pivot": [
+    459.39,
+    205.55
+   ],
+   "meshCols": 6,
+   "meshRows": 2,
+   "src": "./characters/mychar/parts/eye_L_lashes_lower.png",
+   "bounds": {
+    "x": 447.11,
+    "y": 212.05,
+    "w": 25.98,
+    "h": 4.8
+   },
+   "visible": true,
+   "opacity": 1
+  },
+  {
+   "id": "eye_L_lashes_upper",
+   "name": "L upper lash",
+   "nameZh": "L upper lash",
+   "group": "face",
+   "zIndex": 27,
+   "pivot": [
+    459.39,
+    205.55
+   ],
+   "meshCols": 8,
+   "meshRows": 4,
+   "src": "./characters/mychar/parts/eye_L_lashes_upper.png",
+   "bounds": {
+    "x": 437.93,
+    "y": 192.28,
+    "w": 49.84,
+    "h": 17.08
+   },
+   "visible": true,
+   "opacity": 1
+  },
+  {
+   "id": "eye_L_crease",
+   "name": "L crease",
+   "nameZh": "L crease",
+   "group": "face",
+   "zIndex": 28,
+   "pivot": [
+    459.39,
+    205.55
+   ],
+   "meshCols": 6,
+   "meshRows": 2,
+   "src": "./characters/mychar/parts/eye_L_crease.png",
+   "bounds": {
+    "x": 442.45,
+    "y": 188.05,
+    "w": 22.59,
+    "h": 3.81
+   },
+   "visible": true,
+   "opacity": 1
+  },
+  {
+   "id": "eye_L_closed",
+   "name": "L closed eye",
+   "nameZh": "L closed eye",
+   "group": "face",
+   "zIndex": 29,
+   "pivot": [
+    459.39,
+    205.55
+   ],
+   "meshCols": 8,
+   "meshRows": 4,
+   "src": "./characters/mychar/parts/eye_L_closed.png",
+   "bounds": {
+    "x": 445.13,
+    "y": 204.85,
+    "w": 42.92,
+    "h": 7.62
+   },
+   "visible": true,
+   "opacity": 1
+  },
+  {
+   "id": "mouth_cavity",
+   "name": "Mouth cavity (mask)",
+   "nameZh": "Mouth cavity (mask)",
+   "group": "face",
+   "zIndex": 30,
+   "pivot": [
+    426.35,
+    249.15
+   ],
+   "meshCols": 8,
+   "meshRows": 6,
+   "src": "./characters/mychar/parts/mouth_cavity.png",
+   "bounds": {
+    "x": 419.44,
+    "y": 247.2,
+    "w": 13.84,
+    "h": 9.46
+   },
+   "visible": true,
+   "opacity": 1
+  },
+  {
+   "id": "mouth_tongue",
+   "name": "Tongue",
+   "nameZh": "Tongue",
+   "group": "face",
+   "zIndex": 31,
+   "pivot": [
+    426.35,
+    249.15
+   ],
+   "meshCols": 6,
+   "meshRows": 4,
+   "src": "./characters/mychar/parts/mouth_tongue.png",
+   "bounds": {
+    "x": 420.85,
+    "y": 252.14,
+    "w": 11.01,
+    "h": 7.91
+   },
+   "visible": true,
+   "opacity": 1,
+   "clipBy": "mouth_cavity"
+  },
+  {
+   "id": "mouth_teeth",
+   "name": "Upper teeth",
+   "nameZh": "Upper teeth",
+   "group": "face",
+   "zIndex": 32,
+   "pivot": [
+    426.35,
+    249.15
+   ],
+   "meshCols": 6,
+   "meshRows": 2,
+   "src": "./characters/mychar/parts/mouth_teeth.png",
+   "bounds": {
+    "x": 418.31,
+    "y": 245.79,
+    "w": 16.09,
+    "h": 4.8
+   },
+   "visible": true,
+   "opacity": 1,
+   "clipBy": "mouth_cavity"
+  },
+  {
+   "id": "mouth_lip_open",
+   "name": "Open lip line",
+   "nameZh": "Open lip line",
+   "group": "face",
+   "zIndex": 33,
+   "pivot": [
+    426.35,
+    249.15
+   ],
+   "meshCols": 8,
+   "meshRows": 6,
+   "src": "./characters/mychar/parts/mouth_lip_open.png",
+   "bounds": {
+    "x": 419.44,
+    "y": 247.2,
+    "w": 13.84,
+    "h": 9.46
+   },
+   "visible": true,
+   "opacity": 1
+  },
+  {
+   "id": "mouth_pout",
+   "name": "Pout (O/U)",
+   "nameZh": "Pout (O/U)",
+   "group": "face",
+   "zIndex": 34,
+   "pivot": [
+    426.35,
+    249.15
+   ],
+   "meshCols": 6,
+   "meshRows": 6,
+   "src": "./characters/mychar/parts/mouth_pout.png",
+   "bounds": {
+    "x": 422.82,
+    "y": 246.64,
+    "w": 7.06,
+    "h": 7.62
+   },
+   "visible": true,
+   "opacity": 1
+  },
+  {
+   "id": "mouth_closed",
+   "name": "Closed mouth",
+   "nameZh": "Closed mouth",
+   "group": "face",
+   "zIndex": 35,
+   "pivot": [
+    426.35,
+    249.15
+   ],
+   "meshCols": 8,
+   "meshRows": 4,
+   "src": "./characters/mychar/parts/mouth_closed.png",
+   "bounds": {
+    "x": 419.39,
+    "y": 247.72,
+    "w": 14.12,
+    "h": 3.39
+   },
+   "visible": true,
+   "opacity": 1
+  },
+  {
+   "id": "brow_R",
+   "name": "brow_R",
+   "nameZh": "brow_R",
+   "group": "face",
+   "zIndex": 36,
+   "pivot": [
+    384.19,
+    185.41
+   ],
+   "meshCols": 8,
+   "meshRows": 2,
+   "src": "./characters/mychar/parts/brow_R.png",
+   "bounds": {
+    "x": 364.05,
+    "y": 181.08,
+    "w": 40.28,
+    "h": 8.66
+   },
+   "visible": true,
+   "opacity": 1
+  },
+  {
+   "id": "brow_L",
+   "name": "brow_L",
+   "nameZh": "brow_L",
+   "group": "face",
+   "zIndex": 37,
+   "pivot": [
+    458.26,
+    177.98
+   ],
+   "meshCols": 8,
+   "meshRows": 2,
+   "src": "./characters/mychar/parts/brow_L.png",
+   "bounds": {
+    "x": 436.52,
+    "y": 174.68,
+    "w": 43.48,
+    "h": 6.59
+   },
+   "visible": true,
+   "opacity": 1
+  },
+  {
+   "id": "hair_bangs",
+   "name": "Bangs + crown",
+   "nameZh": "Bangs + crown",
+   "group": "hair",
+   "zIndex": 38,
+   "pivot": [
+    426.92,
+    121.41
+   ],
+   "meshCols": 14,
+   "meshRows": 12,
+   "src": "./characters/mychar/parts/hair_bangs.png",
+   "bounds": {
+    "x": 325.27,
+    "y": 51.39,
+    "w": 182.96,
+    "h": 232.09
+   },
+   "visible": true,
+   "opacity": 1
+  },
+  {
+   "id": "eye_L_lashes_upper_wing",
+   "name": "L upper lash wing",
+   "nameZh": "L upper lash wing",
+   "group": "face",
+   "zIndex": 39,
+   "pivot": [
+    459.39,
+    205.55
+   ],
+   "meshCols": 8,
+   "meshRows": 4,
+   "src": "./characters/mychar/parts/eye_L_lashes_upper_wing.png",
+   "bounds": {
+    "x": 437.93,
+    "y": 192.28,
+    "w": 49.84,
+    "h": 17.08
+   },
+   "visible": true,
+   "opacity": 1,
+   "overBangs": false
+  },
+  {
+   "id": "bow_head_ribbon_L",
+   "name": "Hair ribbon",
+   "nameZh": "Hair ribbon",
+   "group": "accessory",
+   "zIndex": 40,
+   "pivot": [
+    505.98,
+    141.18
+   ],
+   "meshCols": 6,
+   "meshRows": 12,
+   "src": "./characters/mychar/parts/bow_head_ribbon_L.png",
+   "bounds": {
+    "x": 498.35,
+    "y": 100.24,
+    "w": 55.34,
+    "h": 158.12
+   },
+   "visible": true,
+   "opacity": 1
+  }
+ ]
+}

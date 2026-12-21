@@ -1,0 +1,17 @@
+{
+ "schema": 1,
+ "name": {
+  "zh-CN": "My Character",
+  "en": "My Character",
+  "ko": "내 캐릭터"
+ },
+ "description": "Private character pack (layer-separated 2D rig).",
+ "author": "owner",
+ "license": "All Rights Reserved",
+ "characters": [
+  {
+   "id": "mychar",
+   "pack": "characters/mychar/pack.json"
+  }
+ ]
+}

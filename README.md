@@ -5,6 +5,7 @@
 
 시안 그림을 보고 부위별로 3D 모델을 만들고, 부위마다 감사관이 시안과 대조해 90점 이상이 될 때까지 반복하는 과정을 스킬(규칙과 프롬프트)로 정리하는 저장소.
 
+- **2D 모델**: https://kjooy0305.github.io/3D_model_test/2d/studio/ (설명 [2d/README.md](2d/README.md))
 - 확인 페이지: https://kjooy0305.github.io/3D_model_test/
 - `skills/common/` 공통 규칙, 감사 절차, 공유 노하우
 - `skills/parts/` 부위별 규칙

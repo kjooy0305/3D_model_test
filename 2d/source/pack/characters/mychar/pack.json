@@ -1,0 +1,46 @@
+{
+ "schema": 1,
+ "id": "mychar",
+ "order": -100,
+ "accent": "#8E3B52",
+ "assetBase": ".",
+ "rig": "rig.json",
+ "avatar": {
+  "candidates": [
+   "avatar.png",
+   "parts/face_base.png"
+  ],
+  "badgeStyle": "portrait"
+ },
+ "render": {
+  "bangsShadow": {
+   "alpha": 0.1,
+   "offsetY": 6.0
+  },
+  "lashBend": true
+ },
+ "license": "All Rights Reserved",
+ "i18n": {
+  "zh-CN": {
+   "name": "My Character",
+   "studioTitle": "My Character Studio",
+   "tagline": "Layer-separated 2D rig · 41 parts",
+   "featureHint": "Hair, robe hem, bag and ribbon physics, blink and lip-sync",
+   "keywords": "mychar my character"
+  },
+  "en": {
+   "name": "My Character",
+   "studioTitle": "My Character Studio",
+   "tagline": "Layer-separated 2D rig · 41 parts",
+   "featureHint": "Hair, robe hem, bag and ribbon physics, blink and lip-sync",
+   "keywords": "mychar my character"
+  },
+  "ko": {
+   "name": "내 캐릭터",
+   "studioTitle": "내 캐릭터 Studio",
+   "tagline": "레이어 분리 2D 리깅 · 41 파츠",
+   "featureHint": "머리·옆머리·로브 자락·가방·리본 물리, 눈 깜빡임과 입 모양",
+   "keywords": "mychar 내 캐릭터 my character"
+  }
+ }
+}

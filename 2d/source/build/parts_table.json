@@ -1,0 +1,371 @@
+[
+ {
+  "id": "skirt_robe_back",
+  "group": "body",
+  "source": "A4_robe_back",
+  "texture": [
+   1005,
+   1193
+  ]
+ },
+ {
+  "id": "skirt_longhair_back",
+  "group": "hair",
+  "source": "A1_back_hair (어깨 아래 긴 부분)",
+  "texture": [
+   1097,
+   1005
+  ]
+ },
+ {
+  "id": "back_hair",
+  "group": "hair",
+  "source": "A1_back_hair (머리~어깨)",
+  "texture": [
+   628,
+   613
+  ]
+ },
+ {
+  "id": "body_inner",
+  "group": "body",
+  "source": "A2_body",
+  "texture": [
+   627,
+   2242
+  ]
+ },
+ {
+  "id": "jacket_torso",
+  "group": "body",
+  "source": "A3_robe_front",
+  "texture": [
+   993,
+   1406
+  ]
+ },
+ {
+  "id": "hip_pouch_bag_L",
+  "group": "accessory",
+  "source": "A7_bag",
+  "texture": [
+   356,
+   792
+  ]
+ },
+ {
+  "id": "arm_R",
+  "group": "body",
+  "source": "A5_arm_R",
+  "texture": [
+   656,
+   1154
+  ]
+ },
+ {
+  "id": "arm_L",
+  "group": "body",
+  "source": "A6_arm_L",
+  "texture": [
+   630,
+   934
+  ]
+ },
+ {
+  "id": "face_base",
+  "group": "head",
+  "source": "B1_face_base",
+  "texture": [
+   532,
+   512
+  ]
+ },
+ {
+  "id": "nose",
+  "group": "face",
+  "source": "B3_nose_mouth (위쪽 점)",
+  "texture": [
+   14,
+   18
+  ]
+ },
+ {
+  "id": "eye_R_sclera",
+  "group": "face",
+  "source": "코드로 그림 (마스터 눈 실측)",
+  "texture": [
+   265,
+   148
+  ]
+ },
+ {
+  "id": "eye_R_iris",
+  "group": "face",
+  "source": "코드로 그림 (마스터 색 샘플)",
+  "texture": [
+   174,
+   178
+  ]
+ },
+ {
+  "id": "eye_R_highlight_sub",
+  "group": "face",
+  "source": "코드로 그림",
+  "texture": [
+   41,
+   37
+  ]
+ },
+ {
+  "id": "eye_R_highlight_main",
+  "group": "face",
+  "source": "코드로 그림",
+  "texture": [
+   34,
+   33
+  ]
+ },
+ {
+  "id": "eye_R_rim",
+  "group": "face",
+  "source": "코드로 그림 (눈 옆선)",
+  "texture": [
+   193,
+   122
+  ]
+ },
+ {
+  "id": "eye_R_lashes_lower",
+  "group": "face",
+  "source": "코드로 그림 (마스터 눈 실측)",
+  "texture": [
+   161,
+   47
+  ]
+ },
+ {
+  "id": "eye_R_lashes_upper",
+  "group": "face",
+  "source": "코드로 그림 (마스터 눈 실측)",
+  "texture": [
+   323,
+   87
+  ]
+ },
+ {
+  "id": "eye_R_crease",
+  "group": "face",
+  "source": "코드로 그림",
+  "texture": [
+   198,
+   37
+  ]
+ },
+ {
+  "id": "eye_R_closed",
+  "group": "face",
+  "source": "코드로 그림",
+  "texture": [
+   315,
+   51
+  ]
+ },
+ {
+  "id": "eye_L_sclera",
+  "group": "face",
+  "source": "코드로 그림 (마스터 눈 실측)",
+  "texture": [
+   247,
+   145
+  ]
+ },
+ {
+  "id": "eye_L_iris",
+  "group": "face",
+  "source": "코드로 그림 (마스터 색 샘플)",
+  "texture": [
+   174,
+   178
+  ]
+ },
+ {
+  "id": "eye_L_highlight_sub",
+  "group": "face",
+  "source": "코드로 그림",
+  "texture": [
+   41,
+   37
+  ]
+ },
+ {
+  "id": "eye_L_highlight_main",
+  "group": "face",
+  "source": "코드로 그림",
+  "texture": [
+   34,
+   33
+  ]
+ },
+ {
+  "id": "eye_L_rim",
+  "group": "face",
+  "source": "코드로 그림 (눈 옆선)",
+  "texture": [
+   43,
+   103
+  ]
+ },
+ {
+  "id": "eye_L_lashes_lower",
+  "group": "face",
+  "source": "코드로 그림 (마스터 눈 실측)",
+  "texture": [
+   184,
+   34
+  ]
+ },
+ {
+  "id": "eye_L_lashes_upper",
+  "group": "face",
+  "source": "코드로 그림 (마스터 눈 실측)",
+  "texture": [
+   353,
+   121
+  ]
+ },
+ {
+  "id": "eye_L_lashes_upper_wing",
+  "group": "face",
+  "source": "코드로 그림 (눈꼬리, 앞머리 위)",
+  "texture": [
+   353,
+   121
+  ]
+ },
+ {
+  "id": "eye_L_crease",
+  "group": "face",
+  "source": "코드로 그림",
+  "texture": [
+   160,
+   27
+  ]
+ },
+ {
+  "id": "eye_L_closed",
+  "group": "face",
+  "source": "코드로 그림",
+  "texture": [
+   304,
+   54
+  ]
+ },
+ {
+  "id": "mouth_cavity",
+  "group": "face",
+  "source": "코드로 그림",
+  "texture": [
+   98,
+   67
+  ]
+ },
+ {
+  "id": "mouth_tongue",
+  "group": "face",
+  "source": "코드로 그림",
+  "texture": [
+   78,
+   56
+  ]
+ },
+ {
+  "id": "mouth_teeth",
+  "group": "face",
+  "source": "코드로 그림",
+  "texture": [
+   114,
+   34
+  ]
+ },
+ {
+  "id": "mouth_lip_open",
+  "group": "face",
+  "source": "코드로 그림",
+  "texture": [
+   98,
+   67
+  ]
+ },
+ {
+  "id": "mouth_pout",
+  "group": "face",
+  "source": "코드로 그림",
+  "texture": [
+   50,
+   54
+  ]
+ },
+ {
+  "id": "mouth_closed",
+  "group": "face",
+  "source": "B3_nose_mouth (아래 선)",
+  "texture": [
+   75,
+   18
+  ]
+ },
+ {
+  "id": "brow_R",
+  "group": "face",
+  "source": "B2_brows",
+  "texture": [
+   214,
+   46
+  ]
+ },
+ {
+  "id": "brow_L",
+  "group": "face",
+  "source": "B2_brows",
+  "texture": [
+   231,
+   35
+  ]
+ },
+ {
+  "id": "hair_side_R",
+  "group": "hair",
+  "source": "B5_side_hair_R + 마스터에서 아래 가닥 연장",
+  "texture": [
+   510,
+   1446
+  ]
+ },
+ {
+  "id": "hair_side_L",
+  "group": "hair",
+  "source": "B6_side_hair_L + 마스터에서 아래 가닥 연장",
+  "texture": [
+   497,
+   1151
+  ]
+ },
+ {
+  "id": "hair_bangs",
+  "group": "hair",
+  "source": "B4_bangs + 마스터 정수리(y<170)",
+  "texture": [
+   648,
+   822
+  ]
+ },
+ {
+  "id": "bow_head_ribbon_L",
+  "group": "accessory",
+  "source": "B7_ribbon",
+  "texture": [
+   196,
+   560
+  ]
+ }
+]
